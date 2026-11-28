@@ -172,7 +172,7 @@ modals = {
         <div id="loginArea" style="display: none;">
             <table align='center' style="background-color: rgb(150, 150, 255); font-size: 24px;">
             <tr><td><input id="cloudSave-username" type="text" inputmode="text" maxlength="32" size="32" style="font-size: 24px;"></td><td>Username</td></tr>
-            <tr><td><input id="cloudSave-password" type="password" inputmode="text" maxlength="64" size="32" style="font-size: 24px;"></td><td>Password</td></tr>
+            <tr><td><input id="cloudSave-password" type="password" inputmode="text" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('cloudSave-password');" style='float: left;' src='images/eye.png' />Password</td></tr>
             <tr><td><input id="cloudSave-email" type="email" inputmode="email" maxlength="64" size="32" style="font-size: 24px;"></td><td>E-Mail (optional)</td></tr>
             </table>
 
@@ -281,8 +281,10 @@ modals = {
         <span id="accountLoginStatus"></span><br /><br />
 
         Enter your new password here. <br />
-        <input id="newpassword" type="password" maxlength="64" size="32" style="font-size: 24px;"> New password <br />
-        <input id="newpassword2" type="password" maxlength="64" size="32" style="font-size: 24px;"> Repeat new password <br />
+        <table align='center' style="background-color: rgb(150, 150, 255); font-size: 24px;">
+            <tr><td><input id="newpassword" type="password" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('newpassword');" src='images/eye.png' /></td><td>New password</td></tr>
+            <tr><td><input id="newpassword2" type="password" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('newpassword2');" src='images/eye.png' /></td><td>Repeat new password</td></tr>
+        </table>
 
         <button class="shbookButton modalButton" onclick="client_submit_new_password();">Change</button>
         `,
@@ -340,4 +342,13 @@ function copyCloudSave() {
 
     exportGame("gimme", JSON.parse(loadedCloudSave));
     document.getElementById("cloudSaveStatus").innerHTML = "Copied save to clipboard";
+}
+
+function eyePassword(element) {
+    let el = document.getElementById(element);
+    if (el == undefined) return false;
+
+    if (el.type == "password") el.type = "text";
+    else el.type = "password";
+    return true;
 }

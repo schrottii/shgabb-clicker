@@ -13,6 +13,8 @@ const currentPatchNotes = `
 -> Other:
 - Replaced Favicon (shgabb PFP from v2.1 -> actual game logo)
 - Improved input detection for onscreen keyboards
+- Added eye button to make password visible
+- Improved Reset Password modal UI (around the two password fields)
 
 v4.7.1
 -> Cloud Save:
