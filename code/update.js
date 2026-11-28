@@ -2,10 +2,19 @@
 
 // Game version and patch notes
 
-const gameVersion  = "4.7.1";
+const gameVersion  = "4.7.2";
 const versionTitle = "Servant of the Clouds";
 
 const currentPatchNotes = `
+-> PWA:
+- Added PWA support!
+- It's like installing an app from the browser (if supported), with offline access, automatic updating & lack of browser UI
+
+-> Other:
+- Replaced Favicon (shgabb PFP from v2.1 -> actual game logo)
+- Improved input detection for onscreen keyboards
+
+v4.7.1
 -> Cloud Save:
 - Settings are now uploaded along with the save
 - When downloading, you can choose to also load the settings (or only the save), using the new button "Load this save + settings"

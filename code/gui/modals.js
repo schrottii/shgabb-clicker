@@ -171,9 +171,9 @@ modals = {
 
         <div id="loginArea" style="display: none;">
             <table align='center' style="background-color: rgb(150, 150, 255); font-size: 24px;">
-            <tr><td><input id="cloudSave-username" type="text" maxlength="32" size="32" style="font-size: 24px;"></td><td>Username</td></tr>
-            <tr><td><input id="cloudSave-password" type="password" maxlength="64" size="32" style="font-size: 24px;"></td><td>Password</td></tr>
-            <tr><td><input id="cloudSave-email" type="text" maxlength="64" size="32" style="font-size: 24px;"></td><td>E-Mail (optional)</td></tr>
+            <tr><td><input id="cloudSave-username" type="text" inputmode="text" maxlength="32" size="32" style="font-size: 24px;"></td><td>Username</td></tr>
+            <tr><td><input id="cloudSave-password" type="password" inputmode="text" maxlength="64" size="32" style="font-size: 24px;"></td><td>Password</td></tr>
+            <tr><td><input id="cloudSave-email" type="email" inputmode="email" maxlength="64" size="32" style="font-size: 24px;"></td><td>E-Mail (optional)</td></tr>
             </table>
 
             <button class="shbookButton modalButton" onclick="client_account_register();">Register</button>
@@ -190,7 +190,7 @@ modals = {
 
         <div id="verifyCodeArea" style="display: none;">
             <h3>Verify e-mail</h3>
-            <input id="verify-code" type="text" maxlength="6" size="6" style="font-size: 24px;"></td><td>6 digit verify code
+            <input id="verify-code" type="text" maxlength="6" size="6" inputmode="numeric" style="font-size: 24px;"></td><td>6 digit verify code
             <button class="shbookButton modalButton" onclick="client_verify_email();">Verify</button>
             <br />
             <button class="shbookButton modalButton" onclick="client_resend_verification();">Resend Verification</button>
