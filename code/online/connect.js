@@ -33,6 +33,8 @@ function onServerConnect() {
     client_account_logincheck();
     //client_account_logincheck();
 
+    timeOutProgress = 0; // reset
+
     document.getElementById("serverStatusImage").src = "images/server/active.png";
 }
 
@@ -107,6 +109,9 @@ function connectToServer() {
                     break;
                 case "redeem_reward_code":
                     client_redeem_reward_code_reply(data);
+                    break;
+                case "report_crash":
+                    client_report_crash_reply(data);
                     break;
 
                 // reply only

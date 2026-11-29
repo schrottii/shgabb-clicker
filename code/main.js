@@ -1403,7 +1403,7 @@ function shgabbClickerSetup() {
     // 3. Init. WGGJ - also see images dict
     gameLoadingPhaseName = "WGGJ loading";
     updateGameLoadingText();
-
+    mewmamameaewa();
     wggj.config.gameName = "Minigames";
     wggj.config.font = "Rw";
     wggj.time.running = false;
@@ -1476,7 +1476,7 @@ function shgabbClickerSetup() {
 }
 
 function updateGameLoadingText() {
-    ui.gameLoadingText.innerHTML = "Loading game. Progress: " + gameLoadingProgress + "/7 (" + gameLoadingPhaseName + ")<br />";
+    ui.gameLoadingText.innerHTML = "Loading game. Progress: " + gameLoadingProgress + "/8 (" + gameLoadingPhaseName + ")<br />";
 }
 
 function loadShgabbClicker() {
@@ -1486,44 +1486,10 @@ function loadShgabbClicker() {
     catch (e) {
         ui.gameLoadingText.innerHTML = "Looks like the game crashed while loading!<br />Maybe report it to the dev.<br />P: " + gameLoadingProgress + "/7 (" + gameLoadingPhaseName + ")";
         console.log(e);
+
         let bob = "" + e;
-        ui.gameLoadingText.innerHTML += "<br /><button onclick='reportCrash(`" + bob + "`)'>Report to dev?</button><br /><br />";
+        ui.gameLoadingText.innerHTML += "<br /><button onclick='client_report_crash(`" + bob + ", " + e.stack + "`)'>Report to dev?</button><br /><br />";
     }
-}
-
-async function reportCrash(text) {
-    const webhookUrl = 'https://discord.com/api/webhooks/1461862584880992442/S3rr0kWGDcSriWxUH07lFDFita86p0yqDIpKCdB5GcTW_Zudi9dxV3sEg5qM0R59gJ3X';
-    let playerInfo = "";
-    if (game != undefined && game.stats.hms > 0) {
-        playerInfo = game.profile.name + " (" + game.stats.hms + " HMS, v" + game.profile.startVer + ", " + (game.stats.playTime / 3600).toFixed(0) + "h, " + game.sus + ")";
-    }
-    updateGameLoadingText();
-
-    try {
-        let discordData = new FormData();
-
-        discordData.append('payload_json', JSON.stringify({
-            embeds: [{
-                title: "Shgabb Clicker v" + gameVersion + " crashed on loading:",
-                fields: [
-                    { name: 'Info: ', value: text || '' },
-                    { name: 'Loading progress: ', value: ui.gameLoadingText.innerHTML || '' },
-                    { name: 'Player: ', value: playerInfo || '' },
-                ],
-                timestamp: new Date().toISOString()
-            }]
-        }));
-
-        await fetch(webhookUrl, {
-            method: 'POST',
-            body: discordData
-        });
-
-    } catch (error) {
-        console.error('Error:', error);
-    }
-
-    ui.gameLoadingText.innerHTML = "Thanks for reporting and sorry for the inconvenience...<br /><br />";
 }
 
 window.addEventListener("load",  () => loadShgabbClicker());

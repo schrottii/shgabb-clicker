@@ -5,7 +5,7 @@ Server-side server logic code
 
 // server version corresponding to game version -- change on update!!
 // this is also why live client needs a seperate server backend running from local/online indev testing
-const serverVersion = "4.7.1";
+const serverVersion = "4.7.2";
 
 // imports & setup
 const http = require('http');
@@ -127,7 +127,8 @@ const server_commands = {
     cloud_upload: (ws, data) => server_cloud_upload(ws, data),
     cloud_download: (ws, data) => server_cloud_download(ws, data),
     logout: (ws, data) => server_account_logout(ws, data),
-    redeem_reward_code: (ws, data) => server_redeem_reward_code(ws, data)
+    redeem_reward_code: (ws, data) => server_redeem_reward_code(ws, data),
+    report_crash: (ws, data) => server_report_crash(ws, data)
 };
 
 
@@ -975,6 +976,38 @@ async function server_redeem_reward_code(ws, data) {
     }
 
     callClient("redeem_reward_code", ws, { message: "Reward Code redeemed successfully", success: success, valtype: rewardType, value: rewardValue, code: data.body.code, expires: expires, valmessage: valmessage });
+}
+
+// 14. report crash
+async function server_report_crash(ws, data) {
+    let webhookUrl = process.env.REPORT_WEBHOOK;
+    
+    try {
+        let discordData = new FormData();
+
+        discordData.append('payload_json', JSON.stringify({
+            embeds: [{
+                title: "Shgabb Clicker v" + data.body.gameVersion + " crashed on loading:",
+                fields: [
+                    { name: 'Info: ', value: data.body.e + " " + data.body.stack || '' },
+                    { name: 'Loading progress: ', value: data.body.progress || '' },
+                    { name: 'Player: ', value: data.body.playerInfo || '' },
+                    { name: 'User: ', value: ws.refer || '' },
+                ],
+                timestamp: new Date().toISOString()
+            }]
+        }));
+
+        await fetch(webhookUrl, {
+            method: 'POST',
+            body: discordData
+        });
+
+    } catch (error) {
+        console.error('Error:', error);
+    }
+
+    callClient("report_crash", ws, { });
 }
 
 

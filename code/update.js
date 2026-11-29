@@ -9,12 +9,28 @@ const currentPatchNotes = `
 -> PWA:
 - Added PWA support!
 - It's like installing an app from the browser (if supported), with offline access, automatic updating & lack of browser UI
+- Supported by most browsers (not Firefox PC)
+
+-> Server:
+- Added modal: Server Disconnect (lists common causes, shows reconnect time)
+- Reconnect cooldown is now reset after a successful connect
+
+-> Loading:
+- Reporting crashes was temporarily disabled by a third party, but now it's back and runs via the server (secure webhook)
+- This counts as the fifth server feature
+- It now also sends me more details on where the error occurs
+
+-> Balnoom Accounts:
+- Added eye button to make password visible
+- Improved input detection for onscreen keyboards
+- Improved Reset Password modal UI (around the two password fields)
 
 -> Achievements:
 - Added Filter ability! (All, Only unlocked, Only locked, Recents, New)
 - Filter is saved & is considered by pages
 - Recents shows the last 20 obtained (no pages)
 - New shows the 20 most recent Achievements added (no pages)
+- Sorting stays the same
 
 - Added golden backgrounds to the info and page buttons
 - Info is now split left-right, on mobile 2 rows
@@ -32,11 +48,8 @@ const currentPatchNotes = `
 
 -> Other:
 - Replaced Favicon (shgabb PFP from v2.1 -> actual game logo)
-- Improved input detection for onscreen keyboards
-- Added eye button to make password visible
-- Improved Reset Password modal UI (around the two password fields)
+- Moved and organized dozens of images with new subdirs
 - Fixed Scrapyard not using its own image (Artifact Scrap instead)
-- Moved and organized tons of images with new subdirs
 
 v4.7.1
 -> Cloud Save:

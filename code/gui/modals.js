@@ -210,6 +210,12 @@ modals = {
         </div>
         `,
         (m, tick) => {
+            if (!isConnectedToServer()) {
+                toggleModal("accountmanagement", "close");
+                toggleModal("serverdisconnect");
+                return;
+            }
+
             document.getElementById("loginArea").style.display = isLoggedIn ? "none" : "";
             document.getElementById("logoutArea").style.display = !isLoggedIn ? "none" : "";
 
@@ -248,6 +254,11 @@ modals = {
         </div>
         `,
         (m, tick) => {
+            if (!isConnectedToServer()) {
+                toggleModal("accountmanagement", "close");
+                toggleModal("serverdisconnect");
+                return;
+            }
             if (!isLoggedIn) {
                 toggleModal("cloudsave", "close");
                 toggleModal("accountmanagement");
@@ -306,6 +317,29 @@ modals = {
         `,
         (m, tick) => {
 
+        }
+    ),
+    "serverdisconnect": new Modal("Server Disconnect",
+        `
+        Could not connect to server. Likely causes: <br />
+        <ul>
+            <li>Server is temporarily down</li>
+            <li>No internet connection</li>
+            <li>Accessing via HTTP (not HTTPS)</li>
+            <li>Not connected yet (right after opening the game)</li>
+        </ul>
+        <br />
+
+        <span id="disconnectStatus"></span>
+        
+        `,
+        (m, tick) => {
+            if (isConnectedToServer()) {
+                toggleModal("serverdisconnect", "close");
+                return;
+            }
+
+            m.write("disconnectStatus", "Disconnected<br />" + renderServerReconnectText(time));
         }
     )
 };

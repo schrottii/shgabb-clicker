@@ -41,6 +41,7 @@ npm install ws dotenv mysql2 bcryptjs
 | 11. | cloud_download                 | success, savedata, name, hms, updated
 | 12. | logout                         | -
 | 13. | redeem_reward_code             | message, success, valtype, value, code, expires, valmessage
+| 14. | report_crash                   | -
 
 # Database commands
 Communication between the server.js and SQL database
