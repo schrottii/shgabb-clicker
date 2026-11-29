@@ -932,3 +932,95 @@ progress {
         width: 72px;
     }
 }
+
+.cosmetic {
+    color: black;
+    text-align: center;
+    margin: 2px 2px 2px 2px;
+    border: 6px ridge pink;
+    border-radius: 8px;
+    height: 120px;
+    width: 32%;
+    vertical-align: top;
+    font-size: 14px;
+    font-family: Rw;
+    position: sticky;
+}
+
+    .cosmetic:hover {
+        filter: brightness(90%);
+        transition: 0.2s;
+    }
+
+    .cosmetic:active {
+        filter: brightness(80%);
+    }
+
+@media only screen and (min-width: 768px) {
+    .cosmetic {
+        width: 19%;
+    }
+}
+@media only screen and (min-width: 1440px) {
+    .cosmetic {
+        width: 9.5%;
+    }
+}
+
+.achievement {
+    color: black;
+    text-align: center;
+    margin: 2px 2px 2px 2px;
+    border: 4px ridge black;
+    border-radius: 8px;
+    height: 160px;
+    width: 32%;
+    vertical-align: top;
+    font-size: 14px;
+    font-family: Rw;
+    position: sticky;
+}
+
+    .achievement:hover {
+        filter: brightness(90%);
+        transition: 0.2s;
+    }
+
+    .achievement:active {
+        filter: brightness(80%);
+    }
+
+@media only screen and (min-width: 768px) {
+    .achievement {
+        width: 19%;
+    }
+}
+@media only screen and (min-width: 1440px) {
+    .achievement {
+        width: 9.5%;
+    }
+}
+
+.achievementImage {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.achievementsAmount {
+    margin-right: 80%;
+}
+.achievementsBoost {
+    margin-left: -40%;
+}
+@media only screen and (max-width: 768px) {
+    .achievementsAmount {
+        margin-right: unset;
+        clear: both;
+        display: block;
+    }
+    .achievementsBoost {
+        margin-left: unset;
+    }
+}

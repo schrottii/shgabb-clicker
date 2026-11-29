@@ -66,8 +66,8 @@ class PFP {
     }
 
     render(clickable = true) {
-        return "<button class='artifact' " + (clickable ? "onclick='setPFP(" + this.ID + ")'" : "") + " style='color: black; background-color: rgb(230, 230, 230); font-size: 20px; " + this.renderBorder() + "'>"
-        + "<img src='" + this.image + "' style='width: 50%'><br />" + this.name + "<br />(" + this.getType() + ")</button>"
+        return "<button class='cosmetic' " + (clickable ? "onclick='setPFP(" + this.ID + ")'" : "") + " style='color: black; background-color: rgb(230, 230, 230);" + this.renderBorder() + "'>"
+        + "<img src='" + this.image + "' style='width: 50%'><br />" + this.name + "<br /><span style='font-size: 12px;'>(" + this.getType() + ")</span></button>"
     }
 }
 
@@ -127,9 +127,9 @@ function renderPFPs() {
 function renderPFPsPart() {
     let render = "<h3>PFPs</h3>";
 
-    for (p in pfps) {
+    for (let p in pfps) {
         if (pfps[p].isUnlocked()) render = render + pfps[p].render();
-        else render = render + "<button class='artifact' style='color: black; background-color: rgb(130, 130, 130); font-size: 20px'>"/*<img src='" + pfps[p].image + "' style='width: 25%; filter: grayscale(100);'><br />*/ + "Locked...<br />" + pfps[p].getType() + "</button>"
+        else render = render + "<button class='cosmetic' style='color: black; background-color: rgb(130, 130, 130); font-size: 20px'>"/*<img src='" + pfps[p].image + "' style='width: 25%; filter: grayscale(100);'><br />*/ + "Locked...<br /><span style='font-size: 14px;'>" + pfps[p].getType() + "</span></button>"
     }
 
     return render;
@@ -142,9 +142,9 @@ function renderBanners(){
 function renderBannersPart() {
     let render = "<h3>Banners</h3>";
 
-    for (p in banners) {
-        if (banners[p].isUnlocked()) render = render + "<button class='artifact' onclick='setBanner(" + banners[p].ID + ")' style='color: black; background-color: rgb(230, 230, 230); font-size: 20px; " + banners[p].renderBorder() + "'><img src='" + banners[p].image + "' style='width: 50%'><br />" + banners[p].name + "<br />(" + banners[p].getType() + ")</button>"
-        else render = render + "<button class='artifact' style='color: black; background-color: rgb(130, 130, 130); font-size: 20px'>"/*<img src='" + banners[p].image + "' style='width: 25%; filter: grayscale(100);'><br />*/ + "Locked...<br />" + banners[p].getType() + "</button>"
+    for (let p in banners) {
+        if (banners[p].isUnlocked()) render = render + "<button class='cosmetic' onclick='setBanner(" + banners[p].ID + ")' style='color: black; background-color: rgb(230, 230, 230);" + banners[p].renderBorder() + "'><img src='" + banners[p].image + "' style='width: 80%'><br />" + banners[p].name + "<br /><span style='font-size: 12px;'>(" + banners[p].getType() + ")</span></button>"
+        else render = render + "<button class='cosmetic' style='color: black; background-color: rgb(130, 130, 130);'>"/*<img src='" + banners[p].image + "' style='width: 25%; filter: grayscale(100);'><br />*/ + "Locked...<br /><span style='font-size: 12px;'>" + banners[p].getType() + "</span></button>"
     }
 
     return render;
@@ -157,9 +157,9 @@ function renderFrames() {
 function renderFramesPart() {
     let render = "<h3>Frames</h3>";
 
-    for (p in frames) {
-        if (frames[p].isUnlocked()) render = render + "<button class='artifact' onclick='setFrame(" + frames[p].ID + ")' style='color: black; background-color: rgb(230, 230, 230); font-size: 20px; " + frames[p].renderBorder() + "'><img src='" + frames[p].image + "' style='width: 50%'><br />" + frames[p].name + "<br />(" + frames[p].getType() + ")</button>"
-        else render = render + "<button class='artifact' style='color: black; background-color: rgb(130, 130, 130); font-size: 20px'>"/*<img src='" + frames[p].image + "' style='width: 25%; filter: grayscale(100);'><br />*/ + "Locked...<br />" + frames[p].getType() + "</button>"
+    for (let p in frames) {
+        if (frames[p].isUnlocked()) render = render + "<button class='cosmetic' onclick='setFrame(" + frames[p].ID + ")' style='color: black; background-color: rgb(230, 230, 230);" + frames[p].renderBorder() + "'><img src='" + frames[p].image + "' style='width: 50%'><br />" + frames[p].name + "<br /><span style='font-size: 12px;'>(" + frames[p].getType() + ")</span></button>"
+        else render = render + "<button class='cosmetic' style='color: black; background-color: rgb(130, 130, 130);'>"/*<img src='" + frames[p].image + "' style='width: 25%; filter: grayscale(100);'><br />*/ + "Locked...<br /><span style='font-size: 12px;'>" + frames[p].getType() + "</span></button>"
     }
 
     return render;

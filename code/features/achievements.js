@@ -9,31 +9,93 @@
 }
 
 var achievementsPage = 0;
+var lastPage = false;
 
 function renderAchievements() {
     let render = "";
+    let desc;
+    let validA = 0;
+    let renderA = 0;
+    let last20 = game.ach.slice(game.ach.length - 20);
 
-    render = render + "<button class='grayButton' onclick='changeAchievementPage(0)' class='artifactLoadoutButton'>Previous Page</button>";
-    render = render + "<button class='grayButton' onclick='changeAchievementPage(1)' class='artifactLoadoutButton'>Next Page</button><br />";
+    render += "<div style='width: 100%; background-color: darkgoldenrod;'>";
+    if (settings.achievementFilter != "recent" && settings.achievementFilter != "new") {
+        render += "<button class='grayButton' style='width: 200px;' onclick='changeAchievementPage(0)' class='artifactLoadoutButton'>Previous Page</button>";
+        render += "<button class='grayButton' style='width: 200px;' onclick='changeAchievementPage(1)' class='artifactLoadoutButton'>Next Page</button>";
+    }
+    else render += "-";
+    render += "<button class='grayButton' style='width: 200px; position: absolute; right: 2%;' onclick='changeAchievementsFilter();' class='artifactLoadoutButton'>Filter : " + achievementFilterName() + "</button></div>";
 
-    for (let a = achievementsPage * 50; a < achievementsPage * 50 + 50; a++) {
-        if (a > achievements.length - 1) continue;
-        render = render + "<button class='artifact' style='color: black; background-color: " + (game.ach.includes(achievements[a].ID) ? "rgb(230, 230, 230)" : "rgb(200, 200, 200)") + "'><img src='images/achievements/" + (game.ach.includes(achievements[a].ID) ? achievements[a].image : "empty.png") + "'><br><b>" + achievements[a].name + "</b><br>" + (typeof (achievements[a].description) == "function" ? achievements[a].description() : achievements[a].description) + "</button>"
+    for (let a = 0; renderA < 50; a++) {
+        if (a > achievements.length - 1) break;
+        if (settings.achievementFilter == "locked" && game.ach.includes(achievements[a].ID)) continue;
+        if (settings.achievementFilter == "unlocked" && !game.ach.includes(achievements[a].ID)) continue;
+        if (settings.achievementFilter == "recent" && !last20.includes(achievements[a].ID)) continue;
+        if (settings.achievementFilter == "new" && achievements[a].ID < achievements.length - 19) continue;
+        validA++;
+        if (validA < achievementsPage * 50) continue;
+
+        desc = (typeof (achievements[a].description) == "function" ? achievements[a].description() : achievements[a].description);
+        render = render + "<button class='achievement' style='color: black; background-color: " + (game.ach.includes(achievements[a].ID) ? "rgb(230, 230, 230)" : "rgb(200, 200, 200)") + "; border-color: " + (game.ach.includes(achievements[a].ID) ? "gold" : "black") + "'>"
+        + "<img class='achievementImage' src='images/achievements/" + (game.ach.includes(achievements[a].ID) ? achievements[a].image : "empty.png") + "'>"
+        + "<br style='clear: both; margin-top: 46px;' /><b>" + achievements[a].name + "</b><br><span style='font-size: " + (desc.length > 40 ? '12px' : '14px') + ";'>" + desc + "</span></button>"
+        renderA++;
     }
 
-    render = render + "<br /><button class='grayButton' onclick='changeAchievementPage(0)' class='artifactLoadoutButton'>Previous Page</button>";
-    render = render + "<button class='grayButton' onclick='changeAchievementPage(1)' class='artifactLoadoutButton'>Next Page</button>";
+    if (renderA < 50) lastPage = true;
+    else lastPage = false;
+
+    if (settings.achievementFilter != "recent" && settings.achievementFilter != "new") {
+        render += "<div style='width: 100%; background-color: darkgoldenrod;'>";
+        render += "<button class='grayButton' style='width: 200px;' onclick='changeAchievementPage(0)' class='artifactLoadoutButton'>Previous Page</button>";
+        render += "<button class='grayButton' style='width: 200px;' onclick='changeAchievementPage(1)' class='artifactLoadoutButton'>Next Page</button></div>";
+    }
 
     ui.achievements.innerHTML = render;
-    ui.achievementsamount.innerHTML = game.ach.length + "/" + achievements.length + " Achievements unlocked! Boost: x" + fn(getAchievementBoost()) + " GS";
+    ui.achievementsamount.innerHTML = "<span class='achievementsAmount'>" + game.ach.length + "/" + achievements.length + " Achievements unlocked</span>"
+    + "<span class='achievementsBoost'>" + "Boost: x" + fn(getAchievementBoost()) + cImg("gs") + "</span>";
 }
 
 function changeAchievementPage(change) {
     // swap between the pages
     if (change == 0 && achievementsPage > 0) achievementsPage -= 1;
-    if (change == 1 && achievementsPage < Math.floor((achievements.length - 1) / 50)) achievementsPage += 1;
+    if (change == 1 && lastPage == false && achievementsPage < Math.floor((achievements.length - 1) / 50)) achievementsPage += 1;
 
     renderAchievements();
+}
+
+function changeAchievementsFilter() {
+    switch (settings.achievementFilter) {
+        case "all":
+            settings.achievementFilter = "unlocked";
+            break;
+        case "unlocked":
+            settings.achievementFilter = "locked";
+            break;
+        case "locked":
+            settings.achievementFilter = "recent";
+            break;
+        case "recent":
+            settings.achievementFilter = "new";
+            break;
+        default:
+            settings.achievementFilter = "all";
+            break;
+    }
+
+    achievementsPage = 0;
+    renderAchievements();
+}
+
+function achievementFilterName() {
+    return {
+        undefined: "All",
+        "all": "All",
+        "unlocked": "Only unlocked",
+        "locked": "Only locked",
+        "recent": "Recents",
+        "new": "New"
+    }[settings.achievementFilter];
 }
 
 function getAchievement(id) {

@@ -10,11 +10,28 @@ const currentPatchNotes = `
 - Added PWA support!
 - It's like installing an app from the browser (if supported), with offline access, automatic updating & lack of browser UI
 
+-> Achievements:
+- Added Filter ability! (All, Only unlocked, Only locked, Recents, New)
+- Filter is saved & is considered by pages
+- Recents shows the last 20 obtained (no pages)
+- New shows the 20 most recent Achievements added (no pages)
+
+- Added golden backgrounds to the info and page buttons
+- Info is now split left-right, on mobile 2 rows
+- Changed Achievement design (image at top, black border if locked, smaller text, even smaller if long)
+- Design is no longer bound to Artifacts
+
+-> Cosmetics:
+- Changed design (thicker border, smaller text, smaller overall, bigger Banners)
+- Design is no longer bound to Artifacts
+
 -> Other:
 - Replaced Favicon (shgabb PFP from v2.1 -> actual game logo)
 - Improved input detection for onscreen keyboards
 - Added eye button to make password visible
 - Improved Reset Password modal UI (around the two password fields)
+- Fixed Scrapyard not using its own image (Artifact Scrap instead)
+- Moved and organized tons of images with new subdirs
 
 v4.7.1
 -> Cloud Save:
