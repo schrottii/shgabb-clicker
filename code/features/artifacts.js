@@ -614,8 +614,8 @@ function renderArtifacts() {
         let sRender = "<div style='color: black'>";
         for (let aq in game.aeqi) {
             if (getArtifact(game.aeqi[aq]) == undefined) continue;
-            if (aq % 2 == 0) sRender = sRender + "<br />";
-            sRender = sRender + (getArtifact(game.aeqi[aq]).render(false, false, 45));
+            if (aq % 2 == 0 && window.innerWidth > 960) sRender = sRender + "<br />";
+            sRender = sRender + (getArtifact(game.aeqi[aq]).render(false, false, window.innerWidth > 960 ? 45 : 90));
         }
         sRender = sRender + "</div>";
         ui.currentArtis.innerHTML = sRender;

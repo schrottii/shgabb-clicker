@@ -25,6 +25,11 @@ const currentPatchNotes = `
 - Changed design (thicker border, smaller text, smaller overall, bigger Banners)
 - Design is no longer bound to Artifacts
 
+-> Sidebar:
+- Normal click button is no longer visible when enabled
+- Empty space around said click button gets killed
+- On small displays, the Artifacts are now wide (1/row)
+
 -> Other:
 - Replaced Favicon (shgabb PFP from v2.1 -> actual game logo)
 - Improved input detection for onscreen keyboards
