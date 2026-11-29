@@ -103,7 +103,7 @@ modals = {
         <br /><br /><br style='clear: both;' />
         <span style='float: right;'><sub>${legalOwner}</sub></span><br style='clear: both;' />
         <span style='float: center;'><sub>${legalLinks}</sub></span><br style='clear: both; margin-bottom: 48px;' />
-        <span style='float: left; margin-top: -48px;'><img src='images/bananatree.png' /></span>
+        <span style='float: left; margin-top: -48px;'><img src='images/features/bananatree.png' /></span>
         `,
         (m, tick) => {
             m.write("modal-playername", game.profile.name + "<br />HMS: " + game.stats.hms + "<br />Play time: " + (game.stats.playTime > 18000 ? (statLoader("playTime", false) / 3600).toFixed(1) + " hours" : statLoader("playTime")));
@@ -136,7 +136,7 @@ modals = {
         <br /><br /><br style='clear: both;' />
         <span style='float: right;'><sub>${legalOwner}</sub></span><br style='clear: both;' />
         <span style='float: center;'><sub>${legalLinks}</sub></span><br style='clear: both; margin-bottom: 48px;' />
-        <span style='float: left; margin-top: -48px;'><img src='images/welcome.png' /></span>
+        <span style='float: left; margin-top: -48px;'><img src='images/server/welcome.png' /></span>
         `,
         (m, tick) => {
             m.write("modal-newsavetext", !isSaveExisting() ? "If you are ready to start your journey:" : "Pressing this will create a new save and DELETE the one you currently have. (" + game.stats.hms + " HMS)")
@@ -172,7 +172,7 @@ modals = {
         <div id="loginArea" style="display: none;">
             <table align='center' style="background-color: rgb(150, 150, 255); font-size: 24px;">
             <tr><td><input id="cloudSave-username" type="text" inputmode="text" maxlength="32" size="32" style="font-size: 24px;"></td><td>Username</td></tr>
-            <tr><td><input id="cloudSave-password" type="password" inputmode="text" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('cloudSave-password');" style='float: left;' src='images/eye.png' />Password</td></tr>
+            <tr><td><input id="cloudSave-password" type="password" inputmode="text" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('cloudSave-password');" style='float: left;' src='images/server/eye.png' />Password</td></tr>
             <tr><td><input id="cloudSave-email" type="email" inputmode="email" maxlength="64" size="32" style="font-size: 24px;"></td><td>E-Mail (optional)</td></tr>
             </table>
 
@@ -183,7 +183,7 @@ modals = {
 
         <div id="cloudsaveArea" style="display: none;">
             <h3>Open cloud save</h3>
-            <button class="shbookButton modalButton" onclick="toggleModal('accountmanagement', 'close'); toggleModal('cloudsave');"><img src="images/cloudsave.png" class="currency" /> Cloud Save</button><br />
+            <button class="shbookButton modalButton" onclick="toggleModal('accountmanagement', 'close'); toggleModal('cloudsave');"><img src="images/server/cloudsave.png" class="currency" /> Cloud Save</button><br />
             <br /><br />
         </div>
         <span id="cloudsaveloggedout"></span>
@@ -228,7 +228,7 @@ modals = {
             }
         }
     ),
-    "cloudsave": new Modal("<img src='images/cloudsave.png' class='currency' /> Cloud Save",
+    "cloudsave": new Modal("<img src='images/server/cloudsave.png' class='currency' /> Cloud Save",
         `
         <span id="cloudSaveStatus"></span><br /><br />
 
@@ -282,8 +282,8 @@ modals = {
 
         Enter your new password here. <br />
         <table align='center' style="background-color: rgb(150, 150, 255); font-size: 24px;">
-            <tr><td><input id="newpassword" type="password" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('newpassword');" src='images/eye.png' /></td><td>New password</td></tr>
-            <tr><td><input id="newpassword2" type="password" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('newpassword2');" src='images/eye.png' /></td><td>Repeat new password</td></tr>
+            <tr><td><input id="newpassword" type="password" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('newpassword');" src='images/server/eye.png' /></td><td>New password</td></tr>
+            <tr><td><input id="newpassword2" type="password" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('newpassword2');" src='images/server/eye.png' /></td><td>Repeat new password</td></tr>
         </table>
 
         <button class="shbookButton modalButton" onclick="client_submit_new_password();">Change</button>

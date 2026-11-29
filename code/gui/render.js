@@ -68,10 +68,10 @@ function renderSelection(sel) {
         selsDisplay = [cImg("shgabb"), cImg("sandwich"), cImg("gs"), cImg("silicone"), cImg("ameliorer"), cImg("bag"), cImg("copper"), cImg("banana")];
     }
     if (sel == 2) {
-        selsDisplay = [cImg("gem"), '<img class="currency" src="images/arti/ring.png" />', '<img class="currency" src="images/challenges/challenge1.png" />', '<img class="currency" src="images/generators.png" />', '<img class="currency" src="images/achievements/ttt.png" />', '<img class="currency" src="images/currencies/gift.png" />', '<img class="currency" src="images/currencies/blackticket.png" />'];
+        selsDisplay = [cImg("gem"), '<img class="currency" src="images/arti/ring.png" />', '<img class="currency" src="images/challenges/challenge1.png" />', '<img class="currency" src="images/features/generators.png" />', '<img class="currency" src="images/achievements/ttt.png" />', '<img class="currency" src="images/currencies/gift.png" />', '<img class="currency" src="images/currencies/blackticket.png" />'];
     }
     if (sel == 3) {
-        selsDisplay = ["Cheats", '<img class="currency" src="images/playerprofile/icon.png" />', '<img class="currency" src="images/stats.png" />', '<img class="currency" src="images/achievements/achievement.png" />', '<img class="currency" src="images/settings.png" />', '<img class="currency" src="images/social/schrottii.png" />'];
+        selsDisplay = ["Cheats", '<img class="currency" src="images/playerprofile/icon.png" />', '<img class="currency" src="images/sections/stats.png" />', '<img class="currency" src="images/achievements/achievement.png" />', '<img class="currency" src="images/sections/settings.png" />', '<img class="currency" src="images/social/schrottii.png" />'];
     }
     if (sel == 4) {
         selsDisplay = ["Lore", "Missions", "Currenciary", "Featuriary", "Upgrade Calculator", "Events"];

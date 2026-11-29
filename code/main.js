@@ -1096,8 +1096,8 @@ ui.infoSectionLegal.innerHTML = legalOwner + "<br /><sub>" + legalLinks + "</sub
 
 // minigames setup WGGJ
 images = {
-    button: "rough.png",
-    rough2: "rough2.png",
+    button: "textures/rough.png",
+    rough2: "textures/rough2.png",
     empty: "empty.png",
     black: "minigames/black.png",
 
@@ -1106,8 +1106,8 @@ images = {
     cd1: "minigames/selection/cd1.png",
     cd2: "minigames/selection/cd2.png",
     cd3: "minigames/selection/cd3.png",
-    fullscreen: "fullscreen.png",
-    "fullscreen-close": "fullscreen-close.png",
+    fullscreen: "minigames/fullscreen.png",
+    "fullscreen-close": "minigames/fullscreen-close.png",
 
     sssx: "minigames/shgic/sss-x.png",
     ssso: "minigames/shgic/sss-o.png",

@@ -404,7 +404,7 @@ progress {
 
 .prestigeButton {
     /* background-color: palegoldenrod; */
-    background-image: url("../images/prestigebutton.png");
+    background-image: url("../images/features/prestigebutton.png");
     background-size: 100% 100%;
     padding: 0px 16% 0px 16%;
     border: 3px solid gold;
@@ -420,7 +420,7 @@ progress {
 
 .bananaButton {
     background-color: rgb(40, 165, 0);
-    background-image: url("../images/texture-grass.png");
+    background-image: url("../images/textures/texture-grass.png");
     background-size: 100%;
     color: rgb(8, 8, 8);
     border: 2px solid;
@@ -442,7 +442,7 @@ progress {
     
 .witchButton {
     background-color: rgb(8, 8, 8);
-    background-image: url("../images/texture-witch.png");
+    background-image: url("../images/textures/texture-witch.png");
     background-size: 100%;
     color: white;
     border: 2px solid;
@@ -459,7 +459,7 @@ progress {
     }
 
 .generatorButton {
-    background-image: url("../images/texture-generators.png");
+    background-image: url("../images/textures/texture-generators.png");
     background-size: 100%;
     border: 4px solid;
     border-color: #6F250E;
@@ -472,7 +472,7 @@ progress {
 }
 
 .generatorButton2 {
-    background-image: url("../images/texture-generators2.png");
+    background-image: url("../images/textures/texture-generators2.png");
     background-color: rgb(255, 0, 0, 0);
     padding: 0% 2% 0% 2%;
     outline: none;
@@ -485,7 +485,7 @@ progress {
 }
 
 .generatorBG {
-    background-image: url("../images/texture-generatorsb.png");
+    background-image: url("../images/textures/texture-generatorsb.png");
     border-radius: 12px;
     color: white;
     margin: auto;
@@ -585,7 +585,7 @@ progress {
 
 .easterButton {
     background-color: rgb(255, 0, 0, 0);
-    background-image: url('../images/texture-easter-button.png');
+    background-image: url('../images/textures/texture-easter-button.png');
     background-size: 100% 100%;
     vertical-align: top;
     font-size: 20px;
@@ -610,7 +610,7 @@ progress {
 
 .christmasButton {
     background-color: rgb(255, 0, 0, 0);
-    background-image: url('../images/texture-christmas-button.png');
+    background-image: url('../images/textures/texture-christmas-button.png');
     background-size: 100% 100%;
     vertical-align: top;
     font-size: 20px;
@@ -825,7 +825,7 @@ progress {
 }
 
 .shbookButton {
-    background-image: url('../images/texture-lore2.png');
+    background-image: url('../images/textures/texture-lore2.png');
     background-size: cover;
     color: rgb(247, 247, 247);
     border: 3px solid;
@@ -887,7 +887,7 @@ progress {
 }
 
 .modalButton {
-    background-image: url('../images/texture-modalbutton.png');
+    background-image: url('../images/textures/texture-modalbutton.png');
     border-color: rgb(75, 75, 175);
     display: inline-block;
     min-width: 160px;
@@ -902,7 +902,7 @@ progress {
 }
 
 .gemTexture {
-    background-image: url('../images/texture-gem.png');
+    background-image: url('../images/textures/texture-gem.png');
     background-size: 100% 100%;
     border-color: orangered;
 }

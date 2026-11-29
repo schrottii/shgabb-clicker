@@ -227,10 +227,10 @@ var pfps = [
     new PFP(100, "Shgabb", "images/playerprofile/pfps/shgabbicon.png", () => true, { special: true }),
     new PFP(101, "Winner", "images/playerprofile/pfps/winner.png", () => game.stats.hms >= 5000),
     new PFP(102, "Mobile", "images/playerprofile/pfps/phone.png", () => game.stats.hms >= 10000),
-    new PFP(103, "Lucie", "images/slimegirl.png", () => game.ach.includes(211)),
+    new PFP(103, "Lucie", "images/features/slimegirl.png", () => game.ach.includes(211)),
     new PFP(104, "Tux", "images/playerprofile/pfps/Tux_by_Larry_Ewing.png", () => userLinux === true),
     new PFP(105, "Mint", "images/playerprofile/pfps/Linux_Mint_logo.png", () => userLinux === true, { special: true }),
-    new PFP(106, "Verified User", "images/account.png", () => game.ach.includes(241)),
+    new PFP(106, "Verified User", "images/server/account.png", () => game.ach.includes(241)),
 
     // 300 - 399 | Currency PFPs
     new PFP(300, "Shgabb", "images/currencies/shgabb.png", () => game.ach.includes(21)),
@@ -251,7 +251,7 @@ var pfps = [
 
     new PFP(403, "Party! 1", "images/playerprofile/pfps/party-pfp1.png", () => game.evpfps.includes(403)),
     new PFP(404, "Party! 2", "images/playerprofile/pfps/party-pfp2.png", () => game.evpfps.includes(404)),
-    new PFP(405, "Big Cake", "images/cake.png", () => game.evpfps.includes(405)),
+    new PFP(405, "Big Cake", "images/event/anniversary/cake.png", () => game.evpfps.includes(405)),
 
     new PFP(406, "Qian", "images/currencies/qian.png", () => game.evpfps.includes(406)),
     new PFP(407, "Chinese 1", "images/playerprofile/pfps/chinese-pfp1.png", () => game.evpfps.includes(407)),

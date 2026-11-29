@@ -410,7 +410,7 @@ function renderAnniversary() {
 
     // CAKE
     render = render + "<br /><h3>Cake</h3>";
-    render = render + "<img class='cake' id='eventCake' src='images/cake.png'>";
+    render = render + "<img class='cake' id='eventCake' src='images/event/anniversary/cake.png'>";
     render = render + "<progress id='cakeBar' min='0' max='100' value='0'></progress> <br />";
 
     if (cakeDuration <= 0) render = render + "Cake Progress: " + game.cakeProgress + (game.cakeProgress >= 10000 ? "/15000" : "/10000");
