@@ -1253,7 +1253,7 @@ function shgabbClickerLoop(tick) {
     if (selections[1] == "minigames" && wggj.canvas.currentScene == "mine") statIncrease("playTimeMine", time);
     renderScrapyardFloatingNumber();
 
-    for (aqq in game.aeqi) {
+    for (let aqq in game.aeqi) {
         if (getArtifact(game.aeqi[aqq]) == undefined) continue;
         if (getArtifact(game.aeqi[aqq]).timer != undefined) getArtifact(game.aeqi[aqq]).tickTimer(time);
     }
@@ -1305,6 +1305,7 @@ function shgabbClickerLoop(tick) {
         if (quoteTime >= 18) {
             quoteTime = 0;
             updateQuote();
+            //crashiedashie;
         }
 
         ui.quote.style.display = "";
@@ -1324,7 +1325,7 @@ function shgabbClickerLoop(tick) {
 
     if (sandwichTime <= 0) {
         if (isChallenge(4)) {
-            for (u in shgabbUpgrades) {
+            for (let u in shgabbUpgrades) {
                 game.upgradeLevels[shgabbUpgrades[u].ID] = Math.max(0, game.upgradeLevels[shgabbUpgrades[u].ID] - (getChallenge(4).getTier() + 1));
             }
             game.upgradeLevels.moreShgabb = Math.max(0, game.upgradeLevels.moreShgabb - (4 * (getChallenge(4).getTier() + 1)));
@@ -1403,7 +1404,7 @@ function shgabbClickerSetup() {
     // 3. Init. WGGJ - also see images dict
     gameLoadingPhaseName = "WGGJ loading";
     updateGameLoadingText();
-    mewmamameaewa();
+    
     wggj.config.gameName = "Minigames";
     wggj.config.font = "Rw";
     wggj.time.running = false;
@@ -1488,8 +1489,23 @@ function loadShgabbClicker() {
         console.log(e);
 
         let bob = "" + e;
-        ui.gameLoadingText.innerHTML += "<br /><button onclick='client_report_crash(`" + bob + ", " + e.stack + "`)'>Report to dev?</button><br /><br />";
+        ui.gameLoadingText.innerHTML += "<br /><button class='grayButton' onclick='client_report_crash(`loading`, `" + bob + "`, `" + e.stack + "`)'>Report to dev?</button><br /><br />";
     }
 }
+
+window.addEventListener("error", (e) => {
+    let errorMessage = e.message + " ";
+    let errorDetails = e.filename + ":" + e.lineno;
+    let hasItStopped = oldTime;
+
+    setTimeout(() => {
+        if (oldTime == hasItStopped) {
+            // time has stopped, yup that's a crash
+            ui.gameLoadingText.innerHTML = "Looks like the game crashed!<br />Maybe report it to the dev.";
+            ui.gameLoadingText.innerHTML += "<br /><button class='grayButton' onclick='client_report_crash(`freeze`, `" + errorMessage + "`, `" + errorDetails + "`)'>Report to dev?</button><br /><br />";
+            ui.gameLoadingText.style.display = "";
+        }
+    }, 500);
+});
 
 window.addEventListener("load",  () => loadShgabbClicker());

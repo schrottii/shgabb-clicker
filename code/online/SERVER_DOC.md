@@ -24,6 +24,7 @@ npm install ws dotenv mysql2 bcryptjs
 | schema.sql        | Example of what the SQL database looks like
 | .env.example      | Example of what the .env file should look like
 | .env              | Stores database name, password & more - included in .gitignore so it does not get pushed. MUST stay private & unshared
+| crash_reports.txt | Reports by guests and users
 
 # Commands list
 | NR  | Name (client_... / server_...) | Data sent by server 
@@ -72,3 +73,5 @@ Communication between the server.js and SQL database
 | rewardCodeCheckExistence       | code
 | rewardCodeCheckUsed            | code, userID
 | rewardCodeRedeem               | code, userID
+| updateReportCrash              | id
+| getReportCrash                 | id
