@@ -5,7 +5,7 @@ Server-side server logic code
 
 // server version corresponding to game version -- change on update!!
 // this is also why live client needs a seperate server backend running from local/online indev testing
-const serverVersion = "4.7.1";
+const serverVersion = "4.7.2";
 
 // imports & setup
 const http = require('http');
@@ -127,7 +127,8 @@ const server_commands = {
     cloud_upload: (ws, data) => server_cloud_upload(ws, data),
     cloud_download: (ws, data) => server_cloud_download(ws, data),
     logout: (ws, data) => server_account_logout(ws, data),
-    redeem_reward_code: (ws, data) => server_redeem_reward_code(ws, data)
+    redeem_reward_code: (ws, data) => server_redeem_reward_code(ws, data),
+    report_crash: (ws, data) => server_report_crash(ws, data)
 };
 
 
@@ -977,6 +978,107 @@ async function server_redeem_reward_code(ws, data) {
     callClient("redeem_reward_code", ws, { message: "Reward Code redeemed successfully", success: success, valtype: rewardType, value: rewardValue, code: data.body.code, expires: expires, valmessage: valmessage });
 }
 
+// 14. report crash
+async function server_report_crash(ws, data) {
+    // user clicked report button after game crashed during loading OR on error
+    // guest -> log into console + write into file
+    // user -> discord webhook + write into file
+    let success = true;
+    let message = "";
+
+    // guest?
+    if (ws.isGuest || ws.playerID == undefined) {
+        success = false;
+        // guests have no ID so we can't confirm anti-spam
+        // however, we can at least log it into the server...
+        console.log("[!] Crash report from Guest: " + ws.refer + " type " + data.body.type);
+        console.log("[!] " + data.body.e + " " + data.body.stack);
+        console.log("[!] " + data.body.playerInfo + " " + data.body.progress);
+        message += "Logged report into server console successfully<br />";
+    }
+
+    // for both guests and proper users: write into file
+    let fileExists = fs.existsSync("crash_reports.txt");
+    if (!fileExists) {
+        console.log("Creating crash_reports.txt");
+        fs.writeFileSync("crash_reports.txt", "", "utf8");
+        message += "You are the first in the crash reports file, congratulations!<br />";
+    }
+
+    let writingData = "\n\n" + "[!] Crash report from Guest: " + ws.refer + " type " + data.body.type
+        + "\n" + data.body.e + " " + data.body.stack
+        + "\n" + data.body.playerInfo + " " + data.body.progress
+        + "\n" + new Date().toString();
+    writingData.replaceAll("<br />", "\n");
+    writingData.replaceAll("<br>", "\n");
+    let writingSuccess = true;
+
+    try {
+        fs.appendFileSync("crash_reports.txt", writingData);
+    }
+    catch (e) {
+        console.log("Error: couldn't write into crash_reports.txt");
+        message += "Something went wrong with the crash report file!<br />";
+        writingSuccess = false;
+    }
+    if (writingSuccess) {
+        message += "Logged report into crash report file successfully<br />";
+    }
+
+    // everything below is for anti-spam and sending into discord webhook
+
+    // has the player already submitted in the past 24h? ignore then
+    if (success) {
+        let reportedRecently = await database_command("getReportCrash", { id: ws.playerID });
+        if (reportedRecently && reportedRecently.length > 0) {
+            // already reported in last 24h ...
+            message += "Anti-spam: max. 1 report every 24h gets sent directly!<br />";
+            success = false;
+        }
+    }
+
+    // put into db
+    if (success) {
+        let reportIt = await database_command("updateReportCrash", { id: ws.playerID });
+        if (reportIt == false) success = false; // update needs to be successful
+    }
+
+    // let's send it!
+    if (success) {
+        let webhookUrl = process.env.REPORT_WEBHOOK;
+
+        try {
+            let discordData = new FormData();
+
+            discordData.append('payload_json', JSON.stringify({
+                embeds: [{
+                    title: "Shgabb Clicker v" + data.body.gameVersion + " crashed (" + data.body.type + "):",
+                    fields: [
+                        { name: 'Info: ', value: data.body.e + " " + data.body.stack || '' },
+                        { name: 'Loading progress: ', value: data.body.progress || '' },
+                        { name: 'Player: ', value: data.body.playerInfo || '' },
+                        { name: 'User: ', value: ws.refer || '' },
+                    ],
+                    timestamp: new Date().toISOString()
+                }]
+            }));
+
+            await fetch(webhookUrl, {
+                method: 'POST',
+                body: discordData
+            });
+
+            message += "Sent report into webhook successfully!<br />";
+
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    }
+
+    if (message.substr(message.length - 6) == "<br />") message = message.substr(0, message.length - 6);
+    callClient("report_crash", ws, { success: success, message: message });
+}
+
 
 
 // database fun
@@ -1234,6 +1336,20 @@ async function database_command(cmdname = "", data = {}) {
                 [results] = await db_connection.query(
                     "INSERT INTO shg_reward_redeemed (reward_id, user_id) VALUES (?, ?);",
                     [data.code, data.userID]
+                );
+                break;
+
+            case "updateReportCrash":
+                [results] = await db_connection.query(
+                    "INSERT INTO shg_report_crashes (user_id, reports) VALUES (?, reports + 1) ON DUPLICATE KEY UPDATE reports = reports + 1;",
+                    [data.id]
+                );
+                break;
+
+            case "getReportCrash":
+                [results] = await db_connection.query(
+                    "SELECT * FROM `shg_report_crashes` WHERE user_id = ? AND last_activity < now() + INTERVAL 1 DAY LIMIT 1;",
+                    [data.id]
                 );
                 break;
         }

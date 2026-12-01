@@ -16,7 +16,7 @@ function getScrapyardPrice(level = game.scrapyardLevel){
 }
 
 function renderScrapyard() {
-    let render = "<img src='images/currencies/artifactscrap.png' class='scrapyard' onclick='clickScrapyard();' onmousedown='holdScrapyard();' onmouseup='leaveScrapyard();' />";
+    let render = "<img src='images/features/scrapyard.png' class='scrapyard' onclick='clickScrapyard();' onmousedown='holdScrapyard();' onmouseup='leaveScrapyard();' />";
 
     render += "<br /><br /><div class='sectionBG'>";
     render += "Scrapyard level: " + game.scrapyardLevel;

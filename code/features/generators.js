@@ -50,7 +50,7 @@ class Generator {
 
     render() {
         let render = `<div class='generatorButton' style='width: 45%;'>`
-        render = render + "<b>" + '<img class="currency" src="images/generators.png" />   ' + this.name + '   <img class="currency" src="images/generators.png" />' + "</b>";
+        render = render + "<b>" + '<img class="currency" src="images/features/generators.png" />   ' + this.name + '   <img class="currency" src="images/features/generators.png" />' + "</b>";
         render = render + "<br />Level: " + this.getLevel();
         render = render + "<br />Effect: +" + fn(this.currentEffect()) + " prod/s";
         render = render + "<br />Prod: x" + fn(this.currentProd()) + " Genpoints/s";

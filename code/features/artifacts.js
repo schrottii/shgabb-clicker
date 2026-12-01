@@ -329,7 +329,7 @@ class Artifact {
         // what you see is what you get.
         return `<` + (clickable ? "button" : "div") + ` class='artifact' ` + (clickable ? `onclick='clickArtifact(` + this.ID + ", " + clg + `)'` : "") + ` style='background-color: ` + this.renderBG() + ";" + (clickable ? "" : " width: " + width + "%; margin: auto;" + (width < 50 ? " display: inline-block;" : "")) + "'>"
             + (this.isActive() === undefined ? "" : "<div style='position: absolute; top: 0%; width: 100%; height: 18px; background-color: " + (this.isActive() ? "rgb(80, 240, 80, 0.3)" : "rgb(200, 80, 80, 0.2)") + ";'></div>")
-            + (settings.artifactImages ? "<image src='images/arti/" + this.image + "' width='32px' height='32px' style='float: left; top: 0px; left: 0px; position: absolute; top: 0;'>" : "")
+            + (settings.artifactImages ? "<image src='images/arti/" + this.image + "' width='32px' height='32px' style='float: left; top: 0px; left: 0px; position: absolute;'>" : "")
             + "<span style='float: right; position: absolute; top: 0; right: 0; text-align: right;'>"
             + (this.isEquipped() && !this.isUpgradable() ? "<b>[EQUIPPED]</b><br>" : "")
             + (cursedArtifacts.includes(this.ID) ? "<b>[CURSED]</b><br>" : "")
@@ -614,8 +614,8 @@ function renderArtifacts() {
         let sRender = "<div style='color: black'>";
         for (let aq in game.aeqi) {
             if (getArtifact(game.aeqi[aq]) == undefined) continue;
-            if (aq % 2 == 0) sRender = sRender + "<br />";
-            sRender = sRender + (getArtifact(game.aeqi[aq]).render(false, false, 45));
+            if (aq % 2 == 0 && window.innerWidth > 960) sRender = sRender + "<br />";
+            sRender = sRender + (getArtifact(game.aeqi[aq]).render(false, false, window.innerWidth > 960 ? 45 : 90));
         }
         sRender = sRender + "</div>";
         ui.currentArtis.innerHTML = sRender;
@@ -878,6 +878,7 @@ function gambleArtifact(r) {
 }
 
 function awardArtifact(id) {
+    if (getArtifact(id) == undefined) return;
     if (!game.a.includes(id)) {
         game.a.push(id);
         statIncrease("artisFound", 1);

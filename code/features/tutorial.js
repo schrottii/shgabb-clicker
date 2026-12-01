@@ -37,8 +37,8 @@ function startTutorial(setProgress = 0) {
         let isComplete = tutorialTexts[game.tutorialProgress][2]() == true;
 
         // animate lucie :3
-        if (ui.tutorial.image.src.includes("images/slimegirl.png")) ui.tutorial.image.src = "images/slimegirl2.png";
-        else ui.tutorial.image.src = "images/slimegirl.png";
+        if (ui.tutorial.image.src.includes("images/features/slimegirl.png")) ui.tutorial.image.src = "images/features/slimegirl2.png";
+        else ui.tutorial.image.src = "images/features/slimegirl.png";
 
         // toggle appearance of the "Next" button
         if (isComplete) {

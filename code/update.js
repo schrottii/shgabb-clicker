@@ -2,10 +2,63 @@
 
 // Game version and patch notes
 
-const gameVersion  = "4.7.1";
+const gameVersion  = "4.7.2";
 const versionTitle = "Servant of the Clouds";
 
 const currentPatchNotes = `
+-> PWA:
+- Added PWA support!
+- It's like installing an app from the browser (if supported), with offline access, automatic updating & lack of browser UI
+- Supported by most browsers (not Firefox PC)
+
+-> Crash Reports:
+- 5. Server feature: reporting crashes directly to the dev!
+- Reporting loading crashes already existed in a primitive way, but it was temporarily disabled by a third party
+- Now it's back and runs via the server (secure webhook)
+- If the game crashes/freezes after loading, it will now (usually) be recognized and open up the ability for a report as well
+- It now also sends more details on where the error occurs
+- Details on the user are still the same (ingame name, HMS, playtime, version, likeliness of being a cheater)
+- Max. 1 report in 24h from the same user, to avoid spam (or reporting the same thing multiple times in a row)
+- It's not possible for reports by guests to be sent to the webhook
+- Reports by both guests and users are also written into a crash_reports.txt file
+
+-> Server:
+- Added modal: Server Disconnect (lists common causes, shows reconnect time)
+- Reconnect cooldown is now reset after a successful connect
+- Register now says that a password must have at least 6 characters (if rejected because too short/empty)
+
+-> Balnoom Accounts:
+- Added eye button to toggle password visibility
+- Improved input detection for onscreen keyboards
+- Improved Reset Password modal UI (around the two password fields)
+
+-> Achievements:
+- Added Filter ability! (All, Only unlocked, Only locked, Recents, New)
+- Filter is saved & is considered by pages
+- Recents: shows the last 20 obtained (no pages)
+- New: shows the 20 most recent Achievements added (no pages)
+- Order of Achievements stays the same
+
+- Added golden backgrounds to the info and page buttons
+- Info is now split left-right, on mobile 2 rows
+- Changed Achievement design (image at top, black border if locked, smaller text, even smaller if long)
+- Design is no longer bound to Artifacts
+
+-> Cosmetics:
+- Changed design (thicker border, smaller text, smaller overall, bigger Banners)
+- Design is no longer bound to Artifacts
+
+-> Sidebar:
+- Normal click button is no longer visible when enabled
+- Empty space around said click button gets killed
+- On small displays, the Artifacts are now wide and limited to 1 per row
+
+-> Other:
+- Replaced Favicon (shgabb PFP from v2.1 -> actual game logo)
+- Moved and organized dozens of images with new subdirs
+- Fixed Scrapyard not using its own image (Artifact Scrap instead)
+
+v4.7.1
 -> Cloud Save:
 - Settings are now uploaded along with the save
 - When downloading, you can choose to also load the settings (or only the save), using the new button "Load this save + settings"

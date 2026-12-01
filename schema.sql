@@ -76,3 +76,11 @@ CREATE TABLE IF NOT EXISTS `shg_reward_redeemed` (
   `user_id` INT NOT NULL,
   `created` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- crash report activity, to avoid spam
+CREATE TABLE IF NOT EXISTS `shg_report_crashes` (
+  `user_id` INT PRIMARY KEY,
+  `last_activity` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `reports` INT DEFAULT 0,
+  FOREIGN KEY (`user_id`) REFERENCES `tbl_users`(`id`) ON DELETE CASCADE
+);

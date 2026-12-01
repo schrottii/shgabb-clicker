@@ -250,6 +250,7 @@ function toggleBoostFilters() {
 
 function toggleSidebar() {
     ui.sosobar.style.display = "none";
+
     if (settings.sidebar == true) {
         // slide in and fade in animation
         ui.SIDEBAR.style.opacity = 0;
@@ -285,6 +286,22 @@ function toggleSidebar() {
                 }
             }
         }, 10);
+    }
+
+    // UI toggles
+    if (settings.sidebar == false) {
+        document.getElementById("nonside-br1").style.display = "";
+        document.getElementById("nonside-br2").style.display = "";
+        document.getElementById("nonside-br3").style.display = "";
+        ui.clickButton.style.display = "inline-block";
+        ui.clickButton2.style.display = "none";
+    }
+    else {
+        document.getElementById("nonside-br1").style.display = "none";
+        document.getElementById("nonside-br2").style.display = "none";
+        document.getElementById("nonside-br3").style.display = "none";
+        ui.clickButton.style.display = "none";
+        ui.clickButton2.style.display = "inline-block";
     }
 }
 

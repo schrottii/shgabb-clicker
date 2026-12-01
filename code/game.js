@@ -351,6 +351,7 @@ var settings = {
     sidebar: false,
     sidebarWidth: 19,
     notifications: {},
+    achievementFilter: "all",
 
     // design
     background: false,

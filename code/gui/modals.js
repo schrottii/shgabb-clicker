@@ -103,7 +103,7 @@ modals = {
         <br /><br /><br style='clear: both;' />
         <span style='float: right;'><sub>${legalOwner}</sub></span><br style='clear: both;' />
         <span style='float: center;'><sub>${legalLinks}</sub></span><br style='clear: both; margin-bottom: 48px;' />
-        <span style='float: left; margin-top: -48px;'><img src='images/bananatree.png' /></span>
+        <span style='float: left; margin-top: -48px;'><img src='images/features/bananatree.png' /></span>
         `,
         (m, tick) => {
             m.write("modal-playername", game.profile.name + "<br />HMS: " + game.stats.hms + "<br />Play time: " + (game.stats.playTime > 18000 ? (statLoader("playTime", false) / 3600).toFixed(1) + " hours" : statLoader("playTime")));
@@ -136,7 +136,7 @@ modals = {
         <br /><br /><br style='clear: both;' />
         <span style='float: right;'><sub>${legalOwner}</sub></span><br style='clear: both;' />
         <span style='float: center;'><sub>${legalLinks}</sub></span><br style='clear: both; margin-bottom: 48px;' />
-        <span style='float: left; margin-top: -48px;'><img src='images/welcome.png' /></span>
+        <span style='float: left; margin-top: -48px;'><img src='images/server/welcome.png' /></span>
         `,
         (m, tick) => {
             m.write("modal-newsavetext", !isSaveExisting() ? "If you are ready to start your journey:" : "Pressing this will create a new save and DELETE the one you currently have. (" + game.stats.hms + " HMS)")
@@ -171,9 +171,9 @@ modals = {
 
         <div id="loginArea" style="display: none;">
             <table align='center' style="background-color: rgb(150, 150, 255); font-size: 24px;">
-            <tr><td><input id="cloudSave-username" type="text" maxlength="32" size="32" style="font-size: 24px;"></td><td>Username</td></tr>
-            <tr><td><input id="cloudSave-password" type="password" maxlength="64" size="32" style="font-size: 24px;"></td><td>Password</td></tr>
-            <tr><td><input id="cloudSave-email" type="text" maxlength="64" size="32" style="font-size: 24px;"></td><td>E-Mail (optional)</td></tr>
+            <tr><td><input id="cloudSave-username" type="text" inputmode="text" maxlength="32" size="32" style="font-size: 24px;"></td><td>Username</td></tr>
+            <tr><td><input id="cloudSave-password" type="password" inputmode="text" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('cloudSave-password');" style='float: left;' src='images/server/eye.png' />Password</td></tr>
+            <tr><td><input id="cloudSave-email" type="email" inputmode="email" maxlength="64" size="32" style="font-size: 24px;"></td><td>E-Mail (optional)</td></tr>
             </table>
 
             <button class="shbookButton modalButton" onclick="client_account_register();">Register</button>
@@ -183,14 +183,14 @@ modals = {
 
         <div id="cloudsaveArea" style="display: none;">
             <h3>Open cloud save</h3>
-            <button class="shbookButton modalButton" onclick="toggleModal('accountmanagement', 'close'); toggleModal('cloudsave');"><img src="images/cloudsave.png" class="currency" /> Cloud Save</button><br />
+            <button class="shbookButton modalButton" onclick="toggleModal('accountmanagement', 'close'); toggleModal('cloudsave');"><img src="images/server/cloudsave.png" class="currency" /> Cloud Save</button><br />
             <br /><br />
         </div>
         <span id="cloudsaveloggedout"></span>
 
         <div id="verifyCodeArea" style="display: none;">
             <h3>Verify e-mail</h3>
-            <input id="verify-code" type="text" maxlength="6" size="6" style="font-size: 24px;"></td><td>6 digit verify code
+            <input id="verify-code" type="text" maxlength="6" size="6" inputmode="numeric" style="font-size: 24px;"></td><td>6 digit verify code
             <button class="shbookButton modalButton" onclick="client_verify_email();">Verify</button>
             <br />
             <button class="shbookButton modalButton" onclick="client_resend_verification();">Resend Verification</button>
@@ -210,6 +210,12 @@ modals = {
         </div>
         `,
         (m, tick) => {
+            if (!isConnectedToServer()) {
+                toggleModal("accountmanagement", "close");
+                toggleModal("serverdisconnect");
+                return;
+            }
+
             document.getElementById("loginArea").style.display = isLoggedIn ? "none" : "";
             document.getElementById("logoutArea").style.display = !isLoggedIn ? "none" : "";
 
@@ -228,7 +234,7 @@ modals = {
             }
         }
     ),
-    "cloudsave": new Modal("<img src='images/cloudsave.png' class='currency' /> Cloud Save",
+    "cloudsave": new Modal("<img src='images/server/cloudsave.png' class='currency' /> Cloud Save",
         `
         <span id="cloudSaveStatus"></span><br /><br />
 
@@ -248,6 +254,11 @@ modals = {
         </div>
         `,
         (m, tick) => {
+            if (!isConnectedToServer()) {
+                toggleModal("accountmanagement", "close");
+                toggleModal("serverdisconnect");
+                return;
+            }
             if (!isLoggedIn) {
                 toggleModal("cloudsave", "close");
                 toggleModal("accountmanagement");
@@ -281,8 +292,10 @@ modals = {
         <span id="accountLoginStatus"></span><br /><br />
 
         Enter your new password here. <br />
-        <input id="newpassword" type="password" maxlength="64" size="32" style="font-size: 24px;"> New password <br />
-        <input id="newpassword2" type="password" maxlength="64" size="32" style="font-size: 24px;"> Repeat new password <br />
+        <table align='center' style="background-color: rgb(150, 150, 255); font-size: 24px;">
+            <tr><td><input id="newpassword" type="password" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('newpassword');" src='images/server/eye.png' /></td><td>New password</td></tr>
+            <tr><td><input id="newpassword2" type="password" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('newpassword2');" src='images/server/eye.png' /></td><td>Repeat new password</td></tr>
+        </table>
 
         <button class="shbookButton modalButton" onclick="client_submit_new_password();">Change</button>
         `,
@@ -304,6 +317,29 @@ modals = {
         `,
         (m, tick) => {
 
+        }
+    ),
+    "serverdisconnect": new Modal("Server Disconnect",
+        `
+        Could not connect to server. Likely causes: <br />
+        <ul>
+            <li>Server is temporarily down</li>
+            <li>No internet connection</li>
+            <li>Accessing via HTTP (not HTTPS)</li>
+            <li>Not connected yet (right after opening the game)</li>
+        </ul>
+        <br />
+
+        <span id="disconnectStatus"></span>
+        
+        `,
+        (m, tick) => {
+            if (isConnectedToServer()) {
+                toggleModal("serverdisconnect", "close");
+                return;
+            }
+
+            m.write("disconnectStatus", "Disconnected<br />" + renderServerReconnectText(time));
         }
     )
 };
@@ -340,4 +376,13 @@ function copyCloudSave() {
 
     exportGame("gimme", JSON.parse(loadedCloudSave));
     document.getElementById("cloudSaveStatus").innerHTML = "Copied save to clipboard";
+}
+
+function eyePassword(element) {
+    let el = document.getElementById(element);
+    if (el == undefined) return false;
+
+    if (el.type == "password") el.type = "text";
+    else el.type = "password";
+    return true;
 }

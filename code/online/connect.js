@@ -24,7 +24,7 @@ async function callServer(command, body = "") {
     }
     else {
         console.log("Can't communicate with server: socket not ready");
-        document.getElementById("serverStatusImage").src = "images/done.png";
+        document.getElementById("serverStatusImage").src = "images/server/done.png";
     }
 }
 
@@ -33,7 +33,9 @@ function onServerConnect() {
     client_account_logincheck();
     //client_account_logincheck();
 
-    document.getElementById("serverStatusImage").src = "images/active.png";
+    timeOutProgress = 0; // reset
+
+    document.getElementById("serverStatusImage").src = "images/server/active.png";
 }
 
 function connectToServer() {
@@ -65,7 +67,7 @@ function connectToServer() {
     };
 
     socket.onmessage = (event) => {
-        document.getElementById("serverStatusImage").src = "images/active.png";
+        document.getElementById("serverStatusImage").src = "images/server/active.png";
 
         try {
             let data = JSON.parse(event.data);
@@ -108,6 +110,9 @@ function connectToServer() {
                 case "redeem_reward_code":
                     client_redeem_reward_code_reply(data);
                     break;
+                case "report_crash":
+                    client_report_crash_reply(data);
+                    break;
 
                 // reply only
                 case "old_version":
@@ -144,7 +149,7 @@ function disconnectFromServer() {
     //socket.close();
     isLoggedIn = false;
     client_account_logout();
-    document.getElementById("serverStatusImage").src = "images/done.png";
+    document.getElementById("serverStatusImage").src = "images/server/done.png";
 }
 
 function renderServerReconnectText(time) {

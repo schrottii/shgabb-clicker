@@ -57,7 +57,7 @@ async function client_account_register() {
         callServer("register", { username: userName, password: userPassword, email: userEmail });
     }
     else {
-        if (document.getElementById("accountLoginStatus")) document.getElementById("accountLoginStatus").innerHTML = "Username and password can't be empty!";
+        if (document.getElementById("accountLoginStatus")) document.getElementById("accountLoginStatus").innerHTML = "Username and password can't be empty!<br />Password must be at least 6 characters long.";
     }
 }
 
@@ -367,4 +367,27 @@ function client_redeem_reward_code_reply(data) {
 
         game.red_rew.push([data.code, data.expires]); // still needed for achievement and such
     }
+}
+
+// 14. /report_crash
+async function client_report_crash(type, errormessage, stack) {
+    if (!isConnectedToServer()) {
+        // might have crashed before even trying, so let's try...
+        connectToServer();
+        setTimeout(() => { client_report_crash(type, errormessage, stack); }, 1000);
+        return;
+    }
+
+    let playerInfo = "";
+    if (game != undefined && game.stats.hms > 0) {
+        playerInfo = game.profile.name + " (" + game.stats.hms + " HMS, v" + game.profile.startVer + ", " + (game.stats.playTime / 3600).toFixed(0) + "h, " + game.sus + ")";
+    }
+    updateGameLoadingText();
+
+    callServer("report_crash", { playerInfo: playerInfo, progress: ui.gameLoadingText.innerHTML, type: type, e: errormessage, stack: stack, gameVersion: gameVersion });
+}
+
+function client_report_crash_reply(data) {
+    // success, message
+    ui.gameLoadingText.innerHTML = "Thanks for reporting and sorry for the inconvenience...<br /><br />" + data.message;
 }
