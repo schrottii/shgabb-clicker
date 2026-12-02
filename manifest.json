@@ -16,6 +16,6 @@
     }
   ],
   "display": "fullscreen",
-  "orientation": "natural",
+  "orientation": "any",
   "start_url": "index.html"
 }

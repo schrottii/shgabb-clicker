@@ -17,6 +17,7 @@ body {
     font-family: Rw;
     max-width: 100%;
     overflow-x: hidden;
+    overscroll-behavior-y: none;
 }
 
 img {
@@ -238,6 +239,7 @@ progress {
     border-radius: 16px;
     border-bottom-left-radius: 2px;
     border-bottom-right-radius: 2px;
+    font-size: 20px;
 }
 
 .quoteClass {
@@ -259,6 +261,7 @@ progress {
 @media only screen and (min-width: 768px) {
     .gameName {
         width: 640px;
+        font-size: 24px;
     }
     .quoteClass {
         font-size: 20px;
@@ -1011,16 +1014,29 @@ progress {
 .achievementsAmount {
     margin-right: 80%;
 }
+
 .achievementsBoost {
     margin-left: -40%;
 }
+
+.achievementFilterButton {
+    width: 200px;
+    position: absolute;
+    right: 2%;
+}
+
 @media only screen and (max-width: 768px) {
     .achievementsAmount {
         margin-right: unset;
         clear: both;
         display: block;
     }
+
     .achievementsBoost {
         margin-left: unset;
+    }
+
+    .achievementFilterButton {
+        position: unset;
     }
 }
