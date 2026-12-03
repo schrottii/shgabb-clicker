@@ -403,6 +403,10 @@ function changePlayerName() {
 
         checkAchievement(87);
         renderPlayerProfile();
+
+        if (newName.substr(0, 5) == "zoom=") {
+            document.body.style.zoom = newName.split("zoom=")[1] + "%";
+        }
     }
 }
 
