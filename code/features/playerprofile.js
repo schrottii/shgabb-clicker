@@ -405,7 +405,11 @@ function changePlayerName() {
         renderPlayerProfile();
 
         if (newName.substr(0, 5) == "zoom=") {
-            document.body.style.zoom = newName.split("zoom=")[1] + "%";
+            document.body.style.zoom = "" + newName.split("zoom=")[1] + "%";
+        }
+
+        if (newName.substr(0, 7) == "zoometa") {
+            document.querySelector('meta[name="viewport"]').setAttribute("content", "width=device-width, initial-scale=0.5, maximum-scale=2.0, user-scalable=yes");
         }
     }
 }
