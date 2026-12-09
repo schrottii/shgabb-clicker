@@ -1,11 +1,14 @@
 /* 
+    Color sheet:
     #2e269a    dark shgabb
     #01f8fd    light shgabb
 */
 
 /* ===================================================== */
 /* BASICS. ESSENTIALS. */
+/* #region essentials */
 /* ===================================================== */
+
 body {
     /*    background-color: black;*/
     background-image: url("../images/backgrounds/bg-normal.png");
@@ -204,6 +207,7 @@ progress {
     border-radius: 16px;
 }
 
+/* optional, to make it brighter on hover, not all section bgs do that */
 .sectionBGLighter {
     transition: 0.2s;
 }
@@ -211,6 +215,7 @@ progress {
         filter: brightness(150%);
     }
 
+/* for the buttons in rows to change the section (e.g. shgabb, sw, gs) */
 .sectionSelection {
     border: 4px solid;
     border-radius: 4px;
@@ -225,8 +230,48 @@ progress {
     }
 }
 
+/* this is used for cImg to resize the image into the line */
+.inlineCurrency {
+    pointer-events: none;
+    width: 1em;
+    height: 1em;
+    position: relative;
+    bottom: -0.25em;
+}
+
+.currency {
+    width: 32px;
+    height: 32px;
+    position: relative;
+    bottom: -8px;
+    margin-bottom: 4px;
+    margin-top: -8px;
+}
+
+/* less used now but basically the default button design */
+.grayButton {
+    background-color: rgb(200, 200, 200);
+    color: rgb(8, 8, 8);
+    border: 3px solid;
+    border-color: rgb(175, 175, 175);
+    border-radius: 6px;
+    margin: 0px 2px 0px 2px;
+    font-size: 18px;
+    text-align: center;
+    font-family: Rw;
+}
+
+    .grayButton:hover {
+        filter: brightness(120%);
+        transition: 0.3s;
+    }
+/* #endregion essentials */
+
+
+
 /* ===================================================== */
 /* TOP */
+/* #region top */
 /* ===================================================== */
 .gameName {
     width: 400px;
@@ -283,7 +328,6 @@ progress {
         max-width: 60%;
     }
 }
-
 .clickButton {
     background-color: white;
     background: linear-gradient(to left, #1db5bf, #2e269a);
@@ -309,25 +353,96 @@ progress {
     filter: brightness(120%);
 }
 
-.currency {
-    width: 32px;
-    height: 32px;
-    position: relative;
-    bottom: -8px;
+.tutorialButton {
+    height: 46px;
     margin-bottom: 4px;
-    margin-top: -8px;
+    width: 30%;
+    background-color: #2e269a;
+    color: #01f8fd;
+    font-size: 24px;
 }
 
-.inlineCurrency {
-    pointer-events: none;
-    width: 1em;
-    height: 1em;
-    position: relative;
-    bottom: -0.25em;
+.accountButton {
+    position: absolute;
+    right: 2%;
+    top: 16px;
+    height: 40px;
+    background-color: #2e269a;
+    width: 100px;
+    border-radius: 12px;
 }
+
+@media only screen and (max-width: 768px) {
+    .accountButton {
+        top: 1%;
+        width: 72px;
+    }
+}
+/* #endregion top */
+
+
+
+/* ===================================================== */
+/* MODALS */
+/* #region modals */
+/* ===================================================== */
+/* MODALS (thx w3) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0, 0, 0);
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+    background-color: #01f8fd;
+    color: #2e269a;
+    margin: 2% auto;
+    padding: 20px;
+    border: 4px solid blue;
+    border-radius: 12px;
+    min-height: 128px;
+    width: 77%;
+}
+
+.modal-close {
+    margin-top: -24px;
+    vertical-align: top;
+    color: rgb(75, 75, 175);
+    float: right;
+    font-size: 64px;
+    font-weight: bold;
+    cursor: crosshair;
+    width: 60px;
+}
+
+.modalButton {
+    background-image: url('../images/textures/texture-modalbutton.png');
+    border-color: rgb(75, 75, 175);
+    display: inline-block;
+    min-width: 160px;
+    height: 64px;
+    vertical-align: middle;
+}
+
+@media only screen and (max-width: 768px) {
+    .modalButton {
+        min-width: 64px;
+    }
+}
+/* #endregion modals */
+
+
 
 /* ===================================================== */
 /* UPGRADES */
+/* #region upgrades */
 /* ===================================================== */
 /* this contains the upgrade buttons */
 .upgradesContainer {
@@ -442,62 +557,22 @@ progress {
         filter: brightness(120%);
         transition: 0.3s;
     }
-    
-.witchButton {
-    background-color: rgb(8, 8, 8);
-    background-image: url("../images/textures/texture-witch.png");
-    background-size: 100%;
-    color: white;
-    border: 2px solid;
-    border-color: rgb(40, 20, 60);
-    border-radius: 12px;
-    margin: 4px 2px 4px 2px;
-    padding: 6px 0px 2px 0px;
-    width: 420px;
-}
+/* #endregion upgrades */
 
-    .witchButton:hover {
-        filter: brightness(120%);
-        transition: 0.3s;
-    }
 
-.generatorButton {
-    background-image: url("../images/textures/texture-generators.png");
-    background-size: 100%;
-    border: 4px solid;
-    border-color: #6F250E;
-    border-radius: 4px;
-    margin: 4px 4px 4px 4px;
-    font-size: 16px;
-    text-align: center;
-    font-family: Rw;
-    color: black;
-}
-
-.generatorButton2 {
-    background-image: url("../images/textures/texture-generators2.png");
-    background-color: rgb(255, 0, 0, 0);
-    padding: 0% 2% 0% 2%;
-    outline: none;
-    border: none;
-    transition: 1s;
-}
-
-.generatorButton2:hover {
-    filter: brightness(150%);
-}
-
-.generatorBG {
-    background-image: url("../images/textures/texture-generatorsb.png");
-    border-radius: 12px;
-    color: white;
-    margin: auto;
-    max-width: 800px;
-}
 
 /* ===================================================== */
-/* GEMS / ARTIFACTS / CHALLENGES / MINIGAMES */
+/* GEMS / ARTIFACTS / CHALLENGES / GENERATORS / MINIGAMES / EVENTS */
+/* #region gems */
 /* ===================================================== */
+/* GEMS */
+.gemTexture {
+    background-image: url('../images/textures/texture-gem.png');
+    background-size: 100% 100%;
+    border-color: orangered;
+}
+
+/* ARTIFACTS */
 .artifact {
     color: black;
     text-align: center;
@@ -540,7 +615,7 @@ progress {
     font-family: Rw;
 }
 
-
+/* CHALLENGES */
 .challenge {
     text-align: center;
     margin: 0px 0px 0px 0px;
@@ -563,6 +638,54 @@ progress {
         filter: brightness(80%);
     }
 
+/* GENERATORS */
+.generatorButton {
+    background-image: url("../images/textures/texture-generators.png");
+    background-size: 100%;
+    border: 4px solid;
+    border-color: #6F250E;
+    border-radius: 4px;
+    margin: 4px 4px 4px 4px;
+    font-size: 16px;
+    text-align: center;
+    font-family: Rw;
+    color: black;
+}
+
+.generatorButton2 {
+    background-image: url("../images/textures/texture-generators2.png");
+    background-color: rgb(255, 0, 0, 0);
+    padding: 0% 2% 0% 2%;
+    outline: none;
+    border: none;
+    transition: 1s;
+}
+
+.generatorButton2:hover {
+    filter: brightness(150%);
+}
+
+.generatorBG {
+    background-image: url("../images/textures/texture-generatorsb.png");
+    border-radius: 12px;
+    color: white;
+    margin: auto;
+    max-width: 800px;
+}
+
+/* MINIGAMES */
+.scrapyard {
+    width: 192px;
+    height: 192px;
+}
+.scrapyard:active {
+    transform: scale(0.8);
+    animation-duration: 1s;
+}
+/* #endregion gems */
+/* #region events */
+
+/* EVENTS */
 .chineseOffer {
     text-align: center;
     margin: 0px 2px 4px 2px;
@@ -636,10 +759,95 @@ progress {
         filter: brightness(60%);
     }
 
+    
+.witchButton {
+    background-color: rgb(8, 8, 8);
+    background-image: url("../images/textures/texture-witch.png");
+    background-size: 100%;
+    color: white;
+    border: 2px solid;
+    border-color: rgb(40, 20, 60);
+    border-radius: 12px;
+    margin: 4px 2px 4px 2px;
+    padding: 6px 0px 2px 0px;
+    width: 420px;
+}
+
+    .witchButton:hover {
+        filter: brightness(120%);
+        transition: 0.3s;
+    }
+
+.cake {
+    width: 50%;
+    max-width: 256px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+/* #endregion events */
+
+
+
 /* ===================================================== */
-/* STATS / ACHIEVEMENTS / SOCIAL */
+/* PROFILE / STATS / ACHIEVEMENTS / SETTINGS / SOCIAL */
+/* #region profile */
 /* ===================================================== */
 
+/* PROFILE */
+.playerProfile {
+    width: 98%;
+    text-align: center;
+    position: sticky;
+}
+
+@media only screen and (min-width: 768px) {
+    .playerProfile {
+        width: 86%;
+    }
+}
+
+@media only screen and (min-width: 1280px) {
+    .playerProfile {
+        width: 74%;
+    }
+}
+
+.cosmetic {
+    color: black;
+    text-align: center;
+    margin: 2px 2px 2px 2px;
+    border: 6px ridge pink;
+    border-radius: 8px;
+    height: 120px;
+    width: 32%;
+    vertical-align: top;
+    font-size: 14px;
+    font-family: Rw;
+    position: sticky;
+}
+
+    .cosmetic:hover {
+        filter: brightness(90%);
+        transition: 0.2s;
+    }
+
+    .cosmetic:active {
+        filter: brightness(80%);
+    }
+
+@media only screen and (min-width: 768px) {
+    .cosmetic {
+        width: 19%;
+    }
+}
+@media only screen and (min-width: 1440px) {
+    .cosmetic {
+        width: 9.5%;
+    }
+}
+
+/* STATS / SOCIAL */
 /* sq1 social sq2 stats apparently */
 .square {
     background-color: rgb(128, 128, 128, 0.7);
@@ -687,289 +895,24 @@ progress {
         margin-left: auto;
     }
 }
-
-.grayButton {
-    background-color: rgb(200, 200, 200);
-    color: rgb(8, 8, 8);
-    border: 3px solid;
-    border-color: rgb(175, 175, 175);
-    border-radius: 6px;
-    margin: 0px 2px 0px 2px;
-    font-size: 18px;
-    text-align: center;
-    font-family: Rw;
+.patchNotesArea {
+    max-height: 80vh;
+    overflow-y: scroll;
+    background-color: rgba(0, 0, 0, 0.2);
 }
 
-    .grayButton:hover {
-        filter: brightness(120%);
-        transition: 0.3s;
-    }
-
-.settingButton, .settingButton2 {
-    background-color: rgb(20, 20, 30);
-    color: rgb(240, 240, 255);
-    border: 4px solid rgb(40, 40, 60);
-    border-radius: 12px;
+.socialLink {
+    text-align: center;
     font-size: 24px;
-    text-align: center;
-    font-family: Rw;
-    margin: 2px 2px 2px 2px;
-    padding: 4px 8px 4px 8px;
-    width: 48%;
-    vertical-align: top;
+    float: left;
+    width: 46%;
+    min-width: 100px;
+    min-height: 200px;
+    align-content: center;
+    margin-top: 12px;
 }
 
-    .settingButton:hover {
-        filter: brightness(60%);
-        transition: 0.2s;
-    }
-
-.settingButton2 {
-    max-width: 100%;
-}
-
-@media only screen and (min-width: 768px) {
-    .settingButton {
-        width: 24%;
-    }
-}
-
-.playerProfile {
-    width: 98%;
-    text-align: center;
-    position: sticky;
-}
-
-@media only screen and (min-width: 768px) {
-    .playerProfile {
-        width: 86%;
-    }
-}
-
-@media only screen and (min-width: 1280px) {
-    .playerProfile {
-        width: 74%;
-    }
-}
-
-.cake {
-    width: 50%;
-    max-width: 256px;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.shbookClass {
-    background-color: #AFC3D6;
-    color: #2e269a;
-    border: 4px solid black;
-    font-size: 20px;
-    text-align: center;
-    font-family: Rw-title;
-}
-
-    .shbookClass:hover {
-        filter: brightness(80%) contrast(120%);
-        transition: 0.3s;
-    }
-
-.missionStep {
-    border-bottom: 2px solid gray;
-    border-right: 2px solid gray;
-    margin: 0px 3px 4px 3px;
-}
-
-.listLeft {
-    display: inline-block;
-    text-align: left;
-}
-
-.listCenter {
-    display: inline-block;
-    text-align: center;
-}
-
-.listRight {
-    display: inline-block;
-    text-align: right;
-}
-
-.scrapyard {
-    width: 192px;
-    height: 192px;
-}
-.scrapyard:active {
-    transform: scale(0.8);
-    animation-duration: 1s;
-}
-
-.lefterText {
-    margin-left: 6%;
-    text-align: right;
-}
-
-.middleText {
-    text-align: center;
-}
-
-.righterText {
-    margin-right: 6%;
-    text-align: left;
-}
-
-@media only screen and (min-width: 768px) {
-    .lefterText {
-        margin-right: 10%;
-    }
-    .righterText {
-        margin-left: 10%;
-    }
-}
-
-.shbookButton {
-    background-image: url('../images/textures/texture-lore2.png');
-    background-size: cover;
-    color: rgb(247, 247, 247);
-    border: 3px solid;
-    border-color: rgb(175, 175, 175);
-    border-radius: 6px;
-    padding: 4px 8px 4px 8px;
-    margin: 0px 2px 0px 2px;
-    font-size: 20px;
-    text-align: center;
-    font-family: Rw;
-    overflow-y: clip;
-    transition: 0.3s;
-}
-
-    .shbookButton a {
-        color: rgb(207, 207, 255);
-    }
-
-    .shbookButton:hover {
-        filter: brightness(120%);
-    }
-
-
-    
-/* MODALS (thx w3) */
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 1;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgb(0, 0, 0);
-    background-color: rgba(0, 0, 0, 0.4);
-}
-
-.modal-content {
-    background-color: #01f8fd;
-    color: #2e269a;
-    margin: 2% auto;
-    padding: 20px;
-    border: 4px solid blue;
-    border-radius: 12px;
-    min-height: 128px;
-    width: 77%;
-}
-
-.modal-close {
-    margin-top: -24px;
-    vertical-align: top;
-    color: rgb(75, 75, 175);
-    float: right;
-    font-size: 64px;
-    font-weight: bold;
-    cursor: crosshair;
-    width: 60px;
-}
-
-.modalButton {
-    background-image: url('../images/textures/texture-modalbutton.png');
-    border-color: rgb(75, 75, 175);
-    display: inline-block;
-    min-width: 160px;
-    height: 64px;
-    vertical-align: middle;
-}
-
-@media only screen and (max-width: 768px) {
-    .modalButton {
-        min-width: 64px;
-    }
-}
-
-.gemTexture {
-    background-image: url('../images/textures/texture-gem.png');
-    background-size: 100% 100%;
-    border-color: orangered;
-}
-
-.tutorialButton {
-    height: 46px;
-    margin-bottom: 4px;
-    width: 30%;
-    background-color: #2e269a;
-    color: #01f8fd;
-    font-size: 24px;
-}
-
-.accountButton {
-    position: absolute;
-    right: 2%;
-    top: 16px;
-    height: 40px;
-    background-color: #2e269a;
-    width: 100px;
-    border-radius: 12px;
-}
-
-@media only screen and (max-width: 768px) {
-    .accountButton {
-        top: 1%;
-        width: 72px;
-    }
-}
-
-.cosmetic {
-    color: black;
-    text-align: center;
-    margin: 2px 2px 2px 2px;
-    border: 6px ridge pink;
-    border-radius: 8px;
-    height: 120px;
-    width: 32%;
-    vertical-align: top;
-    font-size: 14px;
-    font-family: Rw;
-    position: sticky;
-}
-
-    .cosmetic:hover {
-        filter: brightness(90%);
-        transition: 0.2s;
-    }
-
-    .cosmetic:active {
-        filter: brightness(80%);
-    }
-
-@media only screen and (min-width: 768px) {
-    .cosmetic {
-        width: 19%;
-    }
-}
-@media only screen and (min-width: 1440px) {
-    .cosmetic {
-        width: 9.5%;
-    }
-}
-
+/* ACHIEVEMENTS */
 .achievement {
     color: black;
     text-align: center;
@@ -1041,19 +984,122 @@ progress {
     }
 }
 
-.patchNotesArea {
-    max-height: 80vh;
-    overflow-y: scroll;
-    background-color: rgba(0, 0, 0, 0.2);
+/* SETTINGS */
+.settingButton, .settingButton2 {
+    background-color: rgb(20, 20, 30);
+    color: rgb(240, 240, 255);
+    border: 4px solid rgb(40, 40, 60);
+    border-radius: 12px;
+    font-size: 24px;
+    text-align: center;
+    font-family: Rw;
+    margin: 2px 2px 2px 2px;
+    padding: 4px 8px 4px 8px;
+    width: 48%;
+    vertical-align: top;
 }
 
-.socialLink {
-    text-align: center;
-    font-size: 24px;
-    float: left;
-    width: 46%;
-    min-width: 100px;
-    min-height: 200px;
-    align-content: center;
-    margin-top: 12px;
+    .settingButton:hover {
+        filter: brightness(60%);
+        transition: 0.2s;
+    }
+
+.settingButton2 {
+    max-width: 100%;
 }
+
+@media only screen and (min-width: 768px) {
+    .settingButton {
+        width: 24%;
+    }
+}
+/* #endregion profile */
+
+
+
+/* ===================================================== */
+/* SHBOOK */
+/* #region shbook */
+/* ===================================================== */
+.shbookClass {
+    background-color: #AFC3D6;
+    color: #2e269a;
+    border: 4px solid black;
+    font-size: 20px;
+    text-align: center;
+    font-family: Rw-title;
+}
+
+    .shbookClass:hover {
+        filter: brightness(80%) contrast(120%);
+        transition: 0.3s;
+    }
+
+.shbookButton {
+    background-image: url('../images/textures/texture-lore2.png');
+    background-size: cover;
+    color: rgb(247, 247, 247);
+    border: 3px solid;
+    border-color: rgb(175, 175, 175);
+    border-radius: 6px;
+    padding: 4px 8px 4px 8px;
+    margin: 0px 2px 0px 2px;
+    font-size: 20px;
+    text-align: center;
+    font-family: Rw;
+    overflow-y: clip;
+    transition: 0.3s;
+}
+
+    .shbookButton a {
+        color: rgb(207, 207, 255);
+    }
+
+    .shbookButton:hover {
+        filter: brightness(120%);
+    }
+
+.missionStep {
+    border-bottom: 2px solid gray;
+    border-right: 2px solid gray;
+    margin: 0px 3px 4px 3px;
+}
+
+.listLeft {
+    display: inline-block;
+    text-align: left;
+}
+
+.listCenter {
+    display: inline-block;
+    text-align: center;
+}
+
+.listRight {
+    display: inline-block;
+    text-align: right;
+}
+
+.lefterText {
+    margin-left: 6%;
+    text-align: right;
+}
+
+.middleText {
+    text-align: center;
+}
+
+.righterText {
+    margin-right: 6%;
+    text-align: left;
+}
+
+@media only screen and (min-width: 768px) {
+    .lefterText {
+        margin-right: 10%;
+    }
+    .righterText {
+        margin-left: 10%;
+    }
+}
+/* #endregion shbook */
