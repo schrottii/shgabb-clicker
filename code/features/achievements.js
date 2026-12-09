@@ -24,7 +24,7 @@ function renderAchievements() {
         render += "<button class='grayButton' style='width: 200px;' onclick='changeAchievementPage(1)' class='artifactLoadoutButton'>Next Page</button>";
     }
     else render += "-";
-    render += "<button class='grayButton' style='width: 200px; position: absolute; right: 2%;' onclick='changeAchievementsFilter();' class='artifactLoadoutButton'>Filter : " + achievementFilterName() + "</button></div>";
+    render += "<button class='grayButton achievementFilterButton' onclick='changeAchievementsFilter();' class='artifactLoadoutButton'>Filter : " + achievementFilterName() + "</button></div>";
 
     for (let a = 0; renderA < 50; a++) {
         if (a > achievements.length - 1) break;

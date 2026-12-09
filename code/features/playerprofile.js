@@ -403,6 +403,24 @@ function changePlayerName() {
 
         checkAchievement(87);
         renderPlayerProfile();
+
+        if (newName.substr(0, 5) == "zoom=") {
+            document.getElementById("GAMECONTENT").style.zoom = "" + newName.split("zoom=")[1] + "%";
+            document.getElementById("SIDEBAR").style.zoom = "" + newName.split("zoom=")[1] + "%";
+        }
+
+        if (newName.substr(0, 5) == "mooz=") {
+            //document.querySelector('meta[name="viewport"]').setAttribute("content", "width=device-width, initial-scale=0.5, maximum-scale=2.0, user-scalable=yes");
+            let scale = newName.split("mooz=")[1];
+            for (let i = 0; i < 2; i++) {
+                let side = document.getElementById(["GAMECONTENT", "SIDEBAR"][i]);
+                side.style.transform = "scale(" + scale + ")";
+                side.style.transformOrigin = "0 0";
+
+                side.style.width = (100 / scale) + "%";
+                side.style.height = (100 / scale) + "%";
+            }
+        }
     }
 }
 
