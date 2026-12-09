@@ -133,6 +133,7 @@ function renderNotifications() {
 
     render += "<button class='grayButton' style='float:left; display: absolute;' onclick='notificationsConfig();'>Config</button>";
     render += "<h3 style='text-align: center;'>Notifications</h3>";
+    render += "<div style='background-color: rgba(0, 0, 0, 0.2);'>";
 
     // notifications area
     if (!notificationsConfigToggle && currentNotifications.length > 0) {
@@ -149,6 +150,7 @@ function renderNotifications() {
             if (n2 == 0) break;
         }
         if (n2 > 0) render += "<br />".repeat(n2);
+        render += "</div>";
         ui.notifications.innerHTML = render;
     }
     else if (notificationsConfigUniqueList != notificationsConfigUnique.length) {
@@ -166,6 +168,7 @@ function renderNotifications() {
                 + "</span>";
         }
         notificationsConfigUniqueList = notificationsConfigUnique.length;
+        render += "</div>";
         ui.notifications.innerHTML = render;
     }
 

@@ -2,10 +2,36 @@
 
 // Game version and patch notes
 
-const gameVersion  = "4.7.2";
+const gameVersion  = "4.7.3";
 const versionTitle = "Servant of the Clouds";
 
 const currentPatchNotes = `
+-> Design:
+- Limited height of patch notes to 80%, scrollable
+- Gave patch notes area and notifications a slightly darker background
+- Changed top notifications background from black to the same slightly darker (20% black)
+
+-> Social section design:
+- Info: aligned text to the left
+- Info: formatted the library usage part
+- Info: WGGJ mention now links to the GitHub repo
+- Credits: new part, split off Info
+- Credits: formatted credits list
+- Server info: aligned text to center and added missing space
+- Social: added 5th box with "Social media links" (linktree)
+- Social: Increased size and spacing
+- Social: Added small bonus texts to all four
+- Social: Renamed "My Games Discord Server" to "Official Balnoom Discord Server"
+- Social: Renamed "Balnoom Website" to "Balnoom.com"
+
+-> Mobile design:
+- Reduced size of game title, to avoid overlap with account button
+- Fixed Achievement filter button overlap
+
+-> PWA:
+- Orientation is now more free (portrait - landscape)
+
+v4.7.2
 -> PWA:
 - Added PWA support!
 - It's like installing an app from the browser (if supported), with offline access, automatic updating & lack of browser UI

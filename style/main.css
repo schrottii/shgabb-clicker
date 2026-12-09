@@ -1040,3 +1040,20 @@ progress {
         position: unset;
     }
 }
+
+.patchNotesArea {
+    max-height: 80vh;
+    overflow-y: scroll;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.socialLink {
+    text-align: center;
+    font-size: 24px;
+    float: left;
+    width: 46%;
+    min-width: 100px;
+    min-height: 200px;
+    align-content: center;
+    margin-top: 12px;
+}

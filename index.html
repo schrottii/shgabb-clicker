@@ -117,7 +117,7 @@
         <br id="nonside-br2" />
 
         <!-- Newest notifications -->
-        <div style="background-color: black; max-width: 800px; margin: auto;">
+        <div style="background-color: rgb(0, 0, 0, 0.2); max-width: 800px; margin: auto;">
             <span id="newestnotif"></span>
         </div>
 
@@ -442,61 +442,110 @@
                 <div class="socialContainerSquare">
                     <!-- Notifications -->
                     <span id="notifications"></span>
+
+                    <br />
                     <hr class="socialHr" style="clear:both" />
 
                     <!-- Info -->
                     <h3 style="text-align: center;">Info</h3>
-                    Shgabb Clicker - developed and created by <span id="infoSectionLegal"></span><br />
-                    <br />
-                    No AI was/is used for creation of code, images, videos or other content in the game. <br />
-                    This game uses WGGJ v1.5 and <a href="https://github.com/Patashu/break_infinity.js">Patashu's break infinity library</a><sup> (with some adjustments)</sup><br />
-                    <br />
+                    <div style="text-align: left; margin-left: 10px;">
+                        Shgabb Clicker - developed and created by <span id="infoSectionLegal"></span><br />
+                        <br />
+                        No AI was/is used for creation of code, images, videos or other content in the game. <br />
+                        This game uses:
+                        <ul>
+                            <li><a href="https://github.com/schrottii/wggj">WGGJ v1.5 (own framework)</a></li>
+                            <li><a href="https://github.com/Patashu/break_infinity.js">Patashu's break infinity library</a><sup> (with some adjustments)</sup></li>
+                        </ul>
+                    </div>
 
-                    Tux mascot by Larry Ewing (lewing@isc.tamu.edu), created with GIMP. <br />
-                    Linux Mint logo by The Linux Mint Project (CC BY-SA 3.0) <br />
-                    Bag image created by Barduzzi <br />
-                    other assets are self-made by Schrottii <br />
-                    Server and website hosted by / with help from d0ktorek <br />
                     <br />
-
-                    Based on the player and friend known as shgabb <br />
-                    Special thanks to the beta testers and most dedicated players, DaGame and elmenda452! <br />
-                    <br />
-
-                    <h3 style="text-align: center;">Server info</h3>
-                    Status: <span id="server_isConnected">Trying to connect...</span> <br />
-                    <span id="server_loggedin"></span> <br />
-                    <span id="server_playercount"></span>
-                    <br />
-
                     <hr class="socialHr" style="clear:both" />
 
+                    <!-- Credits -->
+                    <h3 style="text-align: center;">Credits</h3>
+                    <div style="text-align: left; margin-left: 10px;">
+                        <ul>
+                            <li>Tux mascot by Larry Ewing (lewing@isc.tamu.edu), created with GIMP.</li>
+                            <li>Linux Mint logo by The Linux Mint Project (CC BY-SA 3.0) </li>
+                            <li>Bag image created by Barduzzi</li>
+                            <li>All other assets are self-made by Schrottii</li>
+                            <li>Server and website hosted by / with help from d0ktorek</li>
+                        </ul>
+
+                        Based on the player and friend known as shgabb <br />
+                        Special thanks to the beta testers and most dedicated players, DaGame and elmenda452! <br />
+                    </div>
+
+                    <br />
+                    <hr class="socialHr" style="clear:both" />
+
+                    <!-- Server info -->
+                    <h3 style="text-align: center;">Server info</h3>
+                    <div style="text-align: center;">
+                        Status: <span id="server_isConnected">Trying to connect...</span> <br />
+                        <span id="server_loggedin"></span> <br />
+                        <span id="server_playercount"></span>
+                    </div>
+
+                    <br />
+                    <hr class="socialHr" style="clear:both" />
+
+                    <!-- Donate -->
                     <h3 style="text-align: center;">Donate</h3>
-                    If you enjoy the game and have money, consider donating some! It is my only income source and supports me a lot: <br />
-                    <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
-                    <script type='text/javascript'>kofiwidget2.init('Support Me on Ko-fi', '#2e269a', 'Y8Y2XMZX1'); kofiwidget2.draw();</script>
+                    <div style="text-align: left; margin-left: 10px;">
+                        If you enjoy the game and have money, consider donating some! It is my only income source and supports me a lot: <br />
+                        <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
+                        <script type='text/javascript'>kofiwidget2.init('Support Me on Ko-fi', '#2e269a', 'Y8Y2XMZX1'); kofiwidget2.draw();</script>
+                    </div>
+                    
                     <br />
                     <hr class="socialHr" style="clear:both" />
 
                     <!-- Social -->
                     <h3 style="text-align: center;">Social</h3>
-                    <div class="sectionBG" style="text-align: center; font-size: 24px; float: left; width: 46%; min-width: 100px; min-height: 140px"><img src="images/social/discord.png" /><br /><a href="https://discord.gg/CbBeJXKUrk">My Games Discord Server</a></div>
-                    <div class="sectionBG" style="text-align: center; font-size: 24px; float: right; width: 46%; min-width: 100px; min-height: 140px "><img src="images/social/wiki.png" /><br /><a href="https://shgabb-clicker.fandom.com/wiki/Shgabb_Clicker_Wiki">Shgabb Clicker Wiki</a></div>
+                    <div class="sectionBG socialLink">
+                        <img src="images/social/discord.png" /><br />
+                        <a href="https://discord.gg/CbBeJXKUrk">Official Balnoom Discord Server</a><br />
+                        <span style="font-size: 12px;">Talk about all the games, get pinged for news & get help</span>
+                    </div>
+                    <div class="sectionBG socialLink" style="float: right;">
+                        <img src="images/social/linktree.png" /><br />
+                        <a href="https://linktr.ee/balnoom">Social media links</a><br />
+                        <span style="font-size: 12px;">Linktree leading to Bluesky, YouTube & the others</span>
+                    </div>
 
-                    <div class="sectionBG" style="text-align: center; font-size: 24px; float: left; width: 46%; min-width: 100px; min-height: 140px "><img src="images/social/othergames.png" /><br /><a id="frWeb" href="https://schrottii.github.io/sc2fmfr/">Play one of my other games!</a><a id="frGalaxy" href="https://galaxy.click/play/474">Play one of my other games on galaxy!</a></div>
-                    <div class="sectionBG" style="text-align: center; font-size: 24px; float: right; width: 46%; min-width: 100px; min-height: 140px "><img src="images/social/schrottii.png" /><br /><a href="https://balnoom.com/">Balnoom Website</a></div>
+                    <div class="sectionBG socialLink">
+                        <img src="images/social/wiki.png" /><br />
+                        <a href="https://shgabb-clicker.fandom.com/wiki/Shgabb_Clicker_Wiki">Shgabb Clicker Wiki</a><br />
+                        <span style="font-size: 12px;">An (incomplete) collection of knowledge and details about the game</span>
+                    </div>
+                    <div class="sectionBG socialLink" style="float: right;">
+                        <img src="images/social/othergames.png" /><br />
+                        <a id="frWeb" href="https://schrottii.github.io/sc2fmfr/">Play one of my other games!</a>
+                        <a id="frGalaxy" href="https://galaxy.click/play/474">Play one of my other games on galaxy!</a><br />
+                        <span style="font-size: 12px;">SC2FMFR, a merging incremental game with many currencies</small>
+                    </div>
+
+                    <div class="sectionBG socialLink" style="float: unset; margin-left: auto; margin-right: auto;">
+                        <img src="images/social/schrottii.png" /><br />
+                        <a href="https://balnoom.com/">Balnoom.com</a><br />
+                        <span style="font-size: 12px;">The official website, with a games list, news & about me</span>
+                    </div>
+                    <br style="clear: both;" /> <!-- extra empty space, good -->
                 </div>
+
                 <div class="patchNotesContainerSquare">
                     <!-- Patch Notes -->
                     <h3 style="text-align: center;">Patch Notes</h3>
-                    <span id="patchNotes">...</span>
+                    <div class="patchNotesArea"><span id="patchNotes">...</span></div>
 
                     <br />
                     <hr class="socialHr" style="clear:both" />
                     <input type="range" min="10" max="24" value="16" step="2" class="slider" id="patchNotesSizeSlider" onchange="patchNotesSize()">
                     <br />
                     <div style="display: flex; align-items: center; justify-content: center; ">
-                        <div class="grayButton" style="width: 25%;"><a href="patch-notes.txt" target="_blank">(All patch notes)</a></div>
+                        <div class="grayButton" style="min-width: 25%;"><a href="patch-notes.txt" target="_blank">(All patch notes)</a></div>
                     </div>
                 </div>
             </div>
