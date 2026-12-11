@@ -85,6 +85,7 @@ var notificationsConfigToggle = false;
 var notificationsConfigUnique = [];
 var notificationsConfigUpdated = 0;
 var notificationsConfigUniqueList = 0;
+
 function notificationsConfig() {
     notificationsConfigToggle = !notificationsConfigToggle; // for the renderer to know
     notificationsConfigUniqueList = 0;
@@ -157,6 +158,7 @@ function renderNotifications() {
         // render config into the area
         for (let n of notificationsConfigUnique) {
             render += "<span style='display: block; text-align: right;' class='grayButton'><b>" + n + "</b> ~ "
+                + (window.innerWidth < 767 ? "<br />" : "")
                 + "<button onclick='configureNotification(`" + n + "`, `all`)' " + (getNotificationConfig(n) == "all" ? "style='background-color: yellow;'" : "")
                 + ">Show all</button> ~ "
                 + "<button onclick='configureNotification(`" + n + "`, `hide`)' " + (getNotificationConfig(n) == "hide" ? "style='background-color: yellow;'" : "")

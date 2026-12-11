@@ -269,16 +269,16 @@
                     <span id="gemStorageDisplay"></span> <br />
                     Set: <input type="number" id="gemStorageAmount" onblur="gemStorage()" onchange="gemStorage()" /><br />
 
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('add', 30)">+30</button>
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('add', 1000)">+1000</button>
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('sub', 30)">-30</button>
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('sub', 1000)">-1000</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('add', 30)">+30</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('add', 1000)">+1000</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('sub', 30)">-30</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('sub', 1000)">-1000</button>
                     <br />
 
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('addpct', 1)">+1%</button>
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('addpct', 10)">+10%</button>
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('subpct', 1)">-1%</button>
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('subpct', 10)">-10%</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('addpct', 1)">+1%</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('addpct', 10)">+10%</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('subpct', 1)">-1%</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('subpct', 10)">-10%</button>
                     <br />
 
                     Gems in the Gem Storage still count towards boosts, Achievements, etc. but can't be accidentally spent. Gems can be stored or withdrawn at any time without a fee.
@@ -399,10 +399,10 @@
                 <h3>Player Profile</h3>
                 <canvas id="profileCanvas" class="playerProfile"></canvas><br />
 
-                <button id="playerProfileButton1" class="grayButton" style="width: 15%; background-color: white" onclick="setPlayerProfileSelection(1)">PFPs</button>
-                <button id="playerProfileButton2" class="grayButton" style="width: 15%; background-color: white" onclick="setPlayerProfileSelection(2)">Banners</button>
-                <button id="playerProfileButton3" class="grayButton" style="width: 15%; background-color: white" onclick="setPlayerProfileSelection(3)">Frames</button>
-                <button id="playerProfileButton4" class="grayButton" style="width: 15%; background-color: white" onclick="setPlayerProfileSelection(4)">All</button> <br />
+                <button id="playerProfileButton1" class="grayButton profileButton" onclick="setPlayerProfileSelection(1)">PFPs</button>
+                <button id="playerProfileButton2" class="grayButton profileButton" onclick="setPlayerProfileSelection(2)">Banners</button>
+                <button id="playerProfileButton3" class="grayButton profileButton" onclick="setPlayerProfileSelection(3)">Frames</button>
+                <button id="playerProfileButton4" class="grayButton profileButton" onclick="setPlayerProfileSelection(4)">All</button> <br />
                 <span id="playerProfileRender"></span>
 
                 <button onclick="changePlayerName()" class="settingButton">Change Name</button><br />
@@ -412,9 +412,9 @@
             <!-- Stats -->
             <div id="statsSection" style="display: none">
                 <h3>Stats</h3>
-                <button id="statsTime1" class="grayButton" style="width: 25%; background-color: yellow" onclick="statsSet(1)">All time</button>
-                <button id="statsTime2" class="grayButton" style="width: 25%; background-color: white" onclick="statsSet(2)">This prestige</button>
-                <button id="statsTime3" class="grayButton" style="width: 25%; background-color: white" onclick="statsSet(3)">Today</button> <br />
+                <button id="statsTime1" class="grayButton statsButton" style="background-color: yellow" onclick="statsSet(1)">All time</button>
+                <button id="statsTime2" class="grayButton statsButton" onclick="statsSet(2)">This prestige</button>
+                <button id="statsTime3" class="grayButton statsButton" onclick="statsSet(3)">Today</button> <br />
                 <span id="stats"></span>
             </div>
 

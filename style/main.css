@@ -549,6 +549,11 @@ progress::-webkit-progress-bar {
     .upgradeHeader {
         font-size: 14px;
     }
+
+    .ameliorerButton {
+        width: 98%;
+        min-height: 24px
+    }
 }
 
 @media only screen and (min-width: 780px) and (max-width: 1439px) {
@@ -571,6 +576,8 @@ progress::-webkit-progress-bar {
     background-image: url('../images/textures/texture-gem.png');
     background-size: 100% 100%;
     border-color: orangered;
+    min-height: 32px;
+    width: 20%;
 }
 
 /* ARTIFACTS */
@@ -677,6 +684,10 @@ progress::-webkit-progress-bar {
 @media only screen and (max-width: 767px) {
     .artifact {
         width: 32%;
+    }
+
+    .gemTexture {
+        width: 98%;
     }
 }
 
@@ -806,6 +817,11 @@ progress::-webkit-progress-bar {
     position: sticky;
 }
 
+.profileButton {
+    width: 15%;
+    background-color: white;
+}
+
 .cosmetic {
     color: black;
     text-align: center;
@@ -831,6 +847,11 @@ progress::-webkit-progress-bar {
 
 /* STATS / SOCIAL */
 /* sq1 social sq2 stats apparently */
+.statsButton {
+    width: 25%;
+    background-color: white;
+}
+
 .square {
     background-color: rgb(128, 128, 128, 0.7);
     border-color: black;
@@ -955,9 +976,17 @@ progress::-webkit-progress-bar {
     .playerProfile {
         width: 98%;
     }
+    
+    .profileButton {
+        width: 23%;
+    }
 
     .cosmetic {
         width: 32%;
+    }
+
+    .statsButton {
+        width: 30%;
     }
 
     .socialContainerSquare {
@@ -1053,6 +1082,10 @@ progress::-webkit-progress-bar {
     filter: brightness(120%);
 }
 
+.shbookWikiButton {
+    font-size: 40px;
+}
+
 .missionStep {
     border-bottom: 2px solid gray;
     border-right: 2px solid gray;
@@ -1089,6 +1122,10 @@ progress::-webkit-progress-bar {
 }
 
 @media only screen and (max-width: 767px) {
+    .shbookWikiButton {
+        font-size: 20px;
+    }
+
     .lefterText {
         margin-right: 6%;
     }

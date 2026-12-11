@@ -12,25 +12,36 @@ const currentPatchNotes = `
 - Gave patch notes area and notifications a slightly darker background
 - Changed top notifications background from black to the same slightly darker (20% black)
 
+-> Mobile design:
+- Reduced size of game title, to avoid overlap with account button
+- Achievement filter button no longer overlaps
+- Ameliorer convert buttons change from single row to single column
+- Gem buttons change to full width (single column)
+- Player Profile buttons become wider (PFPs, Banners, etc.)
+- Stats buttons become wider (All time, etc.)
+- Shbook wiki button becomes smaller
+- Notification configs turn into 2 rows, for consistent positioning
+
 -> Social section design:
-- Info: aligned text to the left
-- Info: formatted the library usage part
+- Info: Aligned text to the left
+- Info: Formatted the library usage part
 - Info: WGGJ mention now links to the GitHub repo
-- Credits: new part, split off Info
-- Credits: formatted credits list
-- Server info: aligned text to center and added missing space
-- Social: added 5th box with "Social media links" (linktree)
+- Credits: New part, split off Info
+- Credits: Formatted credits list
+- Server info: Aligned text to center and added missing space
+- Social: Added 5th box with "Social media links" (linktree)
 - Social: Increased size and spacing
 - Social: Added small bonus texts to all four
 - Social: Renamed "My Games Discord Server" to "Official Balnoom Discord Server"
 - Social: Renamed "Balnoom Website" to "Balnoom.com"
 
--> Mobile design:
-- Reduced size of game title, to avoid overlap with account button
-- Fixed Achievement filter button overlap
-
 -> PWA:
 - Orientation is now more free (portrait - landscape)
+- Going fullscreen in a minigame now (tries to) automatically switch to landscape orientation
+
+-> Bananas:
+- When clicking a tree with a destroy chance of 50% or higher, a confirmation dialog now appears
+- Destroy chance above 100% is now displayed as 100%
 
 v4.7.2
 -> PWA:

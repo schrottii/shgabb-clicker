@@ -353,6 +353,8 @@ function toggleFullscreen() {
         wggj.canvas.mobileHeightMulti = 1;
         wggj.canvas.quadratic = false;
 
+        screen.orientation.lock("landscape");
+
         if (objects["fullscreenButton"] != undefined) objects["fullscreenButton"].image = "fullscreen-close";
     }
     else {
@@ -366,6 +368,8 @@ function toggleFullscreen() {
         wggj.canvas.pcWidthMulti = 0.8 * ww;
         wggj.canvas.pcHeightMulti = 0.8 * ww / 1.7777777777777777777777777777778;
         wggj.canvas.quadratic = true;
+
+        screen.orientation.lock("any");
 
         if (objects["fullscreenButton"] != undefined) objects["fullscreenButton"].image = "fullscreen";
     }
