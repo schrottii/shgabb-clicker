@@ -12,7 +12,7 @@
 body {
     /*    background-color: black;*/
     background-image: url("../images/backgrounds/bg-normal.png");
-    background-size: 100vw 100vh;
+    background-size: cover;
     image-rendering: pixelated;
     color: white;
     text-align: center;
@@ -215,8 +215,8 @@ progress::-webkit-progress-bar {
 .sectionSelection {
     border: 4px solid;
     border-radius: 4px;
-    margin-right: 4px;
-    padding: 0px 12px 0px 12px;
+    padding: 0px 30px 0px 30px;
+    margin-right: 12px;
 }
 
 /* this is used for cImg to resize the image into the line */
@@ -255,14 +255,14 @@ progress::-webkit-progress-bar {
     transition: 0.3s;
 }
 
-@media only screen and (min-width: 768px) {
+@media only screen and (max-width: 767px) {
     body {
-        background-size: cover;
+        background-size: 100vw 100vh;
     }
 
     .sectionSelection {
-        padding: 0px 30px 0px 30px;
-        margin-right: 12px;
+        padding: 0px 12px 0px 12px;
+        margin-right: 4px;
     }
 }
 
@@ -275,7 +275,7 @@ progress::-webkit-progress-bar {
 /* #region top */
 /* ===================================================== */
 .gameName {
-    width: 400px;
+    width: 640px;
     color: #01f8fd;
     background-color: #2e269a;
     margin-left: auto;
@@ -285,7 +285,7 @@ progress::-webkit-progress-bar {
     border-radius: 16px;
     border-bottom-left-radius: 2px;
     border-bottom-right-radius: 2px;
-    font-size: 20px;
+    font-size: 24px;
 }
 
 .quoteClass {
@@ -295,13 +295,15 @@ progress::-webkit-progress-bar {
     box-sizing: border-box;
     white-space: nowrap;
     overflow: hidden;
-    font-size: 16px;
+    font-size: 20px;
     font-family: Rw-title;
     border-radius: 12px;
     border-top-left-radius: 2px;
     border-top-right-radius: 2px;
     margin-left: auto;
     margin-right: auto;
+    width: 640px;
+    max-width: 640px;
 }
 
 .topSquare {
@@ -310,6 +312,7 @@ progress::-webkit-progress-bar {
     margin-left: auto;
     margin-right: auto;
     font-family: Rw-title;
+    max-width: 60%;
 }
 
 .clickButton {
@@ -323,7 +326,7 @@ progress::-webkit-progress-bar {
     border-radius: 9px;
     font-size: 24px;
     font-family: Rw-title;
-    min-height: 52px;
+    min-height: auto;
     margin-top: 4px;
 }
 
@@ -343,36 +346,36 @@ progress::-webkit-progress-bar {
 .accountButton {
     position: absolute;
     right: 2%;
-    top: 16px;
+    top: 1%;
     height: 40px;
     background-color: #2e269a;
-    width: 100px;
+    width: 72px;
     border-radius: 12px;
 }
 
-@media only screen and (min-width: 768px) {
+@media only screen and (max-width: 767px) {
     .gameName {
-        width: 640px;
-        font-size: 24px;
+        width: 400px;
+        font-size: 20px;
     }
 
     .quoteClass {
-        font-size: 20px;
-        width: 640px;
-        max-width: 640px;
+        font-size: 16px;
+        width: unset;
+        max-width: unset;
     }
 
     .topSquare {
-        max-width: 60%;
+        max-width: unset;
     }
 
     .clickButton {
-        min-height: auto;
+        min-height: 52px;
     }
 
     .accountButton {
-        top: 1%;
-        width: 72px;
+        top: 16px;
+        width: 100px;
     }
 }
 
@@ -424,14 +427,14 @@ progress::-webkit-progress-bar {
     background-image: url('../images/textures/texture-modalbutton.png');
     border-color: rgb(75, 75, 175);
     display: inline-block;
-    min-width: 160px;
+    min-width: 64px;
     height: 64px;
     vertical-align: middle;
 }
 
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 767px) {
     .modalButton {
-        min-width: 64px;
+        min-width: 160px;
     }
 }
 
@@ -479,10 +482,10 @@ progress::-webkit-progress-bar {
     margin: 0px 2px 4px 2px;
     border: 4px solid;
     border-radius: 12px;
-    width: 48%;
+    width: 24%;
     min-height: 98px;
     font-family: Rw;
-    font-size: 12px;
+    font-size: 16px;
 }
 
 .upgrade:hover {
@@ -495,7 +498,7 @@ progress::-webkit-progress-bar {
 }
 
 .upgradeHeader {
-    font-size: 14px;
+    font-size: 20px;
     font-family: Rw-title;
 }
 
@@ -537,21 +540,21 @@ progress::-webkit-progress-bar {
     transition: 0.3s;
 }
 
-@media only screen and (min-width: 768px) {
+@media only screen and (max-width: 767px) {
     .upgrade {
-        width: 32%;
-        font-size: 14px;
+        width: 48%;
+        font-size: 12px;
     }
 
     .upgradeHeader {
-        font-size: 20px;
+        font-size: 14px;
     }
 }
 
-@media only screen and (min-width: 1280px) {
+@media only screen and (min-width: 780px) and (max-width: 1439px) {
     .upgrade {
-        width: 24%;
-        font-size: 16px;
+        width: 32%;
+        font-size: 14px;
     }
 }
 
@@ -578,7 +581,7 @@ progress::-webkit-progress-bar {
     border: 4px ridge pink;
     border-radius: 6px;
     height: 160px;
-    width: 32%;
+    width: 9.5%;
     vertical-align: top;
     font-size: 14px;
     /* line-height: 80%; */
@@ -671,15 +674,15 @@ progress::-webkit-progress-bar {
     animation-duration: 1s;
 }
 
-@media only screen and (min-width: 768px) {
+@media only screen and (max-width: 767px) {
     .artifact {
-        width: 19%;
+        width: 32%;
     }
 }
 
-@media only screen and (min-width: 1440px) {
+@media only screen and (min-width: 768px) and (max-width: 1439px) {
     .artifact {
-        width: 9.5%;
+        width: 19%;
     }
 }
 
@@ -798,7 +801,7 @@ progress::-webkit-progress-bar {
 
 /* PROFILE */
 .playerProfile {
-    width: 98%;
+    width: 74%;
     text-align: center;
     position: sticky;
 }
@@ -810,7 +813,7 @@ progress::-webkit-progress-bar {
     border: 6px ridge pink;
     border-radius: 8px;
     height: 120px;
-    width: 32%;
+    width: 9.5%;
     vertical-align: top;
     font-size: 14px;
     font-family: Rw;
@@ -847,15 +850,18 @@ progress::-webkit-progress-bar {
 .socialContainerSquare {
     background-color: rgb(128, 128, 156, 0.8);
     border: 2px solid purple;
-    text-align: left;
-    width: 100%;
+    float: left;
+    text-align: right;
+    width: 49%;
 }
 
 .patchNotesContainerSquare {
     background-color: rgb(128, 128, 156, 0.8);
     border: 2px solid purple;
     text-align: left;
-    width: 100%;
+    float: right;
+    width: 49%;
+    margin-left: auto;
 }
 
 .patchNotesArea {
@@ -883,7 +889,7 @@ progress::-webkit-progress-bar {
     border: 4px ridge black;
     border-radius: 8px;
     height: 160px;
-    width: 32%;
+    width: 9.5%;
     vertical-align: top;
     font-size: 14px;
     font-family: Rw;
@@ -932,7 +938,7 @@ progress::-webkit-progress-bar {
     font-family: Rw;
     margin: 2px 2px 2px 2px;
     padding: 4px 8px 4px 8px;
-    width: 48%;
+    width: 24%;
     vertical-align: top;
 }
 
@@ -945,30 +951,27 @@ progress::-webkit-progress-bar {
     max-width: 100%;
 }
 
-@media only screen and (min-width: 768px) {
+@media only screen and (max-width: 767px) {
     .playerProfile {
-        width: 86%;
+        width: 98%;
     }
 
     .cosmetic {
-        width: 19%;
+        width: 32%;
     }
 
     .socialContainerSquare {
-        float: left;
-        text-align: right;
-        width: 49%;
+        width: 100%;
+        float: unset;
     }
 
     .patchNotesContainerSquare {
-        float: right;
-        text-align: left;
-        width: 49%;
-        margin-left: auto;
+        width: 100%;
+        margin-left: unset;
     }
 
     .achievement {
-        width: 19%;
+        width: 32%;
     }
 
     .achievementsAmount {
@@ -986,21 +989,21 @@ progress::-webkit-progress-bar {
     }
 
     .settingButton {
-        width: 24%;
+        width: 48%;
     }
 }
 
-@media only screen and (min-width: 1280px) {
+@media only screen and (min-width: 768px) and (max-width: 1439px) {
     .playerProfile {
-        width: 74%;
+        width: 86%;
     }
 
     .cosmetic {
-        width: 9.5%;
+        width: 19%;
     }
 
     .achievement {
-        width: 9.5%;
+        width: 19%;
     }
 }
 
@@ -1072,7 +1075,7 @@ progress::-webkit-progress-bar {
 }
 
 .lefterText {
-    margin-left: 6%;
+    margin-left: 10%;
     text-align: right;
 }
 
@@ -1081,17 +1084,17 @@ progress::-webkit-progress-bar {
 }
 
 .righterText {
-    margin-right: 6%;
+    margin-right: 10%;
     text-align: left;
 }
 
-@media only screen and (min-width: 768px) {
+@media only screen and (max-width: 767px) {
     .lefterText {
-        margin-right: 10%;
+        margin-right: 6%;
     }
 
     .righterText {
-        margin-left: 10%;
+        margin-left: 6%;
     }
 }
 

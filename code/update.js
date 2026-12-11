@@ -7,6 +7,7 @@ const versionTitle = "Servant of the Clouds";
 
 const currentPatchNotes = `
 -> Design:
+- Changed philosophy from mobile-first to PC-first
 - Limited height of patch notes to 80%, scrollable
 - Gave patch notes area and notifications a slightly darker background
 - Changed top notifications background from black to the same slightly darker (20% black)
