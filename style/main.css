@@ -27,12 +27,6 @@ img {
     image-rendering: initial;
 }
 
-@media only screen and (min-width: 768px) {
-    body {
-        background-size: cover;
-    }
-}
-
 @font-face {
     font-family: Rw;
     src: url(Raleway-Light.ttf) format('truetype');
@@ -43,7 +37,8 @@ img {
     src: url(Raleway-SemiBold.ttf) format('truetype');
 }
 
-h2, h3 {
+h2,
+h3 {
     margin-top: 0px;
     margin-bottom: 0px;
     font-family: Rw-title;
@@ -60,17 +55,17 @@ progress {
     box-shadow: 0 3px 4px rgba(0, 0, 0, 0.35) inset;
 }
 
-    progress::-moz-progress-bar {
-        background: deepskyblue;
-    }
+progress::-moz-progress-bar {
+    background: deepskyblue;
+}
 
-    progress::-webkit-progress-value {
-        background: deepskyblue;
-    }
+progress::-webkit-progress-value {
+    background: deepskyblue;
+}
 
-    progress::-webkit-progress-bar {
-        background: darkgray;
-    }
+progress::-webkit-progress-bar {
+    background: darkgray;
+}
 
 .buffedProgress {
     animation: change-color 2s infinite;
@@ -78,20 +73,20 @@ progress {
     color: red;
 }
 
-    .buffedProgress::-moz-progress-bar {
-        animation: change-color2 2s infinite;
-        background: red;
-    }
+.buffedProgress::-moz-progress-bar {
+    animation: change-color2 2s infinite;
+    background: red;
+}
 
-    .buffedProgress::-webkit-progress-value {
-        animation: change-color2 2s infinite;
-        background: red;
-    }
+.buffedProgress::-webkit-progress-value {
+    animation: change-color2 2s infinite;
+    background: red;
+}
 
-    .buffedProgress::-webkit-progress-bar {
-        animation: change-color2 2s infinite;
-        background: darkslategrey;
-    }
+.buffedProgress::-webkit-progress-bar {
+    animation: change-color2 2s infinite;
+    background: darkslategrey;
+}
 
 /* Bar animations (supporting most browsers) */
 @keyframes change-color {
@@ -126,25 +121,25 @@ progress {
     color: yellowgreen;
 }
 
-    .progressYellow::-moz-progress-bar {
-        background: yellowgreen;
-    }
+.progressYellow::-moz-progress-bar {
+    background: yellowgreen;
+}
 
-    .progressYellow::-webkit-progress-value {
-        background: yellowgreen;
-    }
+.progressYellow::-webkit-progress-value {
+    background: yellowgreen;
+}
 
 .progressDim {
     color: dimgray;
 }
 
-    .progressDim::-moz-progress-bar {
-        background: dimgray;
-    }
+.progressDim::-moz-progress-bar {
+    background: dimgray;
+}
 
-    .progressDim::-webkit-progress-value {
-        background: dimgray;
-    }
+.progressDim::-webkit-progress-value {
+    background: dimgray;
+}
 
 .textBar span {
     position: absolute;
@@ -181,25 +176,25 @@ progress {
     transition: opacity .2s;
 }
 
-    .slider:hover {
-        opacity: 1;
-    }
+.slider:hover {
+    opacity: 1;
+}
 
-    .slider::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        appearance: none;
-        width: 25px;
-        height: 25px;
-        background: #04AA6D;
-        cursor: pointer;
-    }
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    background: #04AA6D;
+    cursor: pointer;
+}
 
-    .slider::-moz-range-thumb {
-        width: 25px;
-        height: 25px;
-        background: #04AA6D;
-        cursor: pointer;
-    }
+.slider::-moz-range-thumb {
+    width: 25px;
+    height: 25px;
+    background: #04AA6D;
+    cursor: pointer;
+}
 
 .sectionBG {
     background-color: rgb(160, 160, 220, 0.1);
@@ -211,9 +206,10 @@ progress {
 .sectionBGLighter {
     transition: 0.2s;
 }
-    .sectionBGLighter:hover {
-        filter: brightness(150%);
-    }
+
+.sectionBGLighter:hover {
+    filter: brightness(150%);
+}
 
 /* for the buttons in rows to change the section (e.g. shgabb, sw, gs) */
 .sectionSelection {
@@ -221,13 +217,6 @@ progress {
     border-radius: 4px;
     margin-right: 4px;
     padding: 0px 12px 0px 12px;
-}
-
-@media only screen and (min-width: 768px) {
-    .sectionSelection {
-        padding: 0px 30px 0px 30px;
-        margin-right: 12px;
-    }
 }
 
 /* this is used for cImg to resize the image into the line */
@@ -261,10 +250,22 @@ progress {
     font-family: Rw;
 }
 
-    .grayButton:hover {
-        filter: brightness(120%);
-        transition: 0.3s;
+.grayButton:hover {
+    filter: brightness(120%);
+    transition: 0.3s;
+}
+
+@media only screen and (min-width: 768px) {
+    body {
+        background-size: cover;
     }
+
+    .sectionSelection {
+        padding: 0px 30px 0px 30px;
+        margin-right: 12px;
+    }
+}
+
 /* #endregion essentials */
 
 
@@ -303,18 +304,6 @@ progress {
     margin-right: auto;
 }
 
-@media only screen and (min-width: 768px) {
-    .gameName {
-        width: 640px;
-        font-size: 24px;
-    }
-    .quoteClass {
-        font-size: 20px;
-        width: 640px;
-        max-width: 640px;
-    }
-}
-
 .topSquare {
     background-color: #2e269a;
     color: #01f8fd;
@@ -323,11 +312,6 @@ progress {
     font-family: Rw-title;
 }
 
-@media only screen and (min-width: 768px) {
-    .topSquare {
-        max-width: 60%;
-    }
-}
 .clickButton {
     background-color: white;
     background: linear-gradient(to left, #1db5bf, #2e269a);
@@ -341,12 +325,6 @@ progress {
     font-family: Rw-title;
     min-height: 52px;
     margin-top: 4px;
-}
-
-@media only screen and (min-width: 768px) {
-    .clickButton {
-        min-height: auto;
-    }
 }
 
 .clickButton:hover {
@@ -372,12 +350,32 @@ progress {
     border-radius: 12px;
 }
 
-@media only screen and (max-width: 768px) {
+@media only screen and (min-width: 768px) {
+    .gameName {
+        width: 640px;
+        font-size: 24px;
+    }
+
+    .quoteClass {
+        font-size: 20px;
+        width: 640px;
+        max-width: 640px;
+    }
+
+    .topSquare {
+        max-width: 60%;
+    }
+
+    .clickButton {
+        min-height: auto;
+    }
+
     .accountButton {
         top: 1%;
         width: 72px;
     }
 }
+
 /* #endregion top */
 
 
@@ -436,6 +434,7 @@ progress {
         min-width: 64px;
     }
 }
+
 /* #endregion modals */
 
 
@@ -486,38 +485,18 @@ progress {
     font-size: 12px;
 }
 
-    .upgrade:hover {
-        filter: brightness(90%);
-        transition: 0.2s;
-    }
-
-    .upgrade:active {
-        filter: brightness(80%);
-    }
-
-@media only screen and (min-width: 768px) {
-    .upgrade {
-        width: 32%;
-        font-size: 14px;
-    }
+.upgrade:hover {
+    filter: brightness(90%);
+    transition: 0.2s;
 }
 
-@media only screen and (min-width: 1280px) {
-    .upgrade {
-        width: 24%;
-        font-size: 16px;
-    }
+.upgrade:active {
+    filter: brightness(80%);
 }
 
 .upgradeHeader {
     font-size: 14px;
     font-family: Rw-title;
-}
-
-@media only screen and (min-width: 768px) {
-    .upgradeHeader {
-        font-size: 20px;
-    }
 }
 
 .prestigeButton {
@@ -553,10 +532,29 @@ progress {
     max-width: 92%;
 }
 
-    .bananaButton:hover {
-        filter: brightness(120%);
-        transition: 0.3s;
+.bananaButton:hover {
+    filter: brightness(120%);
+    transition: 0.3s;
+}
+
+@media only screen and (min-width: 768px) {
+    .upgrade {
+        width: 32%;
+        font-size: 14px;
     }
+
+    .upgradeHeader {
+        font-size: 20px;
+    }
+}
+
+@media only screen and (min-width: 1280px) {
+    .upgrade {
+        width: 24%;
+        font-size: 16px;
+    }
+}
+
 /* #endregion upgrades */
 
 
@@ -588,24 +586,13 @@ progress {
     position: sticky;
 }
 
-    .artifact:hover {
-        filter: brightness(90%);
-        transition: 0.2s;
-    }
-
-    .artifact:active {
-        filter: brightness(80%);
-    }
-
-@media only screen and (min-width: 768px) {
-    .artifact {
-        width: 19%;
-    }
+.artifact:hover {
+    filter: brightness(90%);
+    transition: 0.2s;
 }
-@media only screen and (min-width: 1440px) {
-    .artifact {
-        width: 9.5%;
-    }
+
+.artifact:active {
+    filter: brightness(80%);
 }
 
 .artifactLoadoutButton {
@@ -629,14 +616,14 @@ progress {
     position: sticky;
 }
 
-    .challenge:hover {
-        filter: brightness(90%);
-        transition: 0.2s;
-    }
+.challenge:hover {
+    filter: brightness(90%);
+    transition: 0.2s;
+}
 
-    .challenge:active {
-        filter: brightness(80%);
-    }
+.challenge:active {
+    filter: brightness(80%);
+}
 
 /* GENERATORS */
 .generatorButton {
@@ -678,10 +665,24 @@ progress {
     width: 192px;
     height: 192px;
 }
+
 .scrapyard:active {
     transform: scale(0.8);
     animation-duration: 1s;
 }
+
+@media only screen and (min-width: 768px) {
+    .artifact {
+        width: 19%;
+    }
+}
+
+@media only screen and (min-width: 1440px) {
+    .artifact {
+        width: 9.5%;
+    }
+}
+
 /* #endregion gems */
 /* #region events */
 
@@ -700,14 +701,14 @@ progress {
     font-size: 20px;
 }
 
-    .chineseOffer:hover {
-        filter: brightness(90%);
-        transition: 0.2s;
-    }
+.chineseOffer:hover {
+    filter: brightness(90%);
+    transition: 0.2s;
+}
 
-    .chineseOffer:active {
-        filter: brightness(80%);
-    }
+.chineseOffer:active {
+    filter: brightness(80%);
+}
 
 .easterButton {
     background-color: rgb(255, 0, 0, 0);
@@ -726,13 +727,13 @@ progress {
     transition: 0.2s;
 }
 
-    .easterButton:hover {
-        filter: brightness(80%);
-    }
+.easterButton:hover {
+    filter: brightness(80%);
+}
 
-    .easterButton:active {
-        filter: brightness(60%);
-    }
+.easterButton:active {
+    filter: brightness(60%);
+}
 
 .christmasButton {
     background-color: rgb(255, 0, 0, 0);
@@ -751,15 +752,15 @@ progress {
     transition: 0.2s;
 }
 
-    .christmasButton:hover {
-        filter: brightness(80%);
-    }
+.christmasButton:hover {
+    filter: brightness(80%);
+}
 
-    .christmasButton:active {
-        filter: brightness(60%);
-    }
+.christmasButton:active {
+    filter: brightness(60%);
+}
 
-    
+
 .witchButton {
     background-color: rgb(8, 8, 8);
     background-image: url("../images/textures/texture-witch.png");
@@ -773,10 +774,10 @@ progress {
     width: 420px;
 }
 
-    .witchButton:hover {
-        filter: brightness(120%);
-        transition: 0.3s;
-    }
+.witchButton:hover {
+    filter: brightness(120%);
+    transition: 0.3s;
+}
 
 .cake {
     width: 50%;
@@ -785,6 +786,7 @@ progress {
     margin-left: auto;
     margin-right: auto;
 }
+
 /* #endregion events */
 
 
@@ -801,18 +803,6 @@ progress {
     position: sticky;
 }
 
-@media only screen and (min-width: 768px) {
-    .playerProfile {
-        width: 86%;
-    }
-}
-
-@media only screen and (min-width: 1280px) {
-    .playerProfile {
-        width: 74%;
-    }
-}
-
 .cosmetic {
     color: black;
     text-align: center;
@@ -827,24 +817,13 @@ progress {
     position: sticky;
 }
 
-    .cosmetic:hover {
-        filter: brightness(90%);
-        transition: 0.2s;
-    }
-
-    .cosmetic:active {
-        filter: brightness(80%);
-    }
-
-@media only screen and (min-width: 768px) {
-    .cosmetic {
-        width: 19%;
-    }
+.cosmetic:hover {
+    filter: brightness(90%);
+    transition: 0.2s;
 }
-@media only screen and (min-width: 1440px) {
-    .cosmetic {
-        width: 9.5%;
-    }
+
+.cosmetic:active {
+    filter: brightness(80%);
 }
 
 /* STATS / SOCIAL */
@@ -872,14 +851,6 @@ progress {
     width: 100%;
 }
 
-@media only screen and (min-width: 768px) {
-    .socialContainerSquare {
-        float: left;
-        text-align: right;
-        width: 49%;
-    }
-}
-
 .patchNotesContainerSquare {
     background-color: rgb(128, 128, 156, 0.8);
     border: 2px solid purple;
@@ -887,14 +858,6 @@ progress {
     width: 100%;
 }
 
-@media only screen and (min-width: 768px) {
-    .patchNotesContainerSquare {
-        float: right;
-        text-align: left;
-        width: 49%;
-        margin-left: auto;
-    }
-}
 .patchNotesArea {
     max-height: 80vh;
     overflow-y: scroll;
@@ -927,24 +890,13 @@ progress {
     position: sticky;
 }
 
-    .achievement:hover {
-        filter: brightness(90%);
-        transition: 0.2s;
-    }
-
-    .achievement:active {
-        filter: brightness(80%);
-    }
-
-@media only screen and (min-width: 768px) {
-    .achievement {
-        width: 19%;
-    }
+.achievement:hover {
+    filter: brightness(90%);
+    transition: 0.2s;
 }
-@media only screen and (min-width: 1440px) {
-    .achievement {
-        width: 9.5%;
-    }
+
+.achievement:active {
+    filter: brightness(80%);
 }
 
 .achievementImage {
@@ -968,24 +920,9 @@ progress {
     right: 2%;
 }
 
-@media only screen and (max-width: 768px) {
-    .achievementsAmount {
-        margin-right: unset;
-        clear: both;
-        display: block;
-    }
-
-    .achievementsBoost {
-        margin-left: unset;
-    }
-
-    .achievementFilterButton {
-        position: unset;
-    }
-}
-
 /* SETTINGS */
-.settingButton, .settingButton2 {
+.settingButton,
+.settingButton2 {
     background-color: rgb(20, 20, 30);
     color: rgb(240, 240, 255);
     border: 4px solid rgb(40, 40, 60);
@@ -999,20 +936,74 @@ progress {
     vertical-align: top;
 }
 
-    .settingButton:hover {
-        filter: brightness(60%);
-        transition: 0.2s;
-    }
+.settingButton:hover {
+    filter: brightness(60%);
+    transition: 0.2s;
+}
 
 .settingButton2 {
     max-width: 100%;
 }
 
 @media only screen and (min-width: 768px) {
+    .playerProfile {
+        width: 86%;
+    }
+
+    .cosmetic {
+        width: 19%;
+    }
+
+    .socialContainerSquare {
+        float: left;
+        text-align: right;
+        width: 49%;
+    }
+
+    .patchNotesContainerSquare {
+        float: right;
+        text-align: left;
+        width: 49%;
+        margin-left: auto;
+    }
+
+    .achievement {
+        width: 19%;
+    }
+
+    .achievementsAmount {
+        margin-right: unset;
+        clear: both;
+        display: block;
+    }
+
+    .achievementsBoost {
+        margin-left: unset;
+    }
+
+    .achievementFilterButton {
+        position: unset;
+    }
+
     .settingButton {
         width: 24%;
     }
 }
+
+@media only screen and (min-width: 1280px) {
+    .playerProfile {
+        width: 74%;
+    }
+
+    .cosmetic {
+        width: 9.5%;
+    }
+
+    .achievement {
+        width: 9.5%;
+    }
+}
+
 /* #endregion profile */
 
 
@@ -1030,10 +1021,10 @@ progress {
     font-family: Rw-title;
 }
 
-    .shbookClass:hover {
-        filter: brightness(80%) contrast(120%);
-        transition: 0.3s;
-    }
+.shbookClass:hover {
+    filter: brightness(80%) contrast(120%);
+    transition: 0.3s;
+}
 
 .shbookButton {
     background-image: url('../images/textures/texture-lore2.png');
@@ -1051,13 +1042,13 @@ progress {
     transition: 0.3s;
 }
 
-    .shbookButton a {
-        color: rgb(207, 207, 255);
-    }
+.shbookButton a {
+    color: rgb(207, 207, 255);
+}
 
-    .shbookButton:hover {
-        filter: brightness(120%);
-    }
+.shbookButton:hover {
+    filter: brightness(120%);
+}
 
 .missionStep {
     border-bottom: 2px solid gray;
@@ -1098,8 +1089,10 @@ progress {
     .lefterText {
         margin-right: 10%;
     }
+
     .righterText {
         margin-left: 10%;
     }
 }
+
 /* #endregion shbook */
