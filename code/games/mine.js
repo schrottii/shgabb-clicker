@@ -58,8 +58,9 @@ var mineProgress = 0;
 var currentlyMining = false;
 var movs = [0, 0, 0];
 
-function gatherMineProgress(multiplier) {
-    if (unlockedMine() && currentlyMining) {
+function gatherMineProgress(multiplier = 1) {
+    if (isNaN(mineProgress)) mineProgress = 0;
+    if (unlockedMine() && currentlyMining && !isNaN(multiplier)) {
         mineProgress += muliplier;
         statIncrease("mineProgress", multiplier);
     }
