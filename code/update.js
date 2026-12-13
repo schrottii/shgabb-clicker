@@ -33,6 +33,7 @@ const currentPatchNotes = `
 - Credits: New part, split off Info
 - Credits: Formatted credits list
 - Server info: Aligned text to center and added missing space
+- Social: Links now open in a new tab instead of current tab
 - Social: Added 5th box with "Social media links" (linktree)
 - Social: Increased size and spacing
 - Social: Added small bonus texts to all four
