@@ -1308,12 +1308,15 @@ function shgabbClickerLoop(tick) {
             //crashiedashie;
         }
 
-        ui.quote.style.display = "";
+        // horizontally scroll if it's a long quote
         if (ui.quote.offsetWidth > Math.min(640, window.innerWidth)) {
-            ui.quote.style["margin-left"] = "-" + (quoteTime % 6 < 1 ? 0 : (ui.quote.offsetWidth - Math.min(640, window.innerWidth)) * Math.min(1, (quoteTime % 6 - 1) * 0.25)) + "px";
+            ui.quote.style["margin-left"] = "-" + (quoteTime % 6 < 1 ? 0 : (ui.quote.offsetWidth - Math.min(640, window.innerWidth) + 20) * Math.min(1, (quoteTime % 6 - 1) * 0.25)) + "px";
         }
         else ui.quote.style["margin-left"] = "-0%";
+
+        // fade in
         ui.quote.style["opacity"] = Math.min(quoteTime * 50, 100) + "%";
+        ui.quote.style.display = "";
     }
     else ui.quote.style.display = "none";
 

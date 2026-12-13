@@ -198,9 +198,6 @@ function adSwitcher() {
     }
 }
 
-//var adRan = 0;
-//var adRanPrev = 0;
-
 // Ad init
 function canPlayAds() {
     if (adStatus == "loading") {
@@ -342,3 +339,19 @@ function selectVideo() {
 adHandler.oncanplay = () => { canPlayAds(); };
 adHandler.onended = () => { onAdEnded(); };
 adHandler.ontimeupdate = () => { onAdTimeUpdate(); };
+
+// v4.7.3: preload is now disabled, we load it *here*
+// to avoid it loading before the on... events are set
+adHandler.load();
+
+// and if that fails, we will try again
+let adReloader = setInterval(() => {
+    if (adStatus == "loading") {
+        console.log("Joke ads have not loaded yet, trying again...");
+        adHandler.load();
+    }
+    else {
+        // it is loaded!
+        clearInterval(adReloader);
+    }
+}, 10000);

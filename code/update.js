@@ -11,9 +11,9 @@ const currentPatchNotes = `
 - Limited height of patch notes to 80%, scrollable
 - Gave patch notes area and notifications a slightly darker background
 - Changed top notifications background from black to the same slightly darker (20% black)
+- Quotes now scroll a bit further
 
 -> Mobile design:
-- Reduced size of game title, to avoid overlap with account button
 - Achievement filter button no longer overlaps
 - Ameliorer convert buttons change from single row to single column
 - Gem buttons change to full width (single column)
@@ -21,6 +21,10 @@ const currentPatchNotes = `
 - Stats buttons become wider (All time, etc.)
 - Shbook wiki button becomes smaller
 - Notification configs turn into 2 rows, for consistent positioning
+- Quotes are now a long bar rather than pretending to be round
+- Game title is wider to accompany that
+- Reduced font size of game title, to avoid overlap with account button
+- Moved account button closer to the top
 
 -> Social section design:
 - Info: Aligned text to the left
@@ -35,13 +39,23 @@ const currentPatchNotes = `
 - Social: Renamed "My Games Discord Server" to "Official Balnoom Discord Server"
 - Social: Renamed "Balnoom Website" to "Balnoom.com"
 
--> PWA:
-- Orientation is now more free (portrait - landscape)
-- Going fullscreen in a minigame now (tries to) automatically switch to landscape orientation
+-> Black Market design:
+- Added section backgrounds
+- Reduced size of ticket buying buttons
+- Buy buttons now specify whether it is an Artifact or Cosmetic
+- Fixed offset on mobile
 
 -> Bananas:
 - When clicking a tree with a destroy chance of 50% or higher, a confirmation dialog now appears
 - Destroy chance above 100% is now displayed as 100%
+
+-> Joke Ads:
+- Improved loading of the file
+- And if that is not enough, they will now retry every 10 seconds
+
+-> PWA:
+- Orientation is now more free (portrait - landscape)
+- Going fullscreen in a minigame now (tries to) automatically switch to landscape orientation
 
 v4.7.2
 -> PWA:

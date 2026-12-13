@@ -85,18 +85,23 @@ function renderBlackMarket() {
     let render = "<h3>Black Market</h3>";
 
     render += "<h2>Get Black Tickets</h2>";
-    render += "Black Tickets: " + game.blackTickets + cImg("blackticket") + "<br />";
+    render += "<div class='sectionBG' style='max-width: 80%; text-align: center; margin: auto;'>";
+    render += "Owned Black Tickets: " + game.blackTickets + cImg("blackticket") + "<br />";
 
-    if (game.blackTicketSources.includes("dclp")) render += "<button class='chineseOffer' onclick=buyBlackTicket('dclp')>Buy for 100,000 Daily Challenge Points</button>";
-    if (game.blackTicketSources.includes("gems")) render += "<button class='chineseOffer' onclick=buyBlackTicket('gems')>Buy for 10,000 Gems</button>";
+    if (game.blackTicketSources.includes("dclp")) render += "<br /><button class='chineseOffer' style='min-height: 40px; width: 90%;' onclick=buyBlackTicket('dclp')>Buy for 100,000 Daily Challenge Points</button>";
+    if (game.blackTicketSources.includes("gems")) render += "<br /><button class='chineseOffer' style='min-height: 40px; width: 90%;' onclick=buyBlackTicket('gems')>Buy for 10,000 Gems</button>";
+    render += "</div>";
 
     render += "<h2>Spend Tickets</h2>";
+    render += "<div class='sectionBG' style='max-width: 80%; text-align: center; margin: auto;'>";
+
     if (game.blackMarketContents.length > 0) {
         for (let ID of game.blackMarketContents) {
             render += blackMarketOffers[ID].render() + "<br />";
         }
     }
 
+    render += "</div>";
     ui.blackMarketRender.innerHTML = render;
     return true;
 }
@@ -113,12 +118,12 @@ class BlackMarketOffer {
     render() {
         switch (this.type) {
             case "arti":
-                return "<div style='color: black; text-align: center; width: 600px; margin: auto;'>" + getArtifact(this.typeID).render(false) 
-                + "<br /> <button onclick=blackMarketOffers[" + this.ID + "].buy()>Buy for " + this.cost + cImg("blackticket") + "</button>"
+                return "<div style='color: black; text-align: center; margin: auto;'>" + getArtifact(this.typeID).render(false) 
+                + "<br /> <button onclick=blackMarketOffers[" + this.ID + "].buy()>Buy Artifact for " + this.cost + cImg("blackticket") + "</button>"
                 + "</div>";
             case "pfp":
-                return "<div style='color: black; text-align: center; min-width: 600px;'>" + getPFPByID(this.typeID).render(false)
-                + "<br /> <button onclick=blackMarketOffers[" + this.ID + "].buy()>Buy for " + this.cost + cImg("blackticket") + "</button>"
+                return "<div style='color: black; text-align: center;'>" + getPFPByID(this.typeID).render(false)
+                + "<br /> <button onclick=blackMarketOffers[" + this.ID + "].buy()>Buy Cosmetic for " + this.cost + cImg("blackticket") + "</button>"
                 + "</div>";
         }
     }
