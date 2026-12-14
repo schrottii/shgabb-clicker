@@ -25,6 +25,7 @@ const currentPatchNotes = `
 - Game title is wider to accompany that
 - Reduced font size of game title, to avoid overlap with account button
 - Moved account button closer to the top
+- Improved width of register/login and Start settings areas
 
 -> Social section design:
 - Info: Aligned text to the left

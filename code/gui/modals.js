@@ -146,7 +146,7 @@ modals = {
         ` 
         <h3>Start settings</h3>
         All of these are optional and can be changed later. In the game you will have a lot more settings! <br />
-        <table align='center' style="background-color: rgb(150, 150, 255);">
+        <table align='center' class="userDataArea">
         <tr><td><input style='transform: scaleX(400%) scaleY(150%)' type="checkbox" id="welcomenewsave-sound"></td><td>Start with sound</td></tr>
         <tr><td><input style='transform: scaleX(400%) scaleY(150%)' type="checkbox" id="welcomenewsave-tutorial"></td><td>Start tutorial</td></tr>
         <tr><td><input type="text" maxlength="16" size="16" id="welcomenewsave-username"></td><td>Username</td></tr>
@@ -170,10 +170,10 @@ modals = {
         <span id="accountLoginStatus"></span><br /><br />
 
         <div id="loginArea" style="display: none;">
-            <table align='center' style="background-color: rgb(150, 150, 255); font-size: 24px;">
-            <tr><td><input id="cloudSave-username" type="text" inputmode="text" maxlength="32" size="32" style="font-size: 24px;"></td><td>Username</td></tr>
-            <tr><td><input id="cloudSave-password" type="password" inputmode="text" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('cloudSave-password');" style='float: left;' src='images/server/eye.png' />Password</td></tr>
-            <tr><td><input id="cloudSave-email" type="email" inputmode="email" maxlength="64" size="32" style="font-size: 24px;"></td><td>E-Mail (optional)</td></tr>
+            <table align='center' class="userDataArea">
+            <tr><td><input id="cloudSave-username" type="text" inputmode="text" maxlength="32" class="userDataInput"></td><td>Username</td></tr>
+            <tr><td><input id="cloudSave-password" type="password" inputmode="text" maxlength="64" class="userDataInput"></td><td><img onclick="eyePassword('cloudSave-password');" style='float: left;' src='images/server/eye.png' />Password</td></tr>
+            <tr><td><input id="cloudSave-email" type="email" inputmode="email" maxlength="64" class="userDataInput"></td><td>E-Mail (optional)</td></tr>
             </table>
 
             <button class="shbookButton modalButton" onclick="client_account_register();">Register</button>
@@ -190,7 +190,7 @@ modals = {
 
         <div id="verifyCodeArea" style="display: none;">
             <h3>Verify e-mail</h3>
-            <input id="verify-code" type="text" maxlength="6" size="6" inputmode="numeric" style="font-size: 24px;"></td><td>6 digit verify code
+            <input id="verify-code" type="text" maxlength="6" size="6" inputmode="numeric" class="userDataInput"></td><td>6 digit verify code
             <button class="shbookButton modalButton" onclick="client_verify_email();">Verify</button>
             <br />
             <button class="shbookButton modalButton" onclick="client_resend_verification();">Resend Verification</button>
@@ -270,13 +270,13 @@ modals = {
         <span id="accountLoginStatus"></span><br /><br />
 
         Enter your address here, then press the button. An E-Mail will be sent to confirm it is your account. <br />
-        <input id="cloudSave-email" type="text" maxlength="64" size="32" style="font-size: 24px;"> E-Mail <br />
+        <input id="cloudSave-email" type="text" maxlength="64" size="32" class="userDataInput"> E-Mail <br />
         <button class="shbookButton modalButton" onclick="sendPasswordResetEmail();">Send E-Mail</button>
         <br /><br />
 
         <div id="verifyCodeArea" style="display: none;">
             Enter your received six digit code here: <br />
-            <input id="verify-code" type="text" maxlength="6" size="6" style="font-size: 24px;"> <br />
+            <input id="verify-code" type="text" maxlength="6" size="6" class="userDataInput"> <br />
             <button class="shbookButton modalButton" onclick="client_confirm_password_reset();">Verify</button>
         </div>
         `,
@@ -292,9 +292,9 @@ modals = {
         <span id="accountLoginStatus"></span><br /><br />
 
         Enter your new password here. <br />
-        <table align='center' style="background-color: rgb(150, 150, 255); font-size: 24px;">
-            <tr><td><input id="newpassword" type="password" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('newpassword');" src='images/server/eye.png' /></td><td>New password</td></tr>
-            <tr><td><input id="newpassword2" type="password" maxlength="64" size="32" style="font-size: 24px;"></td><td><img onclick="eyePassword('newpassword2');" src='images/server/eye.png' /></td><td>Repeat new password</td></tr>
+        <table align='center' class="userDataArea">
+            <tr><td><input id="newpassword" type="password" maxlength="64" size="32" class="userDataInput"></td><td><img onclick="eyePassword('newpassword');" src='images/server/eye.png' />New password</td></tr>
+            <tr><td><input id="newpassword2" type="password" maxlength="64" size="32" class="userDataInput"></td><td><img onclick="eyePassword('newpassword2');" src='images/server/eye.png' />Repeat new password</td></tr>
         </table>
 
         <button class="shbookButton modalButton" onclick="client_submit_new_password();">Change</button>
