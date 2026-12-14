@@ -361,13 +361,12 @@ function createNewSaveFromModal() {
 function sendPasswordResetEmail() {
     let email = document.getElementById("cloudSave-email") != null ? document.getElementById("cloudSave-email").value.trim() : "";
     if (email == "") return;
+    
     client_request_password_reset(email);
 
     if (document.getElementById("verifyCodeArea") != null) {
         document.getElementById("verifyCodeArea").style.display = "";
     }
-
-    //if (document.getElementById('accountLoginStatus')) document.getElementById('accountLoginStatus').innerHTML = 
 }
 
 function copyCloudSave() {

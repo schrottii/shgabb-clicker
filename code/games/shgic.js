@@ -323,58 +323,6 @@ function shgicResetField() {
     }
 }
 
-function startupWGGJ(targetCanvas = "wggjCanvas") {
-    wggjCanvas = document.getElementById(targetCanvas);
-    wggjCTX = wggjCanvas.getContext("2d");
-
-    wggjCanvas.style.display = "";
-
-    wggjCanvas.addEventListener("pointerdown", wggjEventsOnClick);
-    wggjCanvas.addEventListener("pointerup", wggjEventsOnPointerUp);
-    wggjCanvas.addEventListener("pointerleave", wggjEventsOnPointerUp);
-    wggjCanvas.addEventListener("pointermove", wggjEventsOnPointerMove);
-
-    //resizeWGGJ();
-
-    //if (wggj.canvas.currentScene != name) loadScene(name);
-    setTimeout(() => {
-        if (objects["startTheGame"] != undefined) objects["startTheGame"].power = false;
-    }, 200);
-}
-
-function toggleFullscreen() {
-    if (wggj.canvas.pcWidthMulti < 1) {
-        // go fullscreen
-        wggjCanvas.style.display = "none";
-        startupWGGJ("wggjCanvasFS");
-        wggj.canvas.pcWidthMulti = 1;
-        wggj.canvas.pcHeightMulti = 1;
-        wggj.canvas.mobileWidthMulti = 1;
-        wggj.canvas.mobileHeightMulti = 1;
-        wggj.canvas.quadratic = false;
-
-        screen.orientation.lock("landscape");
-
-        if (objects["fullscreenButton"] != undefined) objects["fullscreenButton"].image = "fullscreen-close";
-    }
-    else {
-        // leave fullscreen
-        wggjCanvas.style.display = "none";
-        startupWGGJ("wggjCanvas");
-
-        let ww = settings.sidebar ? 0.95 : 1;
-        wggj.canvas.mobileWidthMulti = 0.96 * ww;
-        wggj.canvas.mobileHeightMulti = 0.96 * ww / 1.7777777777777777777777777777778;
-        wggj.canvas.pcWidthMulti = 0.8 * ww;
-        wggj.canvas.pcHeightMulti = 0.8 * ww / 1.7777777777777777777777777777778;
-        wggj.canvas.quadratic = true;
-
-        screen.orientation.lock("any");
-
-        if (objects["fullscreenButton"] != undefined) objects["fullscreenButton"].image = "fullscreen";
-    }
-}
-
 function shgicUpdateText(text) {
     if (objects["scoreText"] != undefined) objects["scoreText"].text = text;
 }

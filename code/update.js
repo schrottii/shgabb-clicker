@@ -8,36 +8,40 @@ const versionTitle = "Servant of the Clouds";
 const currentPatchNotes = `
 -> Design:
 - Changed philosophy from mobile-first to PC-first
-- Limited height of patch notes to 80%, scrollable
+- Limited height of patch notes to 80%, turned them scrollable
 - Gave patch notes area and notifications a slightly darker background
 - Changed top notifications background from black to the same slightly darker (20% black)
 - Quotes now scroll a bit further
+- Gem offers: improved positioning of Artifact and Gem cost
 
 -> Mobile design:
-- Achievement filter button no longer overlaps
-- Ameliorer convert buttons change from single row to single column
-- Gem buttons change to full width (single column)
+- Achievement filter button no longer overlaps with page buttons
+- Ameliorer convert buttons now turn from single row to single column
+- Gem buttons now turn to full width (single column)
 - Player Profile buttons become wider (PFPs, Banners, etc.)
 - Stats buttons become wider (All time, etc.)
-- Shbook wiki button becomes smaller
+- Shbook wiki button and summon event button become smaller
 - Notification configs turn into 2 rows, for consistent positioning
 - Quotes are now a long bar rather than pretending to be round
 - Game title is wider to accompany that
 - Reduced font size of game title, to avoid overlap with account button
 - Moved account button closer to the top
 - Improved width of register/login and Start settings areas
+- Mission steps progress bars no longer slip into the next line, now they have an entire row of their own
+- Reduced size of Gem storage buttons
+- Increased size of custom colors setting area
 
 -> Social section design:
 - Info: Aligned text to the left
 - Info: Formatted the library usage part
 - Info: WGGJ mention now links to the GitHub repo
-- Credits: New part, split off Info
+- Credits: New part, split off from Info
 - Credits: Formatted credits list
 - Server info: Aligned text to center and added missing space
 - Social: Links now open in a new tab instead of current tab
 - Social: Added 5th box with "Social media links" (linktree)
 - Social: Increased size and spacing
-- Social: Added small bonus texts to all four
+- Social: Added small descriptions to all four
 - Social: Renamed "My Games Discord Server" to "Official Balnoom Discord Server"
 - Social: Renamed "Balnoom Website" to "Balnoom.com"
 
@@ -58,6 +62,10 @@ const currentPatchNotes = `
 -> PWA:
 - Orientation is now more free (portrait - landscape)
 - Going fullscreen in a minigame now (tries to) automatically switch to landscape orientation
+
+-> Other:
+- Added stats.js and quotes.js (taken from main file)
+- Code and CSS cleanup
 
 v4.7.2
 -> PWA:
@@ -254,8 +262,13 @@ v4.7
 - Converted patch_notes.txt to PATCH_NOTES.md
 - Fixed issue with Currencies help button
 `.split("\n");
+
+// turn text into array (per line) and remove the first blank line
 currentPatchNotes.splice(0, 1);
 
+
+
+// used for credits and modals
 const legalLinks =
     `<a href="LICENSE.md" target="_blank">License</a> - 
 <a href="TOS.md" target="_blank">Terms of Service</a>- 
@@ -265,21 +278,26 @@ const legalLinks =
 const legalOwner = `©2023-2026 Balnoom / Schrottii`;
 
 function generatePatchNotes() {
+    // game title at very top of the page, does not include version title
     ui.gameTitle.innerHTML = cImg("shgabb") + "   Shgabb Clicker v" + gameVersion + (BETA.isIndev ? "-dev" : "") + "   " + cImg("shgabb");
 
+    // render the patch notes, start with current version name
     let patchNotesText = "<b>Version v" + gameVersion + (versionTitle != "" ? " " + versionTitle : "") + ":</b>";
-    for (p in currentPatchNotes) {
-        if (currentPatchNotes[p].substr(0, 1) == "v") patchNotesText = patchNotesText + "<br /><br /><br /><b>Version v" + currentPatchNotes[p].substr(1) + ":</b>";
-        else patchNotesText = patchNotesText + "<br />" + currentPatchNotes[p];
+    for (let line of currentPatchNotes) {
+        if (line.substr(0, 1) == "v") patchNotesText += "<br /><br /><br /><b>Version v" + line.substr(1) + ":</b>";
+        else patchNotesText += "<br />" + line;
     }
+
     ui.patchNotes.innerHTML = patchNotesText;
 }
 
-function patchNotesSize() {
+function resizePatchNotes() {
+    // at the bottom there is a slider to resize patch notes
     ui.patchNotes.style.fontSize = ui.patchNotesSizeSlider.value + "px";
 }
 
 // BETA - easier debugging
+// ?replace with env?
 var BETA = {};
 Object.defineProperty(BETA, 'isIndev', {
     value: window.location.toString().includes("localhost") && false,

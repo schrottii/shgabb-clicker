@@ -442,7 +442,7 @@ function updateUpgradeColors() {
     if (settings.upgradeColors == "custom") {
         let ihText = "";
 
-        ihText = "<div class='settingButton2' style='margin: 0 auto;'> <b>Custom colors: </b><table align='center'>";
+        ihText = "<div class='settingButton2 customColorsArea'> <b>Custom colors: </b><table align='center'>";
 
         for (i = 0; i < 3; i++) {
             ihText = ihText + "<tr><td style='text-align: right;'>" + ["Affordable: ", "Too expensive: ", "Maxed: "][i] + "</td>";

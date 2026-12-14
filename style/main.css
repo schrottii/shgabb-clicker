@@ -721,6 +721,7 @@ progress::-webkit-progress-bar {
 
     .gemTexture {
         width: 98%;
+        min-height: 20px !important;
     }
 }
 
@@ -1005,6 +1006,10 @@ progress::-webkit-progress-bar {
     max-width: 100%;
 }
 
+.customColorsArea {
+    margin: 0 auto;
+}
+
 @media only screen and (max-width: 767px) {
     .playerProfile {
         width: 98%;
@@ -1052,6 +1057,10 @@ progress::-webkit-progress-bar {
 
     .settingButton {
         width: 48%;
+    }
+
+    .customColorsArea {
+        width: 100%;
     }
 }
 
@@ -1125,6 +1134,11 @@ progress::-webkit-progress-bar {
     margin: 0px 3px 4px 3px;
 }
 
+.missionStepProgress {
+    float: right;
+    max-width: 200px;
+}
+
 .listLeft {
     display: inline-block;
     text-align: left;
@@ -1141,7 +1155,7 @@ progress::-webkit-progress-bar {
 }
 
 .lefterText {
-    margin-left: 10%;
+    margin-right: 6%;
     text-align: right;
 }
 
@@ -1150,7 +1164,7 @@ progress::-webkit-progress-bar {
 }
 
 .righterText {
-    margin-right: 10%;
+    margin-left: 6%;
     text-align: left;
 }
 
@@ -1159,12 +1173,19 @@ progress::-webkit-progress-bar {
         font-size: 20px;
     }
 
+    .missionStepProgress {
+        float: unset;
+        display: block;
+        width: 98%;
+        max-width: 98%;
+    }
+
     .lefterText {
-        margin-right: 6%;
+        margin-right: 2%;
     }
 
     .righterText {
-        margin-left: 6%;
+        margin-left: 2%;
     }
 }
 

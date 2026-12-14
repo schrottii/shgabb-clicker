@@ -31,7 +31,6 @@ async function callServer(command, body = "") {
 function onServerConnect() {
     client_playercount(game.profile.id);
     client_account_logincheck();
-    //client_account_logincheck();
 
     timeOutProgress = 0; // reset
 
@@ -201,7 +200,6 @@ function initConsoleAntiCheatDetector() {
         const originalEval = window.eval;
         if (typeof originalEval === 'function') {
             window.eval = function (...args) {
-                // Trigger only when executable code is evaluated, not when DevTools is merely opened.
                 reportAntiCheatViolation('console-command-eval', 'runtime-hook');
                 return originalEval.apply(this, args);
             };
@@ -219,13 +217,3 @@ function initConsoleAntiCheatDetector() {
     } catch { }
 }
 initConsoleAntiCheatDetector();
-
-/*
-what to run: 
-node server.js
-npx serve -l 5000
-
-(possibly) 
-npm install ws
-npm install dotenv mysql2
-*/

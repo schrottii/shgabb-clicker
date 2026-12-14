@@ -17,7 +17,8 @@ var shbookSelectionsNames = ["lore", "missions", "currenciary", "featuriary", "u
 var shbookSizeFactor = 10;
 var currentYear = new Date().getUTCFullYear();
 
-function shbookSize() {
+function resizeShbook() {
+    // the shbook has a slider at the bottom to resize most of its texts
     shbookSizeFactor = ui.shbookSizeSlider.value;
     renderShbook();
 }
@@ -384,13 +385,18 @@ function checkCollectingLorePageCompleted() {
 // lore page functions
 function getLorePage(multi = 1) {
     if (game.stats.hms >= 4000 && game.lorepg.length < 5 &&
-        Math.random() <= 
+        Math.random() <=
         1 / 7000 * multi * getArtifactsSimpleBoost("lorechance") * eventValue("shgabbthewitch", 6, 1)) {
+        // yess we are finding a page
         let availablePages = [];
-        for (l in lore) {
+
+        // what can we find?
+        for (let l in lore) {
             if (!lore[l].isFound() && getLoreReq(lore[l].source)) availablePages.push(lore[l].ID);
         }
+
         if (availablePages.length > 0) {
+            // pick random page and give it
             let foundPage = availablePages[Math.ceil(Math.random() * (availablePages.length - 1))];
 
             game.lorepg.push(foundPage);
@@ -405,19 +411,20 @@ function getLorePage(multi = 1) {
 }
 
 function getLoreByID(id) {
-    for (l in lore) {
+    for (let l in lore) {
         if (lore[l].ID == id) return lore[l];
     }
 }
 
 function getLoreByDict(id) {
-    for (l in lore) {
+    for (let l in lore) {
         if (lore[l].ID == id) return l;
     }
 }
 
 function selectLore(id) {
     if (game.loreSel == id) return false;
+
     game.loreSel = id;
     game.loreP = 0;
     renderLore();
@@ -425,6 +432,7 @@ function selectLore(id) {
 
 function unselectLore(id) {
     if (game.loreSel != id) return false;
+
     if (confirm("Do you really want to unselect? The progress will be lost!")) {
         game.loreSel = 0;
         game.loreP = 0;
@@ -434,6 +442,7 @@ function unselectLore(id) {
 
 function throwLore(id) {
     if (!game.lorepg.includes(id)) return false;
+
     if (confirm("Do you really want to get rid of this page? (Only benefit is getting space for other pages)")) {
         game.lorepg.splice(game.lorepg.indexOf(id), 1);
         if (game.loreSel == id) game.loreSel = 0;
@@ -441,7 +450,7 @@ function throwLore(id) {
     }
 }
 
-let loreRender = (s) => (lore[s].isUnlocked() ? lore[s].getName() : (lore[s].isFound() ? lore[s].getLoreLocked() : lore[s].getLockedName()));
+var loreRender = (s) => (lore[s].isUnlocked() ? lore[s].getName() : (lore[s].isFound() ? lore[s].getLoreLocked() : lore[s].getLockedName()));
 
 function renderLore() {
     renderGetShbookTitle("Lore");
@@ -451,7 +460,7 @@ function renderLore() {
 
     // right side
     let thisLore = "";
-    for (s in lore) {
+    for (let s in lore) {
         if (lore[s].ID == shbookSelections.lore) thisLore = lore[s];
     }
 
@@ -556,7 +565,7 @@ class MStep {
 
     conditionProgressDisplay() {
         if (this.condition.length > 1) {
-            return "<progress style='float: right; max-width: 200px;' min='0' max='" + this.condition[1] + "' value='" + (this.isCompleted() ? this.condition[1] : (this.isCurrent() ? game.missions.steppro : 0)) + "'/></progress>";
+            return "<progress class='missionStepProgress' min='0' max='" + this.condition[1] + "' value='" + (this.isCompleted() ? this.condition[1] : (this.isCurrent() ? game.missions.steppro : 0)) + "'/></progress>";
         }
         return "";
     }
@@ -589,6 +598,7 @@ function currentMStep() {
 function checkMissionProgress() {
     if (game.stats.hms < 1000) return false;
     if (game.missions.selected < 1) return false; // nothing selected
+
     if (game.missions.progress >= currentMission().steps.length) {
         // completed the entire mission
         if (!game.missions.completed.includes(currentMission().ID)) {
@@ -639,8 +649,9 @@ function renderMissionsRightSide() {
 
     render = render + "<br /><h3>" + (thisMission.isCompleted() ? "Mission complete:" : "Steps:") + "</h3>";
     render = render + "<div style='text-align: left;'>";
+    
     let counter = 1;
-    for (step of thisMission.steps) {
+    for (let step of thisMission.steps) {
         render = render + "<div class='missionStep' style='background-color: " + (step.isCompleted() ? "yellow" : "orange") + ";'>"
             + counter + ". " + step.Desc() + step.conditionProgressDisplay()
             + "</div>";
@@ -753,7 +764,7 @@ function renderCurrenciary() {
 
     // right side
     let thisCurrency = "";
-    for (s in currenciary) {
+    for (let s in currenciary) {
         if (currenciary[s].ID == shbookSelections.currenciary) thisCurrency = currenciary[s];
     }
 
@@ -793,7 +804,7 @@ function renderFeaturiary() {
 
     // right side
     let thisFeature = "";
-    for (s in featuriary) {
+    for (let s in featuriary) {
         if (featuriary[s].ID == shbookSelections.featuriary) thisFeature = featuriary[s];
     }
 
@@ -819,7 +830,7 @@ function renderShbookEvent() {
 
     // right side
     let selected = "";
-    for (s in events) {
+    for (let s in events) {
         if (events[s].ID == shbookSelections.events) selected = events[s];
     }
 
@@ -848,7 +859,7 @@ function renderShbookEvent() {
         game.etenvs++;
         statIncrease("etenvs", 1);
     }
-    if (unlockedEtenvs() && game.event == "" && game.etenvs > 0) render = render + "<button class='shbookButton' onclick=useEtenv('" + selected.name + "') style='font-size: 40px'>Summon Event (1 " + cImg("etenv") + ", 10k " + cImg("gem") + ")</button>";
+    if (unlockedEtenvs() && game.event == "" && game.etenvs > 0) render = render + "<button class='shbookButton shbookWikiButton' onclick=useEtenv('" + selected.name + "')>Summon Event (1 " + cImg("etenv") + ", 10k " + cImg("gem") + ")</button>";
 
     ui.shbookRight.innerHTML = render;
 }
