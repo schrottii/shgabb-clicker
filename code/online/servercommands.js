@@ -364,7 +364,7 @@ function client_redeem_reward_code_reply(data) {
             if (typeof (game[data.valtype]) == "object") game[data.valtype] = game[data.valtype].add(value);
             else game[data.valtype] = game[data.valtype] + value;
 
-            if (stats[data.valtype] != undefined) statIncrease(data.valtype, value);
+            if (game.stats[data.valtype] != undefined) statIncrease(data.valtype, value);
         }
 
         game.red_rew.push([data.code, data.expires]); // still needed for achievement and such
