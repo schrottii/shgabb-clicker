@@ -7,29 +7,33 @@ const versionTitle = "Servant of the Clouds";
 
 const currentPatchNotes = `
 -> Design:
-- Changed philosophy from mobile-first to PC-first
+- Changed philosophy from mobile-first to PC-first. While this goes against the grain, it fits the game better, and programmers all around the world are throwing everything out of the window anyway.
+- Things were rewritten to be PC-first and improved to prove either ideology is fine.
 - Limited height of patch notes to 80%, turned them scrollable
-- Gave patch notes area and notifications a slightly darker background
+- Gave patch notes area and notifications area a slightly darker background
 - Changed top notifications background from black to the same slightly darker (20% black)
-- Quotes now scroll a bit further
+- Quotes now scroll a bit further to the right
 - Gem offers: improved positioning of Artifact and Gem cost
 
 -> Mobile design:
-- Achievement filter button no longer overlaps with page buttons
-- Ameliorer convert buttons now turn from single row to single column
-- Gem buttons now turn to full width (single column)
-- Player Profile buttons become wider (PFPs, Banners, etc.)
-- Stats buttons become wider (All time, etc.)
-- Shbook wiki button and summon event button become smaller
-- Notification configs turn into 2 rows, for consistent positioning
-- Quotes are now a long bar rather than pretending to be round
-- Game title is wider to accompany that
-- Reduced font size of game title, to avoid overlap with account button
-- Moved account button closer to the top
+- Quotes: changed to a long bar rather than pretending to be round
+- Game title: wider and smaller font size, to avoid overlaps
+- Account button: moved closer to the top
 - Improved width of register/login and Start settings areas
-- Mission steps progress bars no longer slip into the next line, now they have an entire row of their own
-- Reduced size of Gem storage buttons
-- Increased size of custom colors setting area
+- Silicone info: reduced width to fit the screen
+- Ameliorer convert buttons: change from single row to 1/row
+- Gems: offer buttons are wider, only 1/row
+- Gems: storage buttons are less tall
+- Player Profile: buttons are wider (PFPs, Banners, etc.)
+- Stats: buttons are wider, smaller text size to fit in one row (All time, etc.)
+- Achievements: filter button no longer overlaps with page buttons
+- Achievements: page buttons are wider
+- Settings: category buttons are thinner
+- Settings: changed setting buttons from 2/row to 1/row, and decreased text size (more readable and does not take up more space)
+- Settings: increased size of custom colors setting area
+- Notifications: configs turn into 2 rows (for consistent positioning)
+- Shbook: wiki button and summon event button are smaller
+- Missions: steps progress bars no longer slip into the next line, now they have an entire row of their own
 
 -> Social section design:
 - Info: Aligned text to the left
@@ -56,7 +60,7 @@ const currentPatchNotes = `
 - Destroy chance above 100% is now displayed as 100%
 
 -> Joke Ads:
-- Improved loading of the file
+- Improved loading of the video files
 - And if that is not enough, they will now retry every 10 seconds
 
 -> PWA:
@@ -66,6 +70,7 @@ const currentPatchNotes = `
 -> Other:
 - Added stats.js and quotes.js (taken from main file)
 - Code and CSS cleanup
+- Fixed issue with Crit clicks stat
 
 v4.7.2
 -> PWA:

@@ -20,8 +20,8 @@ function renderAchievements() {
 
     render += "<div style='width: 100%; background-color: darkgoldenrod;'>";
     if (settings.achievementFilter != "recent" && settings.achievementFilter != "new") {
-        render += "<button class='grayButton' style='width: 200px;' onclick='changeAchievementPage(0)' class='artifactLoadoutButton'>Previous Page</button>";
-        render += "<button class='grayButton' style='width: 200px;' onclick='changeAchievementPage(1)' class='artifactLoadoutButton'>Next Page</button>";
+        render += "<button class='grayButton achievementPageButton' onclick='changeAchievementPage(0)' class='artifactLoadoutButton'>Previous Page</button>";
+        render += "<button class='grayButton achievementPageButton' onclick='changeAchievementPage(1)' class='artifactLoadoutButton'>Next Page</button>";
     }
     else render += "-";
     render += "<button class='grayButton achievementFilterButton' onclick='changeAchievementsFilter();' class='artifactLoadoutButton'>Filter : " + achievementFilterName() + "</button></div>";

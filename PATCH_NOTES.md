@@ -112,11 +112,12 @@
 ## April - June 2026:
 - v4.6.3
 ## July - September 2026:
-none
+none :(
 ## October - December 2026:
 - v4.7
 - v4.7.1
 - v4.7.2
+- v4.7.3
 
 
 
@@ -3439,3 +3440,72 @@ Version v4.7 Servant of the Clouds:
 - Replaced Favicon (shgabb PFP from v2.1 -> actual game logo)
 - Moved and organized dozens of images with new subdirs
 - Fixed Scrapyard not using its own image (Artifact Scrap instead)
+
+
+
+### v4.7.3 (2026-12-26)
+-> Design:
+- Changed philosophy from mobile-first to PC-first. While this goes against the grain, it fits the game better, and programmers all around the world are throwing everything out of the window anyway.
+- Things were rewritten to be PC-first and improved to prove either ideology is fine.
+- Limited height of patch notes to 80%, turned them scrollable
+- Gave patch notes area and notifications area a slightly darker background
+- Changed top notifications background from black to the same slightly darker (20% black)
+- Quotes now scroll a bit further to the right
+- Gem offers: improved positioning of Artifact and Gem cost
+
+-> Mobile design:
+- Quotes: changed to a long bar rather than pretending to be round
+- Game title: wider and smaller font size, to avoid overlaps
+- Account button: moved closer to the top
+- Improved width of register/login and Start settings areas
+- Silicone info: reduced width to fit the screen
+- Ameliorer convert buttons: change from single row to 1/row
+- Gems: offer buttons are wider, only 1/row
+- Gems: storage buttons are less tall
+- Player Profile: buttons are wider (PFPs, Banners, etc.)
+- Stats: buttons are wider, smaller text size to fit in one row (All time, etc.)
+- Achievements: filter button no longer overlaps with page buttons
+- Achievements: page buttons are wider
+- Settings: category buttons are thinner
+- Settings: changed setting buttons from 2/row to 1/row, and decreased text size (more readable and does not take up more space)
+- Settings: increased size of custom colors setting area
+- Notifications: configs turn into 2 rows (for consistent positioning)
+- Shbook: wiki button and summon event button are smaller
+- Missions: steps progress bars no longer slip into the next line, now they have an entire row of their own
+
+-> Social section design:
+- Info: Aligned text to the left
+- Info: Formatted the library usage part
+- Info: WGGJ mention now links to the GitHub repo
+- Credits: New part, split off from Info
+- Credits: Formatted credits list
+- Server info: Aligned text to center and added missing space
+- Social: Links now open in a new tab instead of current tab
+- Social: Added 5th box with "Social media links" (linktree)
+- Social: Increased size and spacing
+- Social: Added small descriptions to all four
+- Social: Renamed "My Games Discord Server" to "Official Balnoom Discord Server"
+- Social: Renamed "Balnoom Website" to "Balnoom.com"
+
+-> Black Market design:
+- Added section backgrounds
+- Reduced size of ticket buying buttons
+- Buy buttons now specify whether it is an Artifact or Cosmetic
+- Fixed offset on mobile
+
+-> Bananas:
+- When clicking a tree with a destroy chance of 50% or higher, a confirmation dialog now appears
+- Destroy chance above 100% is now displayed as 100%
+
+-> Joke Ads:
+- Improved loading of the video files
+- And if that is not enough, they will now retry every 10 seconds
+
+-> PWA:
+- Orientation is now more free (portrait - landscape)
+- Going fullscreen in a minigame now (tries to) automatically switch to landscape orientation
+
+-> Other:
+- Added stats.js and quotes.js (taken from main file)
+- Code and CSS cleanup
+- Fixed issue with Crit clicks stat

@@ -163,7 +163,7 @@ function renderSettings() {
     let counter = 0;
 
     for (let r in settingSections) {
-        render = render + `<button class="grayButton" style="width: 24%; background-color: ` + (currentSettingSection == r ? "yellow" : "white") + `" onclick="settingsSet(` + r + `)">` + settingSectionsDisplay[r] + `</button>`;
+        render = render + `<button class="grayButton" style="width: 23%; background-color: ` + (currentSettingSection == r ? "yellow" : "white") + `" onclick="settingsSet(` + r + `)">` + settingSectionsDisplay[r] + `</button>`;
     }
 
     render = render + "<br /><h3>" + settingSectionsDisplay[currentSettingSection] + "</h3><div class='upgradesContainer'>";

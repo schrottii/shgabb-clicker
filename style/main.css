@@ -545,6 +545,13 @@ progress::-webkit-progress-bar {
     min-height: 120px;
 }
 
+.siliconeInfoSquare {
+    width: 40%;
+    min-width: 400px;
+    margin: 0 auto;
+    background-color: rgb(0, 0, 80);
+}
+
 .ameliorerButton {
     width: 24%;
     min-height: 48px;
@@ -581,6 +588,11 @@ progress::-webkit-progress-bar {
 
     .upgradeHeader {
         font-size: 14px;
+    }
+
+    .siliconeInfoSquare {
+        width: 96%;
+        min-width: 96%;
     }
 
     .ameliorerButton {
@@ -981,6 +993,10 @@ progress::-webkit-progress-bar {
     right: 2%;
 }
 
+.achievementPageButton {
+    width: 200px;
+}
+
 /* SETTINGS */
 .settingButton,
 .settingButton2 {
@@ -1024,7 +1040,10 @@ progress::-webkit-progress-bar {
     }
 
     .statsButton {
-        width: 30%;
+        width: 32%;
+        margin-left: 1px;
+        margin-right: 1px;
+        font-size: 16px;
     }
 
     .socialContainerSquare {
@@ -1055,8 +1074,13 @@ progress::-webkit-progress-bar {
         position: unset;
     }
 
-    .settingButton {
+    .achievementPageButton {
         width: 48%;
+    }
+
+    .settingButton {
+        width: 99%;
+        font-size: 20px;
     }
 
     .customColorsArea {

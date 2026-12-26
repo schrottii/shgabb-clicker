@@ -136,7 +136,7 @@ function updateStats() {
         + "<br />Total Clicks: " + (parseInt(statLoader("clicks", false)) + parseInt(statLoader("idleClicks", false)))
         + "<br />Normal Clicks: " + statLoader("clicks")
         + "<br />Idle Clicks: " + statLoader("idleClicks")
-        + "<br />(v4.6) Critical Clicks: " + statLoader("criticalClicks")
+        + "<br />(v4.6) Critical Clicks: " + statLoader("critClicks")
         + "<br />(v4.6) Sandwich Clicks: " + statLoader("swClicks")
         + "<br />Total Time: " + (game.stats.playTime > 18000 ? (statLoader("playTime", false) / 3600).toFixed(1) + " hours" : statLoader("playTime"))
         + "<br />(v4.6) Clicking Time: " + (game.stats.playTimeClicking > 18000 ? (statLoader("playTimeClicking", false) / 3600).toFixed(1) + " hours" : statLoader("playTimeClicking"))
