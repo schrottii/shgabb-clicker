@@ -163,7 +163,7 @@ function renderSettings() {
     let counter = 0;
 
     for (let r in settingSections) {
-        render = render + `<button class="grayButton" style="width: 24%; background-color: ` + (currentSettingSection == r ? "yellow" : "white") + `" onclick="settingsSet(` + r + `)">` + settingSectionsDisplay[r] + `</button>`;
+        render = render + `<button class="grayButton" style="width: 23%; background-color: ` + (currentSettingSection == r ? "yellow" : "white") + `" onclick="settingsSet(` + r + `)">` + settingSectionsDisplay[r] + `</button>`;
     }
 
     render = render + "<br /><h3>" + settingSectionsDisplay[currentSettingSection] + "</h3><div class='upgradesContainer'>";
@@ -442,7 +442,7 @@ function updateUpgradeColors() {
     if (settings.upgradeColors == "custom") {
         let ihText = "";
 
-        ihText = "<div class='settingButton2' style='margin: 0 auto;'> <b>Custom colors: </b><table align='center'>";
+        ihText = "<div class='settingButton2 customColorsArea'> <b>Custom colors: </b><table align='center'>";
 
         for (i = 0; i < 3; i++) {
             ihText = ihText + "<tr><td style='text-align: right;'>" + ["Affordable: ", "Too expensive: ", "Maxed: "][i] + "</td>";

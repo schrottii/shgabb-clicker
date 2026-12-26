@@ -64,20 +64,25 @@ function getTreeByID(id) {
 
 function calcTreeDeathChance(thisTree) {
     // chance of a banana tree getting destroyed when you collect its bananas
-    // returns in %
+    // returns in %, max 100%
 
-    return 10 + thisTree.days * 5;
+    return Math.min(100, 10 + thisTree.days * 5);
 }
 
 function clickBananaTree(thisTree) {
     let amount = game.bananatrees[thisTree].bananas;
+    let deathChance = calcTreeDeathChance(game.bananatrees[thisTree]);
+
+    if (deathChance >= 50) {
+        let sure = confirm("The chance of destroying your tree is " + Math.floor(deathChance) + "%\nAre you sure?");
+        if (sure == false) return false;
+    }
 
     game.bananas += amount;
     statIncrease("bananas", amount);
 
     game.bananatrees[thisTree].bananas = 0;
 
-    let deathChance = calcTreeDeathChance(game.bananatrees[thisTree]);
     if (Math.random() * 100 < deathChance) {
         // death
         game.bananatrees.splice(getTreeByID(game.bananatrees[thisTree].id), 1);

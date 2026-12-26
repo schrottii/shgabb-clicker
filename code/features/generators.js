@@ -97,7 +97,7 @@ function updateGenerators(tick) {
 
 function renderGenerators() {
     let ren = "<h2>Generators</h2>";
-    ren += "<br /><div class='generatorButton generatorBG'>"
+    ren += "<div class='generatorButton generatorBG'>"
     ren += "Genpoints: " + fn(game.genpoints.toFixed(2)) + " (" + fn(calcGenPointsProd()) + "/s)"
     ren += "<br />x" + fn(getGenpointBoost()) + " (^" + (getGeneratorsPurchased() * 0.1).toFixed(1) + ") " + cImg("shgabb") + "</div>";
     

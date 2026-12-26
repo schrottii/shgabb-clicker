@@ -71,7 +71,7 @@ class GemOffer {
     }
 
     artifactOfferDescription(g = 0) {
-        return (game.dgo[g] < 1 || getArtifact(game.dgo[g]).isUnlocked()) ? "You already own this Artifact. Check back tomorrow!" : ("Spend " + [10, 20, 50][g] + " Gems to get the following Artifact:<br><div style='display: flex; align-items: center; justify-content: center;'>" + getArtifact(game.dgo[g]).render(false));
+        return (game.dgo[g] < 1 || getArtifact(game.dgo[g]).isUnlocked()) ? "You already own this Artifact. Check back tomorrow!" : ("Spend " + [10, 20, 50][g] + " Gems to get the following Artifact:<br><div style='display: inline; align-items: center; justify-content: center;'>" + getArtifact(game.dgo[g]).render(false));
     }
 
     getPrice() {
@@ -93,7 +93,7 @@ class GemOffer {
 
         ren += "<b>" + this.name + "</b><br />";
         ren += renderEgg("gemoffers", this.ID) + this.getDescription();
-        if (this.isUnlocked() && this.buyreq()) ren += "<br /><div style='width: 60%; text-align: left; background-color: " + (affordable ? "rgb(240, 0, 0, 0.5)" : "rgb(185, 185, 185, 0.3)") + ";'>Cost: " + this.getPrice() + cImg("gem") + "</div>";
+        if (this.isUnlocked() && this.buyreq()) ren += "<br /><span style='width: 60%; text-align: left; margin: auto; background-color: " + (affordable ? "rgb(240, 0, 0, 0.5)" : "rgb(185, 185, 185, 0.3)") + ";'>Cost: " + this.getPrice() + cImg("gem") + "</span>";
 
         ren += "</button>";
         return ren;
@@ -185,7 +185,7 @@ const gemOffers = [
         () => game.stats.hms >= 1200,
         () => game.dgo[2] > 0 && game.stats.hms >= 1200 && !getArtifact(game.dgo[2]).isUnlocked(), 50,
         (afford) => {
-            if (afford ) {
+            if (afford) {
                 game.gems -= 50;
                 awardArtifact(game.dgo[2]);
                 createNotification("New Artifact: NAME", [["NAME", getArtifact(game.dgo[2]).name]]);

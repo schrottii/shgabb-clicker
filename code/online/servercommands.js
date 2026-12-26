@@ -2,7 +2,6 @@
 // 1. /playercount
 async function client_playercount() {
     // simply asks for the player count (last 30 days)
-    //if (getOrigin() == "private") return;
     console.log("/playercount");
 
     callServer("playercount", {});
@@ -16,8 +15,8 @@ function client_playercount_reply(data) {
 // 2. /logincheck
 async function client_account_logincheck() {
     // checks if we are logged in
-    //if (getOrigin() == "private") return;
     console.log("/logincheck");
+
     callServer("logincheck");
 }
 
@@ -32,7 +31,6 @@ function client_account_logincheck_reply(data) {
 async function client_account_register() {
     // create new cloud save account
     console.log("/register");
-    //if (getOrigin() == "private") return;
 
     // okay, let me be clear: game is already some time old, so in case people shared their acc,
     // using the pre - existing ID for login might not be the best solution
@@ -95,17 +93,21 @@ function client_account_register_reply(data) {
 
 // 4. verify email
 async function client_verify_email(email = "", code = "") {
+    console.log("/verify_email");
+
     if (document.getElementById("verify-code")) {
         email = document.getElementById("cloudSave-email") ? document.getElementById("cloudSave-email").value : "";
         code = document.getElementById("verify-code").value;
     }
-    //console.log(email, code);
+
     callServer("verify_email", { email: email, code: code });
 }
 
 function client_verify_email_reply(data) {
     console.log("verify_email: " + data.message);
+
     if (document.getElementById("accountLoginStatus")) document.getElementById("accountLoginStatus").innerHTML = data.message;
+
     if (data.success) {
         let userName = document.getElementById("cloudSave-username") ? document.getElementById("cloudSave-username").value : "";
         let userPassword = document.getElementById("cloudSave-password") ? document.getElementById("cloudSave-password").value : "";
@@ -119,9 +121,12 @@ function client_verify_email_reply(data) {
 
 // 5. resend verification
 async function client_resend_verification(email = "") {
+    console.log("/resend_verification");
+
     if (!email && document.getElementById("cloudSave-email")) {
         email = document.getElementById("cloudSave-email").value;
     }
+
     callServer("resend_verification", { email: email });
 }
 
@@ -135,10 +140,13 @@ var resetPasswordCode = "";
 
 // 6. request password reset
 async function client_request_password_reset(email = "") {
+    console.log("/request_password_reset");
+
     if (!email && document.getElementById("cloudSave-email") != null) {
         email = document.getElementById("cloudSave-email").value.trim();
     }
     resetPasswordEmail = email;
+
     callServer("request_password_reset", { email: email });
 }
 
@@ -149,6 +157,8 @@ function client_request_password_reset_reply(data) {
 
 // 7. confirm password reset
 async function client_confirm_password_reset(email = "", code = "", newPassword = "") {
+    console.log("/confirm_password_reset");
+
     if (!email) {
         if (resetPasswordEmail) {
             email = resetPasswordEmail;
@@ -168,12 +178,14 @@ async function client_confirm_password_reset(email = "", code = "", newPassword 
     }
     resetPasswordEmail = email;
     resetPasswordCode = code;
+
     callServer("confirm_password_reset", { email: email, code: code, newPassword: newPassword });
 }
 
 function client_submit_new_password() {
     let p1 = document.getElementById("newpassword") ? document.getElementById("newpassword").value : "";
     let p2 = document.getElementById("newpassword2") ? document.getElementById("newpassword2").value : "";
+
     if (p1.length <= 5) {
         if (document.getElementById("accountLoginStatus")) document.getElementById("accountLoginStatus").innerHTML = "Password must be at least 6 characters long.";
         return;
@@ -182,6 +194,7 @@ function client_submit_new_password() {
         if (document.getElementById("accountLoginStatus")) document.getElementById("accountLoginStatus").innerHTML = "Passwords do not match!";
         return;
     }
+
     client_confirm_password_reset(resetPasswordEmail, resetPasswordCode, p1);
 }
 
@@ -201,7 +214,6 @@ function client_confirm_password_reset_reply(data) {
 
 // 8. /login
 async function client_account_login() {
-    //if (getOrigin() == "private") return;
     console.log("/login");
 
     // who do we log in as?
@@ -271,12 +283,14 @@ function client_old_version_reply(data) {
 function client_cloud_upload() {
     //console.log("giving data: " + JSON.stringify(game));
     console.log("/cloud_upload");
+
     let gameToUpload = JSON.parse(JSON.stringify(game));
     gameToUpload.settings = JSON.parse(JSON.stringify(settings));
 
     callServer("cloud_upload", { saveData: JSON.stringify(gameToUpload) });
+
     if (document.getElementById("cloudSaveStatus")) document.getElementById("cloudSaveStatus").innerHTML = "Trying to upload cloud save...";
-    savedTo.cloudsave = true;
+    savedTo.cloudsave = true; // for achievement
 }
 
 function client_cloud_upload_reply(data) {
@@ -288,6 +302,7 @@ function client_cloud_upload_reply(data) {
 // 11. download cloud save
 function client_cloud_download() {
     console.log("/cloud_download");
+
     callServer("cloud_download");
     if (document.getElementById("cloudSaveStatus")) document.getElementById("cloudSaveStatus").innerHTML = "Trying to download your cloud save...";
 }
@@ -297,7 +312,7 @@ function client_cloud_download_reply(data) {
 
     if (data.success) {
         loadedCloudSave = data.savedata;
-        //console.log(loadedCloudSave);
+
         let romantic = new Date(data.updated);
         romantic = romantic.toLocaleDateString();
         if (romantic == undefined) romantic = "Unknown";
@@ -323,9 +338,8 @@ function client_cloud_download_reply(data) {
 function client_account_logout() {
     console.log("/logout");
 
-    if (document.getElementById("accountLoginStatus")) document.getElementById("accountLoginStatus").innerHTML = "Trying to log out...";
-
     callServer("logout", {});
+    if (document.getElementById("accountLoginStatus")) document.getElementById("accountLoginStatus").innerHTML = "Trying to log out...";
 }
 
 function client_account_logout_reply(data) {
@@ -343,6 +357,7 @@ function client_redeem_reward_code(data) {
     // user tries a code (like FREEGEMSWOW)
     // we check if the code is real, what it has, and if you already got it
     console.log("/redeem_reward_code");
+
     let code = data.input;
     if (code == undefined || code == "") return false;
 
@@ -353,7 +368,6 @@ function client_redeem_reward_code_reply(data) {
     // message, success, valtype, value, code, expires, valmessage
     alert(data.message);
     if (data.valmessage) alert(data.valmessage);
-    //console.log(data);
 
     if (data.success) {
         let value = parseInt(data.value);
@@ -374,11 +388,12 @@ function client_redeem_reward_code_reply(data) {
 // 14. /report_crash
 async function client_report_crash(type, errormessage, stack) {
     if (!isConnectedToServer()) {
-        // might have crashed before even trying, so let's try...
+        // might have crashed before even connecting to server, so let's try...
         connectToServer();
         setTimeout(() => { client_report_crash(type, errormessage, stack); }, 1000);
         return;
     }
+    console.log("/report_crash");
 
     let playerInfo = "";
     if (game != undefined && game.stats.hms > 0) {

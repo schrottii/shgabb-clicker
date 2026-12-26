@@ -6,6 +6,12 @@
 // Variables and UI   #6D61696E736563
 ///////////////////////////////////
 
+var doBuyMax = false;
+var dateload = new Date();
+var timeSinceFullUIUpdate = dateload.getHours() + ":" + dateload.getMinutes();
+var firstClick = true;
+var userLinux = false;
+
 // some timers
 var autoSaveTime = 10;
 var quoteTime = 0;
@@ -22,11 +28,12 @@ var ui = {
         text: "tutorialText",
         next: "tutorialNext"
     },
+
     SIDEBAR: document.getElementById("SIDEBAR"),
     sosobar: document.getElementById("sosobar"),
     GAMECONTENT: document.getElementById("GAMECONTENT"),
 
-    // server
+    // Server
     playercount: document.getElementById("server_playercount"),
     server_isConnected: document.getElementById("server_isConnected"),
     server_loggedin: document.getElementById("server_loggedin"),
@@ -51,10 +58,9 @@ var ui = {
     prestigeBarText: document.getElementById("prestigeBarText"),
     prestigeBarText2: document.getElementById("prestigeBarText2"),
 
-    // essential displays
+    // Essential displays / top
     gameTitle: document.getElementById("gametitle"),
-    clickButton: document.getElementById("clickButton"),
-    clickButton2: document.getElementById("clickButton2"),
+    gameName: document.getElementById("gameName"),
     quote: document.getElementById("quoteText"),
     patchNotes: document.getElementById("patchNotes"),
     settings: document.getElementById("settings"),
@@ -62,8 +68,15 @@ var ui = {
     achievements: document.getElementById("achievements"),
     achievementsamount: document.getElementById("achievementsamount"),
     playerprofile: document.getElementById("playerProfileRender"),
+    gameLoadingText: document.getElementById("gameLoadingText"),
 
-    // ad stuff
+    // Click button
+    clickButton: document.getElementById("clickButton"),
+    clickButton2: document.getElementById("clickButton2"),
+    idleModeRender: document.getElementById("idleModeRender"),
+    idleModeRender2: document.getElementById("idleModeRender2"),
+
+    // Joke ad stuff
     adContent: document.getElementById("adContent"),
     adButton: document.getElementById("adButton"),
     adStartButton: document.getElementById("adStartButton"),
@@ -104,7 +117,7 @@ var ui = {
     cheatAmount: document.getElementById("cheatAmount"),
     cheatDisplay: document.getElementById("cheatDisplay"),
 
-    // New Artifact display thing
+    // New Artifact/Achievement display thing
     popup: document.getElementById("popup"),
     popup2: document.getElementById("popup2"),
     popupImage: document.getElementById("popupImage"),
@@ -114,21 +127,19 @@ var ui = {
     popupText: document.getElementById("popupText"),
     popupText2: document.getElementById("popupText2"),
 
-    // notifications
+    // Notifications
     notifications: document.getElementById("notifications"),
     newestNotification: document.getElementById("newestnotif"),
     newestNotification2: document.getElementById("newestnotif2"),
 
-    // Gem offers
-    gemOffers: document.getElementById("gemOffers"),
-
-    // artifacts stuff
+    // Artifacts stuff
     artifacts: document.getElementById("artifacts"),
     artifactamount: document.getElementById("artifactamount"),
     artifactEquipped: document.getElementById("artifactEquipped"),
     artifactSearch: document.getElementById("artifactSearch"),
+    currentArtis: document.getElementById("currentArtis"),
 
-    // shbook
+    // Shbook
     shbookArea: document.getElementById("shbookArea"),
     shbookHeader: document.getElementById("shbookHeader"),
     shbookSectionTitle: document.getElementById("shbookSectionTitle"),
@@ -137,207 +148,61 @@ var ui = {
     shbookSizeSlider: document.getElementById("shbookSizeSlider"),
     patchNotesSizeSlider: document.getElementById("patchNotesSizeSlider"),
 
-    // gem storage
+    // CURRENCIES
+    // Sandwiches
+    helpButton: document.getElementById("helpButton"),
+    autoInfo: document.getElementById("autoInfo"),
+
+    // GS
+    prestigeButton: document.getElementById("prestigebutton"),
+
+    // Silicone
+    siliconeBoost: document.getElementById("siliconeBoost"),
+
+    // Gems (offers, storage)
+    gemOffers: document.getElementById("gemOffers"),
     gemStorageContainer: document.getElementById("gemStorageContainer"),
     gemStorageDisplay: document.getElementById("gemStorageDisplay"),
     gemStorageAmount: document.getElementById("gemStorageAmount"),
 
-    // ame
+    // Ameliorer
     ameReset: document.getElementById("amereset"),
     ameReset2: document.getElementById("amereset2"),
     ameconvert: document.getElementById("ameconvert"),
     ameResetText: document.getElementById("ameResetText"),
 
-    // pearls
+    // Pearls
     pearlSection: document.getElementById("pearlSection"),
     pearlreset: document.getElementById("pearlreset"),
     pearlreset2: document.getElementById("pearlreset2"),
 
+    // Bananas
+    bananaSection: document.getElementById("bananaSection"),
+    bananaSeedButton: document.getElementById("bananaSeedButton"),
+    bananatreesrender: document.getElementById("bananatreesrender"),
+
     // iron man vs captain america who will win
+    // Iron / Scrapyard
     ironSection: document.getElementById("ironSection"),
     scrapyardSection: document.getElementById("scrapyardSection"),
     scrapyardRender: document.getElementById("scrapyardRender"),
     scrapyardFloatingText: document.getElementById("scrapyardFloatingText"),
 
-    // Other
-    prestigeButton: document.getElementById("prestigebutton"),
+    // FEATURES
     eventRender: document.getElementById("eventRender"),
     challengeRender: document.getElementById("challengeRender"),
-    autoInfo: document.getElementById("autoInfo"),
-    siliconeBoost: document.getElementById("siliconeBoost"),
-    gameLoadingText: document.getElementById("gameLoadingText"),
-    bananaSection: document.getElementById("bananaSection"),
-    bananaSeedButton: document.getElementById("bananaSeedButton"),
-    bananatreesrender: document.getElementById("bananatreesrender"),
+    generatorsRender: document.getElementById("generatorsRender"),
+    blackMarketRender: document.getElementById("blackMarketRender"),
+
+    // Other
     frWeb: document.getElementById("frWeb"),
     frGalaxy: document.getElementById("frGalaxy"),
-    idleModeRender: document.getElementById("idleModeRender"),
-    idleModeRender2: document.getElementById("idleModeRender2"),
-    currentArtis: document.getElementById("currentArtis"),
-    generatorsRender: document.getElementById("generatorsRender"),
-    helpButton: document.getElementById("helpButton"),
-    gameName: document.getElementById("gameName"),
-    blackMarketRender: document.getElementById("blackMarketRender"),
     infoSectionLegal: document.getElementById("infoSectionLegal")
 }
 
 for (let u in ui.tutorial) {
     ui.tutorial[u] = document.getElementById(ui.tutorial[u]);
 }
-
-///////////////////////////////////
-// Quotes   #6D61696E736563
-///////////////////////////////////
-
-// Quotes
-const quotes = [
-    // 1.0 (10)
-    "(I am always nice but whatever) - Schrottii",
-    "I merge with my internal organs - K. whale",
-    "how can i get this macdonald coin - Benio",
-    "37 and 48 are basically the same - Topper",
-    "I don't bathe - Schrottii",
-    "Warning!!! I might react with tractor emoji - slowmerger",
-    "im bus - Feline",
-    "noooo he deleted my balls - shgabb",
-    "2+3=3 you idiot - Schrottii",
-    "You need 7.5k merges every second - Fishka",
-
-    // 1.2 (+12 -> 22)
-    "I want to kick my own ass - Brickman",
-    "WHy you ping him    don 't poing peopel - Schrottii",
-    "@everyone piss break - shgabb",
-    "My mental psyche is degrading at dangerous speed - slowmerger",
-    "I may possibly thank you for that - slowmerger",
-    "This game is not a full time job. - Graeme",
-    "Why I so suddenly became ignorable - slowmerger",
-    "they will go brr anyway - elmenda452",
-    "i'm also surprised at how high i got - shgabb",
-    "Finally, some not death-threatening message - slowmerger",
-    "I am teriffied of this place - slowmerger",
-    "You still insulted me, human. - slowmerger",
-
-    // 1.3.2 (+4 -> 26)
-    "love - elmenda452",
-    "dong - shgabb",
-    ":fire::dance: cavemen be like - shgabb",
-    "Should I reinstall again because of developers utter degeneracy - slowmerger",
-
-    // 1.6.2 (+7 -> 33)
-    "hey shgabb can you send me a cat picture pls - Barduzzi",
-    "Yes, really! If you tap now to watch a short video, you'll receive 30 minutes of ad-free music. - slowmerger",
-    "Bro, this sounds like contract with a satan - DaGame",
-    "When next update - Gjertollinni",
-    "Stop pretending I'm an hamburger - Barduzzi",
-    "touch my buttons :uwu: - shgabb",
-    "onions are literally a mass torture device - elmenda452",
-
-    // 1.9 (+10 -> 43)
-    "you can just throw your oponion if you want - elmenda452",
-    "Thanks redstone repeater from Minecraft - slowmerger",
-    "my brain cells have disappeared a long time ago - Barduzzi",
-    "My mom feeds me with petroleum - slowmerger",
-    "silicone shgabb is attracting me - shgabb",
-    "nice to become the grim reaper - elmenda452",
-    "but eh it could help them grannies - elmenda452",
-    "I heard your mental state is rotting down my man no offense - elmenda452",
-    "um do we really want to get 1,000,000 sandwiches per click - elmenda452",
-    "congrats on the knowledge - Phazer",
-
-    // 1.9.1 (+10 -> 53)
-    "I will bestow my wrath upon you - elmenda452",
-    "close! those are tires - Phazer",
-    "my son was here earlier - Phazer",
-    "you're bekommen great - Phazer",
-    "schrottii those voices in your head arent real - Phazer",
-    "This feels so awful without the context - slowmerger",
-    "I've seen a dream where I broke SSS and got 2:11 - DaGame",
-    "Quote placeholder - DaGame",
-    "2021 what year was that - slowmerger",
-    "lag was invented in 1855 - Schrottii",
-
-    // 2.0 (+5 -> 58)
-    "im gonna outrun elken - schrotttv",
-    "my brain isnt braining - schrotttv",
-    "but because toilet has an o in it that could lead to infinite recursion - K. whale",
-    "meh thats not the true kelp experience - Phazer",
-    "finally, smoking ciguretos is economically profitable - elmenda452",
-
-    // 2.0.2 (+5 -> 63)
-    "You caught a Bass! Weight: 1.46e73 kilos - DaGame",
-    "yo fish is almost as fat as yo momma - elmenda452",
-    "You caught a rare golden fish! Rain of pure gold appears! - DaGame",
-    "You have 0.0001 second to click this quote and get Obama right now! Oops, you're late! - DaGame",
-    "elken bad person no sharo statto - schrotttv",
-
-    // 2.2 (+5 -> 68)
-    "my brain isnt mathing rn i need ciguretos - schrotttv",
-    "i avoid plants - elmenda452",
-    "are seeds still trash - slowmerger",
-    "You hate them just because you're not an endgame player :puke: - DaGame",
-    "i AGRHARH - Schrottii",
-
-    // 2.3 (+5 -> 73) & 2.3.1 (+5 -> 78)
-    "schronter you need to play more - schrotttv",
-    "You won't guess my qians amount :excellent: - DaGame",
-    "them fresh green rectangles - elmenda452",
-    "schrottii so good we made a second schrottii - Phazer",
-    "elmenda is a latin teacher irl leaked? - Barduzzi",
-    "i cheated my way into your heart - schrotttv",
-    "1 am... really the time ? - shgabb",
-    "i slowed you in dms - elmenda452",
-    "I sacrifice myself to keep this chat alive because no one will dare send anything after this - shgabb",
-    "If you would add player gifts, I'd be able to send you my 168035 scraps - DaGame",
-
-    // 2.5 (+5 -> 83) & 2.5.3 (+5 -> 88)
-    "I will lick whatever the next message says - Aloee",
-    "Updates are not allowed also - Rofl",
-    "im currently spacebarrinh - Barduzzi",
-    "pray. - slowmerger",
-    "you little sheeps, why aren't you consuming? - elmenda452",
-    "obama d tier, tech and dagame f tier - elmenda452",
-    "pin me to the wall - shgabb",
-    "oh no, im not THAT allergic to progress - Kuitti",
-    "edison intensifies - elmenda452",
-    "why do i want to know how much qian, eggs and cakes i got today am i a time traveller - elmenda452",
-
-    // 2.6 (+2 -> 90) & 2.7.1 (+5 -> 95)
-    "happily :) - elmenda452",
-    "grats on the cheese - Phazer",
-    "More like Miner's Pray. - Slowmerger - DaGame",
-    "i appreciate the troll art but in smaller quantities - Phazer",
-    "this is kinda why farming spiders sucks, they dont really cooperate. - Phazer",
-    "smash your record on new laptop maybe? - Barduzzi",
-    "now make an x with x's - Tpot",
-
-    // 3.4.8 (+5 -> 100)
-    "catastrophic lack of common sense - elmenda452",
-    "my bus sometimes teleports - K. Whale",
-    "i can't believe i even have to debate this - elmenda452",
-    "how do you even get coins I want the 9/11 skin - shgabb",
-    "Such a weird game for people to go einstein on - myllääjä",
-
-    // 3.5.2 (+5 -> 105)
-    "they do breed again - snekrot",
-    "why not 2? are you a first prime number hater???? - snekrot",
-    "LETS MAKE 1 THE ZEROTH PRIME NUMBER - snekrot",
-    "blud about to get 1,000,000 gems lel - elmenda452",
-    "time to bombard shgabb inc with some good old l e v e l 6 4 p i z z a - elmenda452",
-
-    // 4.6 (+5 -> 110)
-    "Name me 10 times when elmenda was a steam locomotive - slowmerger",
-    "Your release is almost there! It is 0% complete. - music distribution process",
-    "top 1 best game reviewer, never played the game before: good game! - Lizy",
-    "imagine pis upgrade that costs pys to upgrade (pythagoras) - Schrottii",
-    "joy self react is a way of life, three different reactions is a lil too much - shgabb",
-
-    // 4.7 (+5 -> 115)
-    "Why two judgment days tho? - DaGame",
-    "unregistered bandicam 2 - elmenda452",
-    "we legit couldn't be further away from the first of the month - shgabb",
-    "Dodo Woooo woooah wooooooah oooo waaaaaaah oooooooh - Barduzzi",
-    "ok stop pinning my messages please - shgabb"
-];
 
 ///////////////////////////////////
 // Notations, hotkeys and beta   #6D61696E736563
@@ -349,7 +214,7 @@ const notations = ["normal", "scientific", "engineering", "alphabet"];
 const normalNotation = ["M", "B", "T", "q", "Q", "s", "S", "O", "N", "D", "UD", "DD", "TD", "qD", "QD", "sD", "SD", "OD", "ND", "V", "sV", "Tr", "UTR", "QU", "TQU", "qu", "Se", "Sp", "Oc", "No", "Améliorer", "What?!?!", "What?!?!2", "You Broke The Game", "I am crying", "no!!!", "WhyDoesFranceStillExist", "GodIsWatchingYou"];
 const alphabetNotation = "a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z".split(" ")
 
-let pre =
+var pre =
 {
     start: ["", "K", "M", "B"],
     ones: ["", "U", "D", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "N"],
@@ -383,7 +248,6 @@ function cheatEngine(type) {
 }
 
 var hotkeysEnabled = true;
-var doBuyMax = false;
 
 function hotkeyNextSelection() {
     let nextOne = selectionTypes[selectedSelection - 1][selectionTypes[selectedSelection - 1].indexOf(selections[selectedSelection - 1]) - 1];
@@ -525,274 +389,6 @@ window.addEventListener('keydown', function (e) {
 }, true);
 
 ///////////////////////////////////
-// Stats   #6D61696E736563
-///////////////////////////////////
-
-function statIncrease(name, number) {
-    //console.log(name, number);
-    if (game.stats[name].mantissa != undefined) {
-        if (isNaN(game.stats_prestige[name])) game.stats_prestige[name] = new Decimal(0);
-        if (isNaN(game.stats_today[name])) game.stats_today[name] = new Decimal(0);
-
-        game.stats[name] = game.stats[name].add(number);
-        game.stats_prestige[name] = game.stats_prestige[name].add(number);
-        game.stats_today[name] = game.stats_today[name].add(number);
-    }
-    else {
-        if (isNaN(game.stats_prestige[name])) game.stats_prestige[name] = 0;
-        if (isNaN(game.stats_today[name])) game.stats_today[name] = 0;
-
-        game.stats[name] += number;
-        game.stats_prestige[name] += number;
-        game.stats_today[name] += number;
-    }
-
-    if (game.stats.hms >= 1000 && currentMStep() != undefined) {
-        currentMStep().conditionProgress(name, number);
-    }
-}
-
-var statCurr = ["shgabb", "sw", "gs", "si", "cop", "fishvalue"];
-var statTypes = ["stats", "stats_prestige", "stats_today"];
-
-function numberSaver(number) {
-    if (number == undefined) number = 0;
-    // turn a break infinity object (mantissa - exponent) into a simple string, for saving
-    // mantissa: 1.2, exponent: 10 -> 1.2e10
-    if (number.mantissa == undefined) {
-        if (number.toString().split("e+")[1] != undefined) {
-            number = new Decimal(number.toString().split("e+")[0] + "e" + Math.floor(number.toString().split("e+")[1]));
-        }
-        else {
-            number = new Decimal(number);
-        }
-    }
-    return "" + number.mantissa + "e" + number.exponent;
-}
-
-function numberLoader(number) {
-    // same thing but load the saved string
-    // 1.2e10 -> mantissa: 1.2, exponent: 10
-    return new Decimal("" + number);
-}
-
-function fn(number) {
-    if (number == undefined) return "?";
-
-    // return basic number if it is 0 - 999 999
-    if (number < 1000000) return (number < 100) ? ((number * 1).toFixed(2).substr((number * 1).toFixed(2).length - 2, 2) == "00" ? (number * 1).toFixed(2).split(".")[0] : (number * 1).toFixed(2)) : (number * 1).toFixed(0);
-
-    // 1 million or more? do notation stuff
-    let notationSymbol = ""; // M, :joy:, etc.
-
-    // Breakinfinity numbers
-    if (number.mantissa == undefined) {
-        number = new Decimal(number);
-        // note: originally (early 2.5) I was planning on doing 2 fn methods, pretty much, one for breakinf, one normal
-        // but I just realized that's tons of effort when I can just force decimal you
-    }
-
-    switch (settings.notation) {
-        case "normal": // 1M, 10M
-            //notationSymbol = normalNotation[Math.floor(number.exponent / 3) - 2];
-
-            let m = (number.mantissa * Math.pow(10, number.exponent % 3)).toFixed(2);
-
-            if (number.lt(1e12)) {
-                return m + " " + pre.start[Math.floor(number.exponent / 3)];
-            }
-            if (number.gt(1e303)) {
-                return m + " ???";
-            }
-
-            let newE = number.exponent - 3;
-            let thousand = Math.floor(newE / 3000) < 10 ? pre.thousands[Math.floor(newE / 3000)] : "[" + formatNumber(Math.floor(newE / 3000)) + "]M";
-            return m + " " + thousand +
-                pre.hundreds[Math.floor(newE / 300) % pre.hundreds.length] +
-                pre.ones[Math.floor(newE / 3) % pre.ones.length] +
-                pre.tens[Math.floor(newE / 30) % pre.tens.length];
-            break;
-
-        case "scientific": // special case: 1e6, 1e7
-            return number.mantissa.toString().substr(0, 4) + "e" + number.exponent.toString();
-            break;
-        case "engineering": // special case: 1E6, 10E6
-            return (number.mantissa * Math.pow(10, number.exponent.toString() % 3)).toString().substr(0, 4) + "E" + (Math.floor(number.exponent.toString() / 3) * 3);
-            break;
-        case "alphabet": // 1a, 10a
-            notationSymbol = alphabetNotation[Math.floor(number.exponent / 3) - 2];
-            break;
-    }
-
-    let numberDisplay = (number.mantissa * (Math.pow(10, number.exponent % 3))).toString().substr(0, 4);
-    if (numberDisplay.substr(2, 4) == "00") numberDisplay = numberDisplay.substr(0, 2);
-    if (numberDisplay.substr(-1) == ".") numberDisplay = numberDisplay.split(".")[0];
-
-    return numberDisplay + notationSymbol;
-}
-
-var statDisplay = 1;
-function statLoader(title, format = true) {
-    switch (statDisplay) {
-        case 1:
-            return format ? fn(game.stats[title]) : game.stats[title];
-        case 2:
-            return format ? fn(game.stats_prestige[title]) : game.stats_prestige[title];
-        case 3:
-            return format ? fn(game.stats_today[title]) : game.stats_today[title];
-    }
-}
-
-function statsSet(no) {
-    document.getElementById("statsTime1").style.backgroundColor = "white";
-    document.getElementById("statsTime2").style.backgroundColor = "white";
-    document.getElementById("statsTime3").style.backgroundColor = "white";
-    document.getElementById("statsTime" + no).style.backgroundColor = "yellow";
-
-    statDisplay = no;
-    updateStats();
-}
-
-var higherStatsSize = 200;
-function updateStats() {
-    // LEFT SIDE
-    ui.stats.innerHTML = "<div style='float: left; width: 50%; min-height: " + higherStatsSize + "px' class='square2' id='statsDisplayLeft'>"
-        + "<b>Progress:</b>"
-        + "<br />Highest More Shgabb: " + statLoader("hms")
-        + "<br />Total Clicks: " + (parseInt(statLoader("clicks", false)) + parseInt(statLoader("idleClicks", false)))
-        + "<br />Normal Clicks: " + statLoader("clicks")
-        + "<br />Idle Clicks: " + statLoader("idleClicks")
-        + "<br />(v4.6) Critical Clicks: " + statLoader("criticalClicks")
-        + "<br />(v4.6) Sandwich Clicks: " + statLoader("swClicks")
-        + "<br />Total Time: " + (game.stats.playTime > 18000 ? (statLoader("playTime", false) / 3600).toFixed(1) + " hours" : statLoader("playTime"))
-        + "<br />(v4.6) Clicking Time: " + (game.stats.playTimeClicking > 18000 ? (statLoader("playTimeClicking", false) / 3600).toFixed(1) + " hours" : statLoader("playTimeClicking"))
-        + "<br />(v4.6) Fridge Time: " + (game.stats.playTimeFridge > 18000 ? (statLoader("playTimeFridge", false) / 3600).toFixed(1) + " hours" : statLoader("playTimeFridge"))
-        + "<br />Total Prestiges: " + statLoader("pr")
-        + "<br />Total Ads watched: " + statLoader("ads")
-        + (statDisplay == 1 ? "<br />(SC: " + game.stats.wads.sc + "/SA: " + game.stats.wads.sa + "/MSW: " + game.stats.wads.msw + "/FS: " + game.stats.wads.fs + "/MC: " + game.stats.wads.mc + "/MSI: " + game.stats.wads.msi + "/MG: " + game.stats.wads.mg + ")" : "")
-        + "<br />"
-
-        + "<br /><b>Currencies:</b>"
-        + "<br />Total Shgabb: " + statLoader("shgabb")
-        + "<br />Total Sandwiches: " + statLoader("sw")
-        + "<br />Total Golden Shgabb: " + statLoader("gs")
-        + "<br />Total Gems: " + statLoader("tgems")
-        + "<br />Total Silicone Shgabb: " + statLoader("si")
-        + "<br />Total Artifact Scrap: " + statLoader("artifactScrap")
-        + "<br />Total Améliorer: " + statLoader("ame")
-        + "<br />Total Amess: " + statLoader("amess")
-        + "<br />Total Pearls: " + calcPearls()
-        + "<br />Total Chengas: " + statLoader("chenga")
-        + "<br />Total Bags: " + statLoader("bags")
-        + "<br />Total Copper Shgabb: " + statLoader("cop")
-        + "<br />Total Copper Clicks: " + statLoader("copClicks")
-        + "<br />Total Etenvs: " + statLoader("etenvs")
-        + "<br />Total Iron: " + statLoader("iron")
-        + "<br />Total Bananas: " + statLoader("bananas")
-        + "<br />Total Banana Seeds: " + statLoader("bananaseeds")
-        + "<br />"
-
-        + "<br /><b>Events:</b>"
-        + "<br />Total Gifts: " + statLoader("gifts")
-        + "<br />Total Cakes: " + statLoader("cakes")
-        + "<br />Total Qian: " + statLoader("qian")
-        + "<br />Total Eggs: " + statLoader("eggs")
-        + "<br />Found Couples: " + statLoader("couples")
-        + "<br />Total Shorts: " + statLoader("shorts")
-        + "<br />Total Witch Shgabb: " + statLoader("witchshgabb")
-        + "<br />Total Event currencies: " + (new Decimal(statLoader("gifts")).add(statLoader("cakes")).add(statLoader("qian")).add(statLoader("eggs")).add(statLoader("shorts")).add(statLoader("witchshgabb")))
-        + "<br />Total Events Summoned: " + statLoader("events")
-        + "<br />(v4.6) Time during Events: " + (game.stats.playTimeEvent > 18000 ? (statLoader("playTimeEvent", false) / 3600).toFixed(1) + " hours" : statLoader("playTimeEvent"))
-        + "<br />"
-
-        + "<br /><b>Shgic Shgac Shgoe:</b>"
-        + "<br />Total SSS wins: " + statLoader("tttw") + " (Points: " + statLoader("tttpw") + ")"
-        + "<br />Total SSS losses: " + statLoader("tttl") + " (Points: " + statLoader("tttpl") + ")"
-        + "<br />(v4.6) Total Time: " + (game.stats.playTimeShgic > 18000 ? (statLoader("playTimeShgic", false) / 3600).toFixed(1) + " hours" : statLoader("playTimeShgic"))
-        + "<br />"
-
-        + "<br /><b>Fishgang:</b>"
-        + "<br />Total Trash: " + statLoader("trash")
-        + "<br />Total Fish: " + statLoader("fish")
-        + "<br />Total Fish Weight: " + statLoader("fishweight") + " (Best: " + game.bfishweight + ")"
-        + "<br />Total Fish Value: " + statLoader("fishvalue") + " (Best: " + game.bfishvalue + ")"
-        + "<br />(v4.6) Total Time: " + (game.stats.playTimeFishgang > 18000 ? (statLoader("playTimeFishgang", false) / 3600).toFixed(1) + " hours" : statLoader("playTimeFishgang"))
-        + "<br />"
-
-        + "<br /><b>The Mine:</b>"
-        + "<br />Tiles walked: " + statLoader("mineTiles")
-        + "<br />Total mining progress: " + statLoader("mineProgress")
-        + "<br />Mined GS: " + statLoader("mineGS")
-        + "<br />Mined Silicone: " + statLoader("mineSI")
-        + "<br />Mined Copper: " + statLoader("mineCOP")
-        + "<br />Mined Iron: " + statLoader("mineIRON")
-        + "<br />(v4.6) Total Time: " + (game.stats.playTimeMine > 18000 ? (statLoader("playTimeMine", false) / 3600).toFixed(1) + " hours" : statLoader("playTimeMine"))
-        + "<br />"
-
-
-        + "</div><div style='float: right; width: 50%; min-height: " + higherStatsSize + "px' class='square2' id='statsDisplayRight'>"
-
-        // RIGHT SIDE
-        + "<b>Chances:</b>"
-        + "<br />Click Cooldown: " + getCooldown().toFixed(2) + "s" + (getCooldown() == 0.1 ? " [MAX]" : "")
-        + "<br />Critical Hit Chance: " + (getCritChance()) + "%"
-        + "<br />Critical Hit Power: x" + (getCritPower())
-        + "<br />Sandwich Chance: " + (shgabbUpgrades.swChance.currentEffect() * (ads.moreSandwiches.getCurrentBoost())).toFixed(2) + "%"
-        + "<br />Gem Chance: " + fn(getGemChance()) + "%" + (getGemChance() == 10 + getArtifact(308).getValue(0) ? " [MAX]" : "") + " (+" + getArtifactsSimpleBoost("gems").toFixed(2) + ")"
-        + "<br />Copper Chance: " + getCopperChance().toFixed(1) + "%"
-        + "<br />Luck: " + Math.floor(luck)
-        + (isEvent("christmas") ? "<br />Gift Chance: 1/" + Math.ceil(250 / getCooldown()) : "")
-        + "<br />"
-
-        + "<br /><b>Progress:</b>"
-        + "<br />Achievements: " + game.ach.length + "/" + achievements.length
-        + "<br />Améliorer Levels: " + getTotalAme()
-        + "<br />Total Tiers: " + fn(getTotalTiers())
-        + "<br />"
-
-        + "<br />Artifacts: " + getArtifactAmount() + "/" + totalAmountOfArtifacts()
-        + "<br />- Common: " + getArtifactAmount(1) + "/" + totalAmountOfArtifacts(1)
-        + "<br />- Rare: " + getArtifactAmount(2) + "/" + totalAmountOfArtifacts(2)
-        + "<br />- Epic: " + getArtifactAmount(3) + "/" + totalAmountOfArtifacts(3)
-        + "<br />- Legendary: " + getArtifactAmount(4) + "/" + totalAmountOfArtifacts(4)
-        + "<br />"
-
-        + "<br />" + (unlockedArtifacts() ? "<b>Artifact Chances:</b>"
-            + "<br />Common " + (1 / 8 * getArtifactGainBoost()).toFixed(3) + "% (1/" + Math.ceil(800 / getArtifactGainBoost()) + ")" + (allArtifactsOfRarity(1) ? " [ALL]" : "")
-            + "<br />Rare " + (1 / 40 * getArtifactGainBoost()).toFixed(3) + "% (1/" + Math.ceil(4000 / getArtifactGainBoost()) + ")" + (allArtifactsOfRarity(2) ? " [ALL]" : "")
-            + "<br />Epic " + (1 / 320 * getArtifactGainBoost()).toFixed(3) + "% (1/" + Math.ceil(32000 / getArtifactGainBoost()) + ")" + (allArtifactsOfRarity(3) ? " [ALL]" : "")
-            + "<br />Legendary " + (1 / 10000 * getArtifactGainBoost()).toFixed(3) + "% (1/" + Math.ceil(1000000 / getArtifactGainBoost()) + ")" + (allArtifactsOfRarity(4) ? " [ALL]" : "")
-            : "Artifacts locked!")
-        + "<br />Total Artifact gain multi: x" + getArtifactGainBoost()
-        + "<br />"
-
-        + "<br /><b>Artifact effects:</b>"
-        // this can be done better
-        + (getArtifactsSimpleBoost("clickspeed") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("clickspeed")) + " click cooldown") : "")
-        + (getArtifactsSimpleBoost("shgabb") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("shgabb")) + " Shgabb") : "")
-        + (getArtifactsSimpleBoost("clickshgabb") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("clickshgabb")) + " Click Shgabb") : "")
-        + (getArtifactsSimpleBoost("autoshgabb") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("autoshgabb")) + " Auto Shgabb") : "")
-        + (getArtifactsSimpleBoost("resetshgabb") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("resetshgabb")) + " Reset Shgabb") : "")
-        + (getArtifactsSimpleBoost("sw") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("sw")) + " Sandwiches") : "")
-        + (getArtifactsSimpleBoost("gs") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("gs")) + " Golden Shgabb") : "")
-        + (getArtifactsSimpleBoost("prestigegs") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("prestigegs")) + " Prestige GS") : "")
-        + (getArtifactsSimpleBoost("clicksi") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("clicksi")) + " Click Silicone") : "")
-        + (getArtifactsSimpleBoost("si") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("si")) + " Silicone Shgabb") : "")
-        + (getArtifactsSimpleBoost("gemchance") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("gemchance")) + " Gem chance") : "")
-        + (getArtifactsSimpleBoost("gems") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("gems")) + " Gem amount") : "")
-        + (getArtifactsSimpleBoost("bags") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("bags")) + " Bags") : "")
-        + (getArtifactsSimpleBoost("cop") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("cop")) + " Copper") : "")
-        + (getArtifactsSimpleBoost("copChance") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("copChance")) + " Copper Chance") : "")
-        + (getArtifactsSimpleBoost("artifactchance") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("artifactchance")) + " Artifact chance") : "")
-        + (getArtifactsSimpleBoost("lorechance") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("lorechance")) + " Lore chance") : "")
-        + (getArtifactsSimpleBoost("wispchance") > 1 ? ("<br />x" + fn(getArtifactsSimpleBoost("wispchance")) + " Wisp chance") : "")
-
-        + "</div>";
-
-    higherStatsSize = Math.max(document.getElementById("statsDisplayLeft").offsetHeight, document.getElementById("statsDisplayRight").offsetHeight);
-}
-
-///////////////////////////////////
 // rendering   #6D61696E736563
 ///////////////////////////////////
 
@@ -802,16 +398,6 @@ function cImg(imgname, inline = false) {
 }
 
 // Update functions
-function updateQuote() {
-    ui.quote.innerHTML = " >  " + quotes[Math.ceil(Math.random() * quotes.length - 1)] + "  < ";
-    /*
-    console.log(ui.gameName.offsetWidth, ui.quote.offsetWidth, ui.gameName.style.width, ui.quote.style.width);
-    if (ui.gameName.offsetWidth > ui.quote.offsetWidth) ui.quote.style.width = ui.gameName.offsetWidth + "px";
-    if (ui.quote.offsetWidth > ui.gameName.offsetWidth) ui.gameName.style.width = ui.quote.offsetWidth + "px";
-    console.log(ui.gameName.offsetWidth, ui.quote.offsetWidth, ui.gameName.style.width, ui.quote.style.width);
-    */
-}
-
 function updateBG() {
     var body = document.getElementsByTagName('body')[0];
     if (settings.background || isChallenge(5)) {
@@ -1039,8 +625,6 @@ function updateUI() {
     renderNotifications();
 }
 
-var dateload = new Date();
-var timeSinceFullUIUpdate = dateload.getHours() + ":" + dateload.getMinutes();
 function updateEVERYTHING() {
     dateload = new Date();
     timeSinceFullUIUpdate = dateload.getHours() + ":" + dateload.getMinutes();
@@ -1076,6 +660,59 @@ function updateEVERYTHING() {
 // WGGJ setup   #6D61696E736563
 ///////////////////////////////////
 
+function startupWGGJ(targetCanvas = "wggjCanvas") {
+    wggjCanvas = document.getElementById(targetCanvas);
+    wggjCTX = wggjCanvas.getContext("2d");
+
+    wggjCanvas.style.display = "";
+
+    wggjCanvas.addEventListener("pointerdown", wggjEventsOnClick);
+    wggjCanvas.addEventListener("pointerup", wggjEventsOnPointerUp);
+    wggjCanvas.addEventListener("pointerleave", wggjEventsOnPointerUp);
+    wggjCanvas.addEventListener("pointermove", wggjEventsOnPointerMove);
+
+    //resizeWGGJ();
+
+    //if (wggj.canvas.currentScene != name) loadScene(name);
+    // uh huh
+    setTimeout(() => {
+        if (objects["startTheGame"] != undefined) objects["startTheGame"].power = false;
+    }, 200);
+}
+
+function toggleFullscreen() {
+    if (wggj.canvas.pcWidthMulti < 1) {
+        // go fullscreen
+        wggjCanvas.style.display = "none";
+        startupWGGJ("wggjCanvasFS");
+        wggj.canvas.pcWidthMulti = 1;
+        wggj.canvas.pcHeightMulti = 1;
+        wggj.canvas.mobileWidthMulti = 1;
+        wggj.canvas.mobileHeightMulti = 1;
+        wggj.canvas.quadratic = false;
+
+        screen.orientation.lock("landscape");
+
+        if (objects["fullscreenButton"] != undefined) objects["fullscreenButton"].image = "fullscreen-close";
+    }
+    else {
+        // leave fullscreen
+        wggjCanvas.style.display = "none";
+        startupWGGJ("wggjCanvas");
+
+        let ww = settings.sidebar ? 0.95 : 1;
+        wggj.canvas.mobileWidthMulti = 0.96 * ww;
+        wggj.canvas.mobileHeightMulti = 0.96 * ww / 1.7777777777777777777777777777778;
+        wggj.canvas.pcWidthMulti = 0.8 * ww;
+        wggj.canvas.pcHeightMulti = 0.8 * ww / 1.7777777777777777777777777777778;
+        wggj.canvas.quadratic = true;
+
+        screen.orientation.lock("any");
+
+        if (objects["fullscreenButton"] != undefined) objects["fullscreenButton"].image = "fullscreen";
+    }
+}
+
 function getOrigin() {
     if (document.URL.includes("balnoom")) {
         return "balnoom";
@@ -1088,11 +725,6 @@ function getOrigin() {
     }
     return "private";
 }
-
-ui.frWeb.style.display = getOrigin() != "galaxy" ? "" : "none";
-ui.frGalaxy.style.display = getOrigin() == "galaxy" ? "" : "none";
-
-ui.infoSectionLegal.innerHTML = legalOwner + "<br /><sub>" + legalLinks + "</sub>";
 
 // minigames setup WGGJ
 images = {
@@ -1174,8 +806,13 @@ audio = {
     "voice": "sounds/female_talking.wav",
 };
 
-var songs = ["Shgame (Remix)", "Silicone Business", "0.2s", "Kate Blen", "Servant of the Clouds"];
-var firstClick = true;
+var songs = [
+    "Shgame (Remix)",
+    "Silicone Business",
+    "0.2s",
+    "Kate Blen",
+    "Servant of the Clouds"
+];
 
 wggjAudio.ondurationchange = () => {
     wggjAudio.loop = !settings.autoplaySongs;
@@ -1308,12 +945,15 @@ function shgabbClickerLoop(tick) {
             //crashiedashie;
         }
 
-        ui.quote.style.display = "";
+        // horizontally scroll if it's a long quote
         if (ui.quote.offsetWidth > Math.min(640, window.innerWidth)) {
-            ui.quote.style["margin-left"] = "-" + (quoteTime % 6 < 1 ? 0 : (ui.quote.offsetWidth - Math.min(640, window.innerWidth)) * Math.min(1, (quoteTime % 6 - 1) * 0.25)) + "px";
+            ui.quote.style["margin-left"] = "-" + (quoteTime % 6 < 1 ? 0 : (ui.quote.offsetWidth - Math.min(640, window.innerWidth) + 20) * Math.min(1, (quoteTime % 6 - 1) * 0.25)) + "px";
         }
         else ui.quote.style["margin-left"] = "-0%";
+
+        // fade in
         ui.quote.style["opacity"] = Math.min(quoteTime * 50, 100) + "%";
+        ui.quote.style.display = "";
     }
     else ui.quote.style.display = "none";
 
@@ -1379,8 +1019,6 @@ function shgabbClickerLoop(tick) {
     window.requestAnimationFrame(shgabbClickerLoop);
 }
 
-var userLinux = false;
-
 function shgabbClickerSetup() {
     gameLoadingProgress++;
 
@@ -1437,6 +1075,11 @@ function shgabbClickerSetup() {
     updateGameLoadingText();
     
     ui.topSquare.style.display = ["", "none", ""][settings.topSquare];
+
+    ui.frWeb.style.display = getOrigin() != "galaxy" ? "" : "none";
+    ui.frGalaxy.style.display = getOrigin() == "galaxy" ? "" : "none";
+
+    ui.infoSectionLegal.innerHTML = legalOwner + "<br /><sub>" + legalLinks + "</sub>";
 
     toggleSidebar();
     updateEVERYTHING();

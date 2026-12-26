@@ -21,17 +21,6 @@
 
     <title>Shgabb Clicker</title>
     <link href="style/main.css" rel="stylesheet" type="text/css">
-    <!--
-    ?why double?
-    <script>
-        // little script for balnoom.com/shgabb-clicker to fix paths / index
-        if (window.location.hostname.includes("balnoom.com")) {
-            let base = document.createElement("base");
-            base.href = "/shgabb-clicker/";
-            document.head.appendChild(base);
-        }
-    </script>
-        -->
 
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
@@ -39,8 +28,9 @@
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
     <link rel="icon" type="image/x-icon" href="images/favicon/favicon.ico">
 </head>
+
 <body>
-    <!-- TUTORIAL -->
+    <!-- TUTORIAL OVERLAY -->
     <div id="tutorial" style="display: none; position: fixed; z-index: 5; bottom: 0px; right: 0px; max-width: 100%; max-height: 306px; background-color: rgb(0, 0, 40);">
         <button class="grayButton tutorialButton" style="margin-left: 8%;" onclick="endTutorial();">Skip tutorial</button>
         <button id="tutorialNext" class="grayButton tutorialButton" style="display: none; margin-right: 8%;" onclick="continueTutorial();">Next</button>
@@ -117,7 +107,7 @@
         <br id="nonside-br2" />
 
         <!-- Newest notifications -->
-        <div style="background-color: black; max-width: 800px; margin: auto;">
+        <div style="background-color: rgb(0, 0, 0, 0.2); max-width: 800px; margin: auto;">
             <span id="newestnotif"></span>
         </div>
 
@@ -143,13 +133,13 @@
         </div>
         <br id="nonside-br3" />
 
-        <!-- Joke Ads -->
+        <!-- Joke Ads, see code/features/ads.js -->
         <div id="adContent" style="width: 100%; height: 44px; background-color: darkblue">
             <progress min="0" max="100" value="0" id="adBar" class="adBar"></progress>
             <button id="adStartButton" class="grayButton" style="display: none; width: 70%; height: 100%; float: left" onclick="adStartButtonHandler()"></button>
             <button id="adButton" class="grayButton" style="width: 25%; height: 100%; float: right" onclick="adButtonHandler()"></button><br />
         </div>
-        <video oncontextmenu="return false;" playsinline src="videos/Helmet452_Trailer.mp4" style="width:75%; max-width: 760px; display: none" id="baldad"></video>
+        <video preload="none" oncontextmenu="return false;" playsinline src="videos/Helmet452_Trailer.mp4" style="width:75%; max-width: 760px; display: none" id="baldad"></video>
         <hr style="clear:both" />
 
         <!-- New artifact / achievement popup -->
@@ -183,7 +173,7 @@
                 <span id="swAmount"></span><br />
                 <span id="swupgradesrender" class="upgradesContainer"></span>
                 <br />
-                <button id="autoInfo" onclick="freezeTime()" class="clickButton" style="width: 40%; min-width: 400px; margin: 0 auto; background-color: rgb(0, 0, 80)"></button><br />
+                <button id="autoInfo" onclick="freezeTime()" class="clickButton siliconeInfoSquare"></button><br />
             </div>
 
             <!-- Golden Shgabb -->
@@ -199,7 +189,7 @@
                 <h3>Silicone Shgabb</h3>
                 <span id="siAmount"></span><br />
                 <span id="siupgradesrender" class="upgradesContainer"></span>
-                <button id="siliconeBoost" class="clickButton" style="width: 40%; min-width: 400px; margin: 0 auto; background-color: rgb(0, 0, 80)"></button><br />
+                <button id="siliconeBoost" class="clickButton siliconeInfoSquare"></button><br />
             </div>
 
             <!-- Ameliorer -->
@@ -269,16 +259,16 @@
                     <span id="gemStorageDisplay"></span> <br />
                     Set: <input type="number" id="gemStorageAmount" onblur="gemStorage()" onchange="gemStorage()" /><br />
 
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('add', 30)">+30</button>
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('add', 1000)">+1000</button>
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('sub', 30)">-30</button>
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('sub', 1000)">-1000</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('add', 30)">+30</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('add', 1000)">+1000</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('sub', 30)">-30</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('sub', 1000)">-1000</button>
                     <br />
 
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('addpct', 1)">+1%</button>
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('addpct', 10)">+10%</button>
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('subpct', 1)">-1%</button>
-                    <button class="chineseOffer gemTexture" style="min-width: 20%; min-height: 32px; max-height: 32px;" onclick="gemStorage('subpct', 10)">-10%</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('addpct', 1)">+1%</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('addpct', 10)">+10%</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('subpct', 1)">-1%</button>
+                    <button class="chineseOffer gemTexture" onclick="gemStorage('subpct', 10)">-10%</button>
                     <br />
 
                     Gems in the Gem Storage still count towards boosts, Achievements, etc. but can't be accidentally spent. Gems can be stored or withdrawn at any time without a fee.
@@ -391,7 +381,7 @@
                 <button onclick="cheatEngine('set')">Set</button>
                 <button onclick="cheatEngine('sub')">-</button><br />
                 <span id="cheatDisplay"></span>
-                <hr style="clear:both" />
+                <hr style="clear: both;" />
             </div>
 
             <!-- Player Profile -->
@@ -399,10 +389,10 @@
                 <h3>Player Profile</h3>
                 <canvas id="profileCanvas" class="playerProfile"></canvas><br />
 
-                <button id="playerProfileButton1" class="grayButton" style="width: 15%; background-color: white" onclick="setPlayerProfileSelection(1)">PFPs</button>
-                <button id="playerProfileButton2" class="grayButton" style="width: 15%; background-color: white" onclick="setPlayerProfileSelection(2)">Banners</button>
-                <button id="playerProfileButton3" class="grayButton" style="width: 15%; background-color: white" onclick="setPlayerProfileSelection(3)">Frames</button>
-                <button id="playerProfileButton4" class="grayButton" style="width: 15%; background-color: white" onclick="setPlayerProfileSelection(4)">All</button> <br />
+                <button id="playerProfileButton1" class="grayButton profileButton" onclick="setPlayerProfileSelection(1)">PFPs</button>
+                <button id="playerProfileButton2" class="grayButton profileButton" onclick="setPlayerProfileSelection(2)">Banners</button>
+                <button id="playerProfileButton3" class="grayButton profileButton" onclick="setPlayerProfileSelection(3)">Frames</button>
+                <button id="playerProfileButton4" class="grayButton profileButton" onclick="setPlayerProfileSelection(4)">All</button> <br />
                 <span id="playerProfileRender"></span>
 
                 <button onclick="changePlayerName()" class="settingButton">Change Name</button><br />
@@ -412,9 +402,9 @@
             <!-- Stats -->
             <div id="statsSection" style="display: none">
                 <h3>Stats</h3>
-                <button id="statsTime1" class="grayButton" style="width: 25%; background-color: yellow" onclick="statsSet(1)">All time</button>
-                <button id="statsTime2" class="grayButton" style="width: 25%; background-color: white" onclick="statsSet(2)">This prestige</button>
-                <button id="statsTime3" class="grayButton" style="width: 25%; background-color: white" onclick="statsSet(3)">Today</button> <br />
+                <button id="statsTime1" class="grayButton statsButton" style="background-color: yellow" onclick="statsSet(1)">All time</button>
+                <button id="statsTime2" class="grayButton statsButton" onclick="statsSet(2)">This prestige</button>
+                <button id="statsTime3" class="grayButton statsButton" onclick="statsSet(3)">Today</button> <br />
                 <span id="stats"></span>
             </div>
 
@@ -425,7 +415,7 @@
                     <span id="achievementsamount"></span><br />
                 </div>
                 <span id="achievements" style="width: 80%"></span>
-                <hr style="clear:both" />
+                <hr style="clear: both;" />
             </div>
 
             <!-- Settings -->
@@ -442,61 +432,112 @@
                 <div class="socialContainerSquare">
                     <!-- Notifications -->
                     <span id="notifications"></span>
-                    <hr class="socialHr" style="clear:both" />
+
+                    <br />
+                    <hr class="socialHr" style="clear: both;" />
 
                     <!-- Info -->
                     <h3 style="text-align: center;">Info</h3>
-                    Shgabb Clicker - developed and created by <span id="infoSectionLegal"></span><br />
-                    <br />
-                    No AI was/is used for creation of code, images, videos or other content in the game. <br />
-                    This game uses WGGJ v1.5 and <a href="https://github.com/Patashu/break_infinity.js">Patashu's break infinity library</a><sup> (with some adjustments)</sup><br />
-                    <br />
+                    <div style="text-align: left; margin-left: 10px;">
+                        Shgabb Clicker - developed and created by <span id="infoSectionLegal"></span><br />
+                        <br />
+                        No AI was/is used for creation of code, images, videos or other content in the game. <br />
+                        This game uses:
+                        <ul>
+                            <li><a href="https://github.com/schrottii/wggj">WGGJ v1.5 (own framework)</a></li>
+                            <li><a href="https://github.com/Patashu/break_infinity.js">Patashu's break infinity library</a><sup> (with some adjustments)</sup></li>
+                        </ul>
+                    </div>
 
-                    Tux mascot by Larry Ewing (lewing@isc.tamu.edu), created with GIMP. <br />
-                    Linux Mint logo by The Linux Mint Project (CC BY-SA 3.0) <br />
-                    Bag image created by Barduzzi <br />
-                    other assets are self-made by Schrottii <br />
-                    Server and website hosted by / with help from d0ktorek <br />
                     <br />
+                    <hr class="socialHr" style="clear: both;" />
 
-                    Based on the player and friend known as shgabb <br />
-                    Special thanks to the beta testers and most dedicated players, DaGame and elmenda452! <br />
+                    <!-- Credits -->
+                    <h3 style="text-align: center;">Credits</h3>
+                    <div style="text-align: left; margin-left: 10px;">
+                        <ul>
+                            <li>Tux mascot by Larry Ewing (lewing@isc.tamu.edu), created with GIMP.</li>
+                            <li>Linux Mint logo by The Linux Mint Project (CC BY-SA 3.0) </li>
+                            <li>Bag image created by Barduzzi</li>
+                            <li>All other assets are self-made by Schrottii</li>
+                            <li>Server and website hosted by / with help from d0ktorek</li>
+                        </ul>
+
+                        Based on the player and friend known as shgabb <br />
+                        Special thanks to the beta testers and most dedicated players, DaGame and elmenda452! <br />
+                    </div>
+
                     <br />
+                    <hr class="socialHr" style="clear: both;" />
 
+                    <!-- Server info -->
                     <h3 style="text-align: center;">Server info</h3>
-                    Status: <span id="server_isConnected">Trying to connect...</span> <br />
-                    <span id="server_loggedin"></span> <br />
-                    <span id="server_playercount"></span>
+                    <div style="text-align: center;">
+                        Status: <span id="server_isConnected">Trying to connect...</span> <br />
+                        <span id="server_loggedin"></span> <br />
+                        <span id="server_playercount"></span>
+                    </div>
+
                     <br />
+                    <hr class="socialHr" style="clear: both;" />
 
-                    <hr class="socialHr" style="clear:both" />
-
+                    <!-- Donate -->
                     <h3 style="text-align: center;">Donate</h3>
-                    If you enjoy the game and have money, consider donating some! It is my only income source and supports me a lot: <br />
-                    <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
-                    <script type='text/javascript'>kofiwidget2.init('Support Me on Ko-fi', '#2e269a', 'Y8Y2XMZX1'); kofiwidget2.draw();</script>
+                    <div style="text-align: left; margin-left: 10px;">
+                        If you enjoy the game and have money, consider donating some! It is my only income source and supports me a lot: <br />
+                        <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
+                        <script type='text/javascript'>kofiwidget2.init('Support Me on Ko-fi', '#2e269a', 'Y8Y2XMZX1'); kofiwidget2.draw();</script>
+                    </div>
+                    
                     <br />
-                    <hr class="socialHr" style="clear:both" />
+                    <hr class="socialHr" style="clear: both;" />
 
                     <!-- Social -->
                     <h3 style="text-align: center;">Social</h3>
-                    <div class="sectionBG" style="text-align: center; font-size: 24px; float: left; width: 46%; min-width: 100px; min-height: 140px"><img src="images/social/discord.png" /><br /><a href="https://discord.gg/CbBeJXKUrk">My Games Discord Server</a></div>
-                    <div class="sectionBG" style="text-align: center; font-size: 24px; float: right; width: 46%; min-width: 100px; min-height: 140px "><img src="images/social/wiki.png" /><br /><a href="https://shgabb-clicker.fandom.com/wiki/Shgabb_Clicker_Wiki">Shgabb Clicker Wiki</a></div>
+                    <div class="sectionBG socialLink">
+                        <img src="images/social/discord.png" /><br />
+                        <a target="_blank" href="https://discord.gg/CbBeJXKUrk">Official Balnoom Discord Server</a><br />
+                        <span style="font-size: 12px;">Talk about all the games, get pinged for news & get help</span>
+                    </div>
+                    <div class="sectionBG socialLink" style="float: right;">
+                        <img src="images/social/linktree.png" /><br />
+                        <a target="_blank" href="https://linktr.ee/balnoom">Social media links</a><br />
+                        <span style="font-size: 12px;">Linktree leading to Bluesky, YouTube & the others</span>
+                    </div>
+                    <br style="clear: both;" />
 
-                    <div class="sectionBG" style="text-align: center; font-size: 24px; float: left; width: 46%; min-width: 100px; min-height: 140px "><img src="images/social/othergames.png" /><br /><a id="frWeb" href="https://schrottii.github.io/sc2fmfr/">Play one of my other games!</a><a id="frGalaxy" href="https://galaxy.click/play/474">Play one of my other games on galaxy!</a></div>
-                    <div class="sectionBG" style="text-align: center; font-size: 24px; float: right; width: 46%; min-width: 100px; min-height: 140px "><img src="images/social/schrottii.png" /><br /><a href="https://balnoom.com/">Balnoom Website</a></div>
+                    <div class="sectionBG socialLink">
+                        <img src="images/social/wiki.png" /><br />
+                        <a target="_blank" href="https://shgabb-clicker.fandom.com/wiki/Shgabb_Clicker_Wiki">Shgabb Clicker Wiki</a><br />
+                        <span style="font-size: 12px;">An (incomplete) collection of knowledge and details about the game</span>
+                    </div>
+                    <div class="sectionBG socialLink" style="float: right;">
+                        <img src="images/social/othergames.png" /><br />
+                        <a id="frWeb" target="_blank" href="https://schrottii.github.io/sc2fmfr/">Play one of my other games!</a>
+                        <a id="frGalaxy" target="_blank" href="https://galaxy.click/play/474">Play one of my other games on galaxy!</a><br />
+                        <span style="font-size: 12px;">SC2FMFR, a merging incremental game with many currencies</small>
+                    </div>
+                    <br style="clear: both;" />
+
+                    <div class="sectionBG socialLink" style="float: unset; margin-left: auto; margin-right: auto;">
+                        <img src="images/social/schrottii.png" /><br />
+                        <a target="_blank" href="https://balnoom.com/">Balnoom.com</a><br />
+                        <span style="font-size: 12px;">The official website, with a games list, news & about me</span>
+                    </div>
+                    <br style="clear: both;" /> <!-- extra empty space, good -->
                 </div>
+
                 <div class="patchNotesContainerSquare">
                     <!-- Patch Notes -->
                     <h3 style="text-align: center;">Patch Notes</h3>
-                    <span id="patchNotes">...</span>
+                    <div class="patchNotesArea"><span id="patchNotes">...</span></div>
 
                     <br />
-                    <hr class="socialHr" style="clear:both" />
-                    <input type="range" min="10" max="24" value="16" step="2" class="slider" id="patchNotesSizeSlider" onchange="patchNotesSize()">
+                    <hr class="socialHr" style="clear: both;" />
+                    <input type="range" min="10" max="24" value="16" step="2" class="slider" id="patchNotesSizeSlider" onchange="resizePatchNotes()">
                     <br />
                     <div style="display: flex; align-items: center; justify-content: center; ">
-                        <div class="grayButton" style="width: 25%;"><a href="patch-notes.txt" target="_blank">(All patch notes)</a></div>
+                        <div class="grayButton" style="min-width: 25%;"><a href="patch-notes.txt" target="_blank">(All patch notes)</a></div>
                     </div>
                 </div>
             </div>
@@ -524,16 +565,20 @@
                 </div>
                 <hr style="clear:both" />
             </div>
-            <input type="range" min="2" max="20" value="10" step="2" class="slider" id="shbookSizeSlider" onchange="shbookSize()">
+            <input type="range" min="2" max="20" value="10" step="2" class="slider" id="shbookSizeSlider" onchange="resizeShbook()">
         </div>
     </UBERDIV>
 
+    <!-- fullscreen things -->
     <canvas style="display: none; width: 100%; height: 100%; z-index: 10; margin-left: 0px; position: fixed; left: 0; top: 0;" id="wggjCanvasFS" class="wggjCanvasFake"></canvas>
 
     <div id="modals" class="modal">
         <div id="modalsContent" class="modal-content"></div>
     </div>
 
+
+
+    <!-- LOADING STUFF -->
     <!-- Audio -->
     <audio id="wggjAudio" type="audio/ogg" preload="auto"></audio>
 
@@ -549,6 +594,7 @@
     <script src="code\upgrade.js"></script>
     <script src="code\settings.js"></script>
 
+    <script src="code\features\stats.js"></script>
     <script src="code\features\tutorial.js"></script>
     <script src="code\features\ads.js"></script>
     <script src="code\features\achievements.js"></script>
@@ -576,6 +622,7 @@
     <script src="code\games\fishgang.js"></script>
     <script src="code\games\mine.js"></script>
 
+    <script src="code\gui\quotes.js"></script>
     <script src="code\gui\notifications.js"></script>
     <script src="code\gui\modals.js"></script>
     <script src="code\gui\render.js"></script>

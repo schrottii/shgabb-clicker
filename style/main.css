@@ -1,15 +1,18 @@
 /* 
+    Color sheet:
     #2e269a    dark shgabb
     #01f8fd    light shgabb
 */
 
 /* ===================================================== */
 /* BASICS. ESSENTIALS. */
+/* #region essentials */
 /* ===================================================== */
+
 body {
     /*    background-color: black;*/
     background-image: url("../images/backgrounds/bg-normal.png");
-    background-size: 100vw 100vh;
+    background-size: cover;
     image-rendering: pixelated;
     color: white;
     text-align: center;
@@ -24,12 +27,6 @@ img {
     image-rendering: initial;
 }
 
-@media only screen and (min-width: 768px) {
-    body {
-        background-size: cover;
-    }
-}
-
 @font-face {
     font-family: Rw;
     src: url(Raleway-Light.ttf) format('truetype');
@@ -40,7 +37,8 @@ img {
     src: url(Raleway-SemiBold.ttf) format('truetype');
 }
 
-h2, h3 {
+h2,
+h3 {
     margin-top: 0px;
     margin-bottom: 0px;
     font-family: Rw-title;
@@ -57,17 +55,17 @@ progress {
     box-shadow: 0 3px 4px rgba(0, 0, 0, 0.35) inset;
 }
 
-    progress::-moz-progress-bar {
-        background: deepskyblue;
-    }
+progress::-moz-progress-bar {
+    background: deepskyblue;
+}
 
-    progress::-webkit-progress-value {
-        background: deepskyblue;
-    }
+progress::-webkit-progress-value {
+    background: deepskyblue;
+}
 
-    progress::-webkit-progress-bar {
-        background: darkgray;
-    }
+progress::-webkit-progress-bar {
+    background: darkgray;
+}
 
 .buffedProgress {
     animation: change-color 2s infinite;
@@ -75,20 +73,20 @@ progress {
     color: red;
 }
 
-    .buffedProgress::-moz-progress-bar {
-        animation: change-color2 2s infinite;
-        background: red;
-    }
+.buffedProgress::-moz-progress-bar {
+    animation: change-color2 2s infinite;
+    background: red;
+}
 
-    .buffedProgress::-webkit-progress-value {
-        animation: change-color2 2s infinite;
-        background: red;
-    }
+.buffedProgress::-webkit-progress-value {
+    animation: change-color2 2s infinite;
+    background: red;
+}
 
-    .buffedProgress::-webkit-progress-bar {
-        animation: change-color2 2s infinite;
-        background: darkslategrey;
-    }
+.buffedProgress::-webkit-progress-bar {
+    animation: change-color2 2s infinite;
+    background: darkslategrey;
+}
 
 /* Bar animations (supporting most browsers) */
 @keyframes change-color {
@@ -123,25 +121,25 @@ progress {
     color: yellowgreen;
 }
 
-    .progressYellow::-moz-progress-bar {
-        background: yellowgreen;
-    }
+.progressYellow::-moz-progress-bar {
+    background: yellowgreen;
+}
 
-    .progressYellow::-webkit-progress-value {
-        background: yellowgreen;
-    }
+.progressYellow::-webkit-progress-value {
+    background: yellowgreen;
+}
 
 .progressDim {
     color: dimgray;
 }
 
-    .progressDim::-moz-progress-bar {
-        background: dimgray;
-    }
+.progressDim::-moz-progress-bar {
+    background: dimgray;
+}
 
-    .progressDim::-webkit-progress-value {
-        background: dimgray;
-    }
+.progressDim::-webkit-progress-value {
+    background: dimgray;
+}
 
 .textBar span {
     position: absolute;
@@ -178,25 +176,25 @@ progress {
     transition: opacity .2s;
 }
 
-    .slider:hover {
-        opacity: 1;
-    }
+.slider:hover {
+    opacity: 1;
+}
 
-    .slider::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        appearance: none;
-        width: 25px;
-        height: 25px;
-        background: #04AA6D;
-        cursor: pointer;
-    }
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    background: #04AA6D;
+    cursor: pointer;
+}
 
-    .slider::-moz-range-thumb {
-        width: 25px;
-        height: 25px;
-        background: #04AA6D;
-        cursor: pointer;
-    }
+.slider::-moz-range-thumb {
+    width: 25px;
+    height: 25px;
+    background: #04AA6D;
+    cursor: pointer;
+}
 
 .sectionBG {
     background-color: rgb(160, 160, 220, 0.1);
@@ -204,32 +202,80 @@ progress {
     border-radius: 16px;
 }
 
+/* optional, to make it brighter on hover, not all section bgs do that */
 .sectionBGLighter {
     transition: 0.2s;
 }
-    .sectionBGLighter:hover {
-        filter: brightness(150%);
-    }
 
+.sectionBGLighter:hover {
+    filter: brightness(150%);
+}
+
+/* for the buttons in rows to change the section (e.g. shgabb, sw, gs) */
 .sectionSelection {
     border: 4px solid;
     border-radius: 4px;
-    margin-right: 4px;
-    padding: 0px 12px 0px 12px;
+    padding: 0px 30px 0px 30px;
+    margin-right: 12px;
 }
 
-@media only screen and (min-width: 768px) {
+/* this is used for cImg to resize the image into the line */
+.inlineCurrency {
+    pointer-events: none;
+    width: 1em;
+    height: 1em;
+    position: relative;
+    bottom: -0.25em;
+}
+
+.currency {
+    width: 32px;
+    height: 32px;
+    position: relative;
+    bottom: -8px;
+    margin-bottom: 4px;
+    margin-top: -8px;
+}
+
+/* less used now but basically the default button design */
+.grayButton {
+    background-color: rgb(200, 200, 200);
+    color: rgb(8, 8, 8);
+    border: 3px solid;
+    border-color: rgb(175, 175, 175);
+    border-radius: 6px;
+    margin: 0px 2px 0px 2px;
+    font-size: 18px;
+    text-align: center;
+    font-family: Rw;
+}
+
+.grayButton:hover {
+    filter: brightness(120%);
+    transition: 0.3s;
+}
+
+@media only screen and (max-width: 767px) {
+    body {
+        background-size: 100vw 100vh;
+    }
+
     .sectionSelection {
-        padding: 0px 30px 0px 30px;
-        margin-right: 12px;
+        padding: 0px 12px 0px 12px;
+        margin-right: 4px;
     }
 }
 
+/* #endregion essentials */
+
+
+
 /* ===================================================== */
 /* TOP */
+/* #region top */
 /* ===================================================== */
 .gameName {
-    width: 400px;
+    width: 640px;
     color: #01f8fd;
     background-color: #2e269a;
     margin-left: auto;
@@ -239,7 +285,7 @@ progress {
     border-radius: 16px;
     border-bottom-left-radius: 2px;
     border-bottom-right-radius: 2px;
-    font-size: 20px;
+    font-size: 24px;
 }
 
 .quoteClass {
@@ -249,25 +295,15 @@ progress {
     box-sizing: border-box;
     white-space: nowrap;
     overflow: hidden;
-    font-size: 16px;
+    font-size: 20px;
     font-family: Rw-title;
     border-radius: 12px;
     border-top-left-radius: 2px;
     border-top-right-radius: 2px;
     margin-left: auto;
     margin-right: auto;
-}
-
-@media only screen and (min-width: 768px) {
-    .gameName {
-        width: 640px;
-        font-size: 24px;
-    }
-    .quoteClass {
-        font-size: 20px;
-        width: 640px;
-        max-width: 640px;
-    }
+    width: 640px;
+    max-width: 640px;
 }
 
 .topSquare {
@@ -276,12 +312,7 @@ progress {
     margin-left: auto;
     margin-right: auto;
     font-family: Rw-title;
-}
-
-@media only screen and (min-width: 768px) {
-    .topSquare {
-        max-width: 60%;
-    }
+    max-width: 60%;
 }
 
 .clickButton {
@@ -295,564 +326,68 @@ progress {
     border-radius: 9px;
     font-size: 24px;
     font-family: Rw-title;
-    min-height: 52px;
+    min-height: auto;
     margin-top: 4px;
-}
-
-@media only screen and (min-width: 768px) {
-    .clickButton {
-        min-height: auto;
-    }
 }
 
 .clickButton:hover {
     filter: brightness(120%);
 }
 
-.currency {
-    width: 32px;
-    height: 32px;
-    position: relative;
-    bottom: -8px;
+.tutorialButton {
+    height: 46px;
     margin-bottom: 4px;
-    margin-top: -8px;
+    width: 30%;
+    background-color: #2e269a;
+    color: #01f8fd;
+    font-size: 24px;
 }
 
-.inlineCurrency {
-    pointer-events: none;
-    width: 1em;
-    height: 1em;
-    position: relative;
-    bottom: -0.25em;
-}
-
-/* ===================================================== */
-/* UPGRADES */
-/* ===================================================== */
-/* this contains the upgrade buttons */
-.upgradesContainer {
-    display: flex;
-    align-items: stretch;
-    flex-wrap: wrap;
-    justify-content: center;
-    vertical-align: middle;
-}
-
-.upgradeButtons {
-    display: flex;
-    flex-direction: row;
-    text-align: center;
-    flex-basis: 22px;
-    vertical-align: top;
-}
-
-/* this is for a the upgrade buttons, the buttons inside the upgrades, such as MAX */
-.maxButton {
-    width: 32%;
-    height: 20px;
-    margin: 0px 1px 1px 1px;
-    border: 2px solid rgb(120, 120, 120);
-    background-color: rgb(160, 160, 160, 0.7);
-    font-weight: bold;
-    color: black;
-    font-family: Rw-title;
-}
-
-/* an upgrade (like More Shgabb) */
-.upgrade {
-    text-align: center;
-    padding-top: 0px;
-    margin: 0px 2px 4px 2px;
-    border: 4px solid;
+.accountButton {
+    position: absolute;
+    right: 2%;
+    top: 1%;
+    height: 40px;
+    background-color: #2e269a;
+    width: 100px;
     border-radius: 12px;
-    width: 48%;
-    min-height: 98px;
-    font-family: Rw;
-    font-size: 12px;
 }
 
-    .upgrade:hover {
-        filter: brightness(90%);
-        transition: 0.2s;
-    }
-
-    .upgrade:active {
-        filter: brightness(80%);
-    }
-
-@media only screen and (min-width: 768px) {
-    .upgrade {
-        width: 32%;
-        font-size: 14px;
-    }
-}
-
-@media only screen and (min-width: 1280px) {
-    .upgrade {
-        width: 24%;
-        font-size: 16px;
-    }
-}
-
-.upgradeHeader {
-    font-size: 14px;
-    font-family: Rw-title;
-}
-
-@media only screen and (min-width: 768px) {
-    .upgradeHeader {
+@media only screen and (max-width: 767px) {
+    .gameName {
+        width: 100%;
         font-size: 20px;
     }
-}
 
-.prestigeButton {
-    /* background-color: palegoldenrod; */
-    background-image: url("../images/features/prestigebutton.png");
-    background-size: 100% 100%;
-    padding: 0px 16% 0px 16%;
-    border: 3px solid gold;
-    font-size: 18px;
-    min-height: 120px;
-}
-
-.ameliorerButton {
-    width: 24%;
-    min-height: 48px;
-    color: rgb(240, 240, 255);
-}
-
-.bananaButton {
-    background-color: rgb(40, 165, 0);
-    background-image: url("../images/textures/texture-grass.png");
-    background-size: 100%;
-    color: rgb(8, 8, 8);
-    border: 2px solid;
-    border-color: rgb(20, 135, 0);
-    border-radius: 9px;
-    margin: 8px 4px 8px 4px;
-    padding: 4px 0px 4px 0px;
-    text-align: center;
-    font-size: 20px;
-    font-family: Rw;
-    min-width: 40%;
-    max-width: 92%;
-}
-
-    .bananaButton:hover {
-        filter: brightness(120%);
-        transition: 0.3s;
-    }
-    
-.witchButton {
-    background-color: rgb(8, 8, 8);
-    background-image: url("../images/textures/texture-witch.png");
-    background-size: 100%;
-    color: white;
-    border: 2px solid;
-    border-color: rgb(40, 20, 60);
-    border-radius: 12px;
-    margin: 4px 2px 4px 2px;
-    padding: 6px 0px 2px 0px;
-    width: 420px;
-}
-
-    .witchButton:hover {
-        filter: brightness(120%);
-        transition: 0.3s;
+    .quoteClass {
+        font-size: 16px;
+        width: unset;
+        max-width: 100%;
+        border-radius: 0px;
     }
 
-.generatorButton {
-    background-image: url("../images/textures/texture-generators.png");
-    background-size: 100%;
-    border: 4px solid;
-    border-color: #6F250E;
-    border-radius: 4px;
-    margin: 4px 4px 4px 4px;
-    font-size: 16px;
-    text-align: center;
-    font-family: Rw;
-    color: black;
+    .topSquare {
+        max-width: unset;
+    }
+
+    .clickButton {
+        min-height: 52px;
+    }
+
+    .accountButton {
+        top: 2px;
+        width: 72px;
+    }
 }
 
-.generatorButton2 {
-    background-image: url("../images/textures/texture-generators2.png");
-    background-color: rgb(255, 0, 0, 0);
-    padding: 0% 2% 0% 2%;
-    outline: none;
-    border: none;
-    transition: 1s;
-}
+/* #endregion top */
 
-.generatorButton2:hover {
-    filter: brightness(150%);
-}
 
-.generatorBG {
-    background-image: url("../images/textures/texture-generatorsb.png");
-    border-radius: 12px;
-    color: white;
-    margin: auto;
-    max-width: 800px;
-}
 
 /* ===================================================== */
-/* GEMS / ARTIFACTS / CHALLENGES / MINIGAMES */
+/* MODALS */
+/* #region modals */
 /* ===================================================== */
-.artifact {
-    color: black;
-    text-align: center;
-    margin: 1px 1px 1px 1px;
-    border: 4px ridge pink;
-    border-radius: 6px;
-    height: 160px;
-    width: 32%;
-    vertical-align: top;
-    font-size: 14px;
-    /* line-height: 80%; */
-    font-family: Rw;
-    position: sticky;
-}
-
-    .artifact:hover {
-        filter: brightness(90%);
-        transition: 0.2s;
-    }
-
-    .artifact:active {
-        filter: brightness(80%);
-    }
-
-@media only screen and (min-width: 768px) {
-    .artifact {
-        width: 19%;
-    }
-}
-@media only screen and (min-width: 1440px) {
-    .artifact {
-        width: 9.5%;
-    }
-}
-
-.artifactLoadoutButton {
-    width: 15%;
-    height: 32px;
-    white-space: nowrap;
-    font-family: Rw;
-}
-
-
-.challenge {
-    text-align: center;
-    margin: 0px 0px 0px 0px;
-    border: 4px ridge white;
-    width: 50%;
-    color: black;
-    background-color: rgb(200, 200, 200);
-    min-height: 220px;
-    vertical-align: top;
-    font-family: Rw;
-    position: sticky;
-}
-
-    .challenge:hover {
-        filter: brightness(90%);
-        transition: 0.2s;
-    }
-
-    .challenge:active {
-        filter: brightness(80%);
-    }
-
-.chineseOffer {
-    text-align: center;
-    margin: 0px 2px 4px 2px;
-    border: 4px solid gold;
-    min-width: 200px;
-    min-height: 98px;
-    font-family: Rw-title;
-    vertical-align: top;
-
-    color: gold;
-    background-color: red;
-    font-size: 20px;
-}
-
-    .chineseOffer:hover {
-        filter: brightness(90%);
-        transition: 0.2s;
-    }
-
-    .chineseOffer:active {
-        filter: brightness(80%);
-    }
-
-.easterButton {
-    background-color: rgb(255, 0, 0, 0);
-    background-image: url('../images/textures/texture-easter-button.png');
-    background-size: 100% 100%;
-    vertical-align: top;
-    font-size: 20px;
-    color: white;
-    outline: none;
-    border: none;
-    padding: 1% 2% 1% 2%;
-    margin: 0px 8px 0px 8px;
-    min-height: 98px;
-    aspect-ratio: 2 / 1;
-    overflow: hidden;
-    transition: 0.2s;
-}
-
-    .easterButton:hover {
-        filter: brightness(80%);
-    }
-
-    .easterButton:active {
-        filter: brightness(60%);
-    }
-
-.christmasButton {
-    background-color: rgb(255, 0, 0, 0);
-    background-image: url('../images/textures/texture-christmas-button.png');
-    background-size: 100% 100%;
-    vertical-align: top;
-    font-size: 20px;
-    color: white;
-    outline: none;
-    border: none;
-    padding: 1% 2% 1% 2%;
-    margin: 0px 8px 0px 8px;
-    min-height: 98px;
-    aspect-ratio: 2 / 1;
-    overflow: hidden;
-    transition: 0.2s;
-}
-
-    .christmasButton:hover {
-        filter: brightness(80%);
-    }
-
-    .christmasButton:active {
-        filter: brightness(60%);
-    }
-
-/* ===================================================== */
-/* STATS / ACHIEVEMENTS / SOCIAL */
-/* ===================================================== */
-
-/* sq1 social sq2 stats apparently */
-.square {
-    background-color: rgb(128, 128, 128, 0.7);
-    border-color: black;
-    border: 2px solid burlywood;
-}
-
-.square2 {
-    background-color: rgb(128, 128, 128, 0.7);
-    font-size: 18px;
-}
-
-.socialHr {
-    color: purple;
-    height: 2px;
-}
-
-.socialContainerSquare {
-    background-color: rgb(128, 128, 156, 0.8);
-    border: 2px solid purple;
-    text-align: left;
-    width: 100%;
-}
-
-@media only screen and (min-width: 768px) {
-    .socialContainerSquare {
-        float: left;
-        text-align: right;
-        width: 49%;
-    }
-}
-
-.patchNotesContainerSquare {
-    background-color: rgb(128, 128, 156, 0.8);
-    border: 2px solid purple;
-    text-align: left;
-    width: 100%;
-}
-
-@media only screen and (min-width: 768px) {
-    .patchNotesContainerSquare {
-        float: right;
-        text-align: left;
-        width: 49%;
-        margin-left: auto;
-    }
-}
-
-.grayButton {
-    background-color: rgb(200, 200, 200);
-    color: rgb(8, 8, 8);
-    border: 3px solid;
-    border-color: rgb(175, 175, 175);
-    border-radius: 6px;
-    margin: 0px 2px 0px 2px;
-    font-size: 18px;
-    text-align: center;
-    font-family: Rw;
-}
-
-    .grayButton:hover {
-        filter: brightness(120%);
-        transition: 0.3s;
-    }
-
-.settingButton, .settingButton2 {
-    background-color: rgb(20, 20, 30);
-    color: rgb(240, 240, 255);
-    border: 4px solid rgb(40, 40, 60);
-    border-radius: 12px;
-    font-size: 24px;
-    text-align: center;
-    font-family: Rw;
-    margin: 2px 2px 2px 2px;
-    padding: 4px 8px 4px 8px;
-    width: 48%;
-    vertical-align: top;
-}
-
-    .settingButton:hover {
-        filter: brightness(60%);
-        transition: 0.2s;
-    }
-
-.settingButton2 {
-    max-width: 100%;
-}
-
-@media only screen and (min-width: 768px) {
-    .settingButton {
-        width: 24%;
-    }
-}
-
-.playerProfile {
-    width: 98%;
-    text-align: center;
-    position: sticky;
-}
-
-@media only screen and (min-width: 768px) {
-    .playerProfile {
-        width: 86%;
-    }
-}
-
-@media only screen and (min-width: 1280px) {
-    .playerProfile {
-        width: 74%;
-    }
-}
-
-.cake {
-    width: 50%;
-    max-width: 256px;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.shbookClass {
-    background-color: #AFC3D6;
-    color: #2e269a;
-    border: 4px solid black;
-    font-size: 20px;
-    text-align: center;
-    font-family: Rw-title;
-}
-
-    .shbookClass:hover {
-        filter: brightness(80%) contrast(120%);
-        transition: 0.3s;
-    }
-
-.missionStep {
-    border-bottom: 2px solid gray;
-    border-right: 2px solid gray;
-    margin: 0px 3px 4px 3px;
-}
-
-.listLeft {
-    display: inline-block;
-    text-align: left;
-}
-
-.listCenter {
-    display: inline-block;
-    text-align: center;
-}
-
-.listRight {
-    display: inline-block;
-    text-align: right;
-}
-
-.scrapyard {
-    width: 192px;
-    height: 192px;
-}
-.scrapyard:active {
-    transform: scale(0.8);
-    animation-duration: 1s;
-}
-
-.lefterText {
-    margin-left: 6%;
-    text-align: right;
-}
-
-.middleText {
-    text-align: center;
-}
-
-.righterText {
-    margin-right: 6%;
-    text-align: left;
-}
-
-@media only screen and (min-width: 768px) {
-    .lefterText {
-        margin-right: 10%;
-    }
-    .righterText {
-        margin-left: 10%;
-    }
-}
-
-.shbookButton {
-    background-image: url('../images/textures/texture-lore2.png');
-    background-size: cover;
-    color: rgb(247, 247, 247);
-    border: 3px solid;
-    border-color: rgb(175, 175, 175);
-    border-radius: 6px;
-    padding: 4px 8px 4px 8px;
-    margin: 0px 2px 0px 2px;
-    font-size: 20px;
-    text-align: center;
-    font-family: Rw;
-    overflow-y: clip;
-    transition: 0.3s;
-}
-
-    .shbookButton a {
-        color: rgb(207, 207, 255);
-    }
-
-    .shbookButton:hover {
-        filter: brightness(120%);
-    }
-
-
-    
 /* MODALS (thx w3) */
 .modal {
     display: none;
@@ -893,47 +428,447 @@ progress {
     background-image: url('../images/textures/texture-modalbutton.png');
     border-color: rgb(75, 75, 175);
     display: inline-block;
-    min-width: 160px;
+    min-width: 64px;
     height: 64px;
     vertical-align: middle;
 }
 
-@media only screen and (max-width: 768px) {
+.userDataArea {
+    background-color: rgb(150, 150, 255);
+    font-size: 24px;
+}
+
+.userDataInput {
+    font-size: 24px;
+}
+
+@media only screen and (max-width: 767px) {
     .modalButton {
-        min-width: 64px;
+        min-width: 160px;
+    }
+
+    .userDataArea {
+        font-size: 16px;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .userDataInput {
+        font-size: 16px;
+        max-width: 80%;
+    }
+
+    .userDataArea .userDataInput {
+        max-width: 100%;
+    }
+
+    .userDataArea tr td:nth-child(1) {
+        width: 60%;
+    }
+
+    .userDataArea tr td:nth-child(2) {
+        width: 40%;
     }
 }
 
+/* #endregion modals */
+
+
+
+/* ===================================================== */
+/* UPGRADES */
+/* #region upgrades */
+/* ===================================================== */
+/* this contains the upgrade buttons */
+.upgradesContainer {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    justify-content: center;
+    vertical-align: middle;
+}
+
+.upgradeButtons {
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    flex-basis: 22px;
+    vertical-align: top;
+}
+
+/* this is for a the upgrade buttons, the buttons inside the upgrades, such as MAX */
+.maxButton {
+    width: 32%;
+    height: 20px;
+    margin: 0px 1px 1px 1px;
+    border: 2px solid rgb(120, 120, 120);
+    background-color: rgb(160, 160, 160, 0.7);
+    font-weight: bold;
+    color: black;
+    font-family: Rw-title;
+}
+
+/* an upgrade (like More Shgabb) */
+.upgrade {
+    text-align: center;
+    padding-top: 0px;
+    margin: 0px 2px 4px 2px;
+    border: 4px solid;
+    border-radius: 12px;
+    width: 24%;
+    min-height: 98px;
+    font-family: Rw;
+    font-size: 16px;
+}
+
+.upgrade:hover {
+    filter: brightness(90%);
+    transition: 0.2s;
+}
+
+.upgrade:active {
+    filter: brightness(80%);
+}
+
+.upgradeHeader {
+    font-size: 20px;
+    font-family: Rw-title;
+}
+
+.prestigeButton {
+    /* background-color: palegoldenrod; */
+    background-image: url("../images/features/prestigebutton.png");
+    background-size: 100% 100%;
+    padding: 0px 16% 0px 16%;
+    border: 3px solid gold;
+    font-size: 18px;
+    min-height: 120px;
+    font-family: Rw-title;
+}
+
+.siliconeInfoSquare {
+    width: 40%;
+    min-width: 400px;
+    margin: 0 auto;
+    background-color: rgb(0, 0, 80);
+    background-image: unset;
+}
+
+.ameliorerButton {
+    width: 24%;
+    min-height: 48px;
+    color: rgb(240, 240, 255);
+    font-family: Rw;
+}
+
+.bananaButton {
+    background-color: rgb(40, 165, 0);
+    background-image: url("../images/textures/texture-grass.png");
+    background-size: 100%;
+    color: rgb(8, 8, 8);
+    border: 2px solid;
+    border-color: rgb(20, 135, 0);
+    border-radius: 9px;
+    margin: 8px 4px 8px 4px;
+    padding: 4px 0px 4px 0px;
+    text-align: center;
+    font-size: 20px;
+    font-family: Rw;
+    min-width: 40%;
+    max-width: 92%;
+}
+
+.bananaButton:hover {
+    filter: brightness(120%);
+    transition: 0.3s;
+}
+
+@media only screen and (max-width: 767px) {
+    .upgrade {
+        width: 48%;
+        font-size: 12px;
+    }
+
+    .upgradeHeader {
+        font-size: 14px;
+    }
+
+    .siliconeInfoSquare {
+        width: 96%;
+        min-width: 96%;
+    }
+
+    .ameliorerButton {
+        width: 98%;
+        min-height: 24px
+    }
+}
+
+@media only screen and (min-width: 780px) and (max-width: 1439px) {
+    .upgrade {
+        width: 32%;
+        font-size: 14px;
+    }
+}
+
+/* #endregion upgrades */
+
+
+
+/* ===================================================== */
+/* GEMS / ARTIFACTS / CHALLENGES / GENERATORS / MINIGAMES / EVENTS */
+/* #region gems */
+/* ===================================================== */
+/* GEMS */
 .gemTexture {
     background-image: url('../images/textures/texture-gem.png');
     background-size: 100% 100%;
     border-color: orangered;
+    min-height: 32px;
+    width: 20%;
 }
 
-.tutorialButton {
-    height: 46px;
-    margin-bottom: 4px;
-    width: 30%;
-    background-color: #2e269a;
-    color: #01f8fd;
-    font-size: 24px;
+/* ARTIFACTS */
+.artifact {
+    color: black;
+    text-align: center;
+    margin: 1px 1px 1px 1px;
+    border: 4px ridge pink;
+    border-radius: 6px;
+    height: 160px;
+    width: 9.5%;
+    vertical-align: top;
+    font-size: 14px;
+    /* line-height: 80%; */
+    font-family: Rw;
+    position: sticky;
 }
 
-.accountButton {
-    position: absolute;
-    right: 2%;
-    top: 16px;
-    height: 40px;
-    background-color: #2e269a;
-    width: 100px;
+.artifact:hover {
+    filter: brightness(90%);
+    transition: 0.2s;
+}
+
+.artifact:active {
+    filter: brightness(80%);
+}
+
+.artifactLoadoutButton {
+    width: 15%;
+    height: 32px;
+    white-space: nowrap;
+    font-family: Rw;
+}
+
+/* CHALLENGES */
+.challenge {
+    text-align: center;
+    margin: 0px 0px 0px 0px;
+    border: 4px ridge white;
+    width: 50%;
+    color: black;
+    background-color: rgb(200, 200, 200);
+    min-height: 220px;
+    vertical-align: top;
+    font-family: Rw;
+    position: sticky;
+}
+
+.challenge:hover {
+    filter: brightness(90%);
+    transition: 0.2s;
+}
+
+.challenge:active {
+    filter: brightness(80%);
+}
+
+/* GENERATORS */
+.generatorButton {
+    background-image: url("../images/textures/texture-generators.png");
+    background-size: 100%;
+    border: 4px solid;
+    border-color: #6F250E;
+    border-radius: 4px;
+    margin: 4px 4px 4px 4px;
+    font-size: 16px;
+    text-align: center;
+    font-family: Rw;
+    color: black;
+}
+
+.generatorButton2 {
+    background-image: url("../images/textures/texture-generators2.png");
+    background-color: rgb(255, 0, 0, 0);
+    padding: 0% 2% 0% 2%;
+    outline: none;
+    border: none;
+    transition: 1s;
+}
+
+.generatorButton2:hover {
+    filter: brightness(150%);
+}
+
+.generatorBG {
+    background-image: url("../images/textures/texture-generatorsb.png");
     border-radius: 12px;
+    color: white;
+    margin: auto;
+    max-width: 800px;
 }
 
-@media only screen and (max-width: 768px) {
-    .accountButton {
-        top: 1%;
-        width: 72px;
+/* MINIGAMES */
+.scrapyard {
+    width: 192px;
+    height: 192px;
+}
+
+.scrapyard:active {
+    transform: scale(0.8);
+    animation-duration: 1s;
+}
+
+@media only screen and (max-width: 767px) {
+    .artifact {
+        width: 32%;
     }
+
+    .gemTexture {
+        width: 98%;
+        min-height: 20px !important;
+    }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1439px) {
+    .artifact {
+        width: 19%;
+    }
+}
+
+/* #endregion gems */
+/* #region events */
+
+/* EVENTS */
+.chineseOffer {
+    text-align: center;
+    margin: 0px 2px 4px 2px;
+    border: 4px solid gold;
+    min-width: 200px;
+    min-height: 98px;
+    font-family: Rw-title;
+    vertical-align: top;
+
+    color: gold;
+    background-color: red;
+    font-size: 20px;
+}
+
+.chineseOffer:hover {
+    filter: brightness(90%);
+    transition: 0.2s;
+}
+
+.chineseOffer:active {
+    filter: brightness(80%);
+}
+
+.easterButton {
+    background-color: rgb(255, 0, 0, 0);
+    background-image: url('../images/textures/texture-easter-button.png');
+    background-size: 100% 100%;
+    vertical-align: top;
+    font-size: 20px;
+    color: white;
+    outline: none;
+    border: none;
+    padding: 1% 2% 1% 2%;
+    margin: 0px 8px 0px 8px;
+    min-height: 98px;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.easterButton:hover {
+    filter: brightness(80%);
+}
+
+.easterButton:active {
+    filter: brightness(60%);
+}
+
+.christmasButton {
+    background-color: rgb(255, 0, 0, 0);
+    background-image: url('../images/textures/texture-christmas-button.png');
+    background-size: 100% 100%;
+    vertical-align: top;
+    font-size: 20px;
+    color: white;
+    outline: none;
+    border: none;
+    padding: 1% 2% 1% 2%;
+    margin: 0px 8px 0px 8px;
+    min-height: 98px;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.christmasButton:hover {
+    filter: brightness(80%);
+}
+
+.christmasButton:active {
+    filter: brightness(60%);
+}
+
+
+.witchButton {
+    background-color: rgb(8, 8, 8);
+    background-image: url("../images/textures/texture-witch.png");
+    background-size: 100%;
+    color: white;
+    border: 2px solid;
+    border-color: rgb(40, 20, 60);
+    border-radius: 12px;
+    margin: 4px 2px 4px 2px;
+    padding: 6px 0px 2px 0px;
+    width: 420px;
+}
+
+.witchButton:hover {
+    filter: brightness(120%);
+    transition: 0.3s;
+}
+
+.cake {
+    width: 50%;
+    max-width: 256px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* #endregion events */
+
+
+
+/* ===================================================== */
+/* PROFILE / STATS / ACHIEVEMENTS / SETTINGS / SOCIAL */
+/* #region profile */
+/* ===================================================== */
+
+/* PROFILE */
+.playerProfile {
+    width: 74%;
+    text-align: center;
+    position: sticky;
+}
+
+.profileButton {
+    width: 15%;
+    background-color: white;
 }
 
 .cosmetic {
@@ -943,33 +878,80 @@ progress {
     border: 6px ridge pink;
     border-radius: 8px;
     height: 120px;
-    width: 32%;
+    width: 9.5%;
     vertical-align: top;
     font-size: 14px;
     font-family: Rw;
     position: sticky;
 }
 
-    .cosmetic:hover {
-        filter: brightness(90%);
-        transition: 0.2s;
-    }
-
-    .cosmetic:active {
-        filter: brightness(80%);
-    }
-
-@media only screen and (min-width: 768px) {
-    .cosmetic {
-        width: 19%;
-    }
-}
-@media only screen and (min-width: 1440px) {
-    .cosmetic {
-        width: 9.5%;
-    }
+.cosmetic:hover {
+    filter: brightness(90%);
+    transition: 0.2s;
 }
 
+.cosmetic:active {
+    filter: brightness(80%);
+}
+
+/* STATS / SOCIAL */
+/* sq1 social sq2 stats apparently */
+.statsButton {
+    width: 25%;
+    background-color: white;
+}
+
+.square {
+    background-color: rgb(128, 128, 128, 0.7);
+    border-color: black;
+    border: 2px solid burlywood;
+}
+
+.square2 {
+    background-color: rgb(128, 128, 128, 0.7);
+    font-size: 18px;
+}
+
+.socialHr {
+    color: purple;
+    height: 2px;
+}
+
+.socialContainerSquare {
+    background-color: rgb(128, 128, 156, 0.8);
+    border: 2px solid purple;
+    float: left;
+    text-align: right;
+    width: 49%;
+}
+
+.patchNotesContainerSquare {
+    background-color: rgb(128, 128, 156, 0.8);
+    border: 2px solid purple;
+    text-align: left;
+    float: right;
+    width: 49%;
+    margin-left: auto;
+}
+
+.patchNotesArea {
+    max-height: 80vh;
+    overflow-y: scroll;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.socialLink {
+    text-align: center;
+    font-size: 24px;
+    float: left;
+    width: 46%;
+    min-width: 100px;
+    min-height: 200px;
+    align-content: center;
+    margin-top: 12px;
+}
+
+/* ACHIEVEMENTS */
 .achievement {
     color: black;
     text-align: center;
@@ -977,31 +959,20 @@ progress {
     border: 4px ridge black;
     border-radius: 8px;
     height: 160px;
-    width: 32%;
+    width: 9.5%;
     vertical-align: top;
     font-size: 14px;
     font-family: Rw;
     position: sticky;
 }
 
-    .achievement:hover {
-        filter: brightness(90%);
-        transition: 0.2s;
-    }
-
-    .achievement:active {
-        filter: brightness(80%);
-    }
-
-@media only screen and (min-width: 768px) {
-    .achievement {
-        width: 19%;
-    }
+.achievement:hover {
+    filter: brightness(90%);
+    transition: 0.2s;
 }
-@media only screen and (min-width: 1440px) {
-    .achievement {
-        width: 9.5%;
-    }
+
+.achievement:active {
+    filter: brightness(80%);
 }
 
 .achievementImage {
@@ -1025,7 +996,73 @@ progress {
     right: 2%;
 }
 
-@media only screen and (max-width: 768px) {
+.achievementPageButton {
+    width: 200px;
+}
+
+/* SETTINGS */
+.settingButton,
+.settingButton2 {
+    background-color: rgb(20, 20, 30);
+    color: rgb(240, 240, 255);
+    border: 4px solid rgb(40, 40, 60);
+    border-radius: 12px;
+    font-size: 24px;
+    text-align: center;
+    font-family: Rw;
+    margin: 2px 2px 2px 2px;
+    padding: 4px 8px 4px 8px;
+    width: 24%;
+    vertical-align: top;
+}
+
+.settingButton:hover {
+    filter: brightness(60%);
+    transition: 0.2s;
+}
+
+.settingButton2 {
+    max-width: 100%;
+}
+
+.customColorsArea {
+    margin: 0 auto;
+}
+
+@media only screen and (max-width: 767px) {
+    .playerProfile {
+        width: 98%;
+    }
+    
+    .profileButton {
+        width: 23%;
+    }
+
+    .cosmetic {
+        width: 32%;
+    }
+
+    .statsButton {
+        width: 32%;
+        margin-left: 1px;
+        margin-right: 1px;
+        font-size: 16px;
+    }
+
+    .socialContainerSquare {
+        width: 100%;
+        float: unset;
+    }
+
+    .patchNotesContainerSquare {
+        width: 100%;
+        margin-left: unset;
+    }
+
+    .achievement {
+        width: 32%;
+    }
+
     .achievementsAmount {
         margin-right: unset;
         clear: both;
@@ -1039,4 +1076,144 @@ progress {
     .achievementFilterButton {
         position: unset;
     }
+
+    .achievementPageButton {
+        width: 48%;
+    }
+
+    .settingButton {
+        width: 99%;
+        font-size: 20px;
+    }
+
+    .customColorsArea {
+        width: 100%;
+    }
 }
+
+@media only screen and (min-width: 768px) and (max-width: 1439px) {
+    .playerProfile {
+        width: 86%;
+    }
+
+    .cosmetic {
+        width: 19%;
+    }
+
+    .achievement {
+        width: 19%;
+    }
+}
+
+/* #endregion profile */
+
+
+
+/* ===================================================== */
+/* SHBOOK */
+/* #region shbook */
+/* ===================================================== */
+.shbookClass {
+    background-color: #AFC3D6;
+    color: #2e269a;
+    border: 4px solid black;
+    font-size: 20px;
+    text-align: center;
+    font-family: Rw-title;
+}
+
+.shbookClass:hover {
+    filter: brightness(80%) contrast(120%);
+    transition: 0.3s;
+}
+
+.shbookButton {
+    background-image: url('../images/textures/texture-lore2.png');
+    background-size: cover;
+    color: rgb(247, 247, 247);
+    border: 3px solid;
+    border-color: rgb(175, 175, 175);
+    border-radius: 6px;
+    padding: 4px 8px 4px 8px;
+    margin: 0px 2px 0px 2px;
+    font-size: 20px;
+    text-align: center;
+    font-family: Rw;
+    overflow-y: clip;
+    transition: 0.3s;
+}
+
+.shbookButton a {
+    color: rgb(207, 207, 255);
+}
+
+.shbookButton:hover {
+    filter: brightness(120%);
+}
+
+.shbookWikiButton {
+    font-size: 40px;
+}
+
+.missionStep {
+    border-bottom: 2px solid gray;
+    border-right: 2px solid gray;
+    margin: 0px 3px 4px 3px;
+}
+
+.missionStepProgress {
+    float: right;
+    max-width: 200px;
+}
+
+.listLeft {
+    display: inline-block;
+    text-align: left;
+}
+
+.listCenter {
+    display: inline-block;
+    text-align: center;
+}
+
+.listRight {
+    display: inline-block;
+    text-align: right;
+}
+
+.lefterText {
+    margin-right: 6%;
+    text-align: right;
+}
+
+.middleText {
+    text-align: center;
+}
+
+.righterText {
+    margin-left: 6%;
+    text-align: left;
+}
+
+@media only screen and (max-width: 767px) {
+    .shbookWikiButton {
+        font-size: 20px;
+    }
+
+    .missionStepProgress {
+        float: unset;
+        display: block;
+        width: 98%;
+        max-width: 98%;
+    }
+
+    .lefterText {
+        margin-right: 2%;
+    }
+
+    .righterText {
+        margin-left: 2%;
+    }
+}
+
+/* #endregion shbook */

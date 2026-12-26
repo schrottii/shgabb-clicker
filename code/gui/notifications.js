@@ -85,6 +85,7 @@ var notificationsConfigToggle = false;
 var notificationsConfigUnique = [];
 var notificationsConfigUpdated = 0;
 var notificationsConfigUniqueList = 0;
+
 function notificationsConfig() {
     notificationsConfigToggle = !notificationsConfigToggle; // for the renderer to know
     notificationsConfigUniqueList = 0;
@@ -133,6 +134,7 @@ function renderNotifications() {
 
     render += "<button class='grayButton' style='float:left; display: absolute;' onclick='notificationsConfig();'>Config</button>";
     render += "<h3 style='text-align: center;'>Notifications</h3>";
+    render += "<div style='background-color: rgba(0, 0, 0, 0.2);'>";
 
     // notifications area
     if (!notificationsConfigToggle && currentNotifications.length > 0) {
@@ -149,12 +151,14 @@ function renderNotifications() {
             if (n2 == 0) break;
         }
         if (n2 > 0) render += "<br />".repeat(n2);
+        render += "</div>";
         ui.notifications.innerHTML = render;
     }
     else if (notificationsConfigUniqueList != notificationsConfigUnique.length) {
         // render config into the area
         for (let n of notificationsConfigUnique) {
             render += "<span style='display: block; text-align: right;' class='grayButton'><b>" + n + "</b> ~ "
+                + (window.innerWidth < 767 ? "<br />" : "")
                 + "<button onclick='configureNotification(`" + n + "`, `all`)' " + (getNotificationConfig(n) == "all" ? "style='background-color: yellow;'" : "")
                 + ">Show all</button> ~ "
                 + "<button onclick='configureNotification(`" + n + "`, `hide`)' " + (getNotificationConfig(n) == "hide" ? "style='background-color: yellow;'" : "")
@@ -166,6 +170,7 @@ function renderNotifications() {
                 + "</span>";
         }
         notificationsConfigUniqueList = notificationsConfigUnique.length;
+        render += "</div>";
         ui.notifications.innerHTML = render;
     }
 

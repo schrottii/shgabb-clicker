@@ -748,14 +748,17 @@ function deleteGame() {
     if (confirm("Do you REALLY want to do this? EVERYTHING will be gone, you gain NOTHING")) {
         if (confirm("Make sure to save your progress before doing this!!! Everything will be lost!")) {
             if (confirm("If you press Yes again, everything will be gone!")) {
-                for (let currHandler in statCurr) {
-                    emptyGame[statCurr[currHandler]] = new Decimal(0);
-                    emptyGame.stats[statCurr[currHandler]] = new Decimal(0);
-                    emptyGame.stats_prestige[statCurr[currHandler]] = new Decimal(0);
-                    emptyGame.stats_prestige[statCurr[currHandler]] = new Decimal(0);
-                }
-
                 game = JSON.parse(JSON.stringify(emptyGame));
+
+                for (let currHandler in statCurr) {
+                    game[statCurr[currHandler]] = new Decimal(0);
+                    game.stats[statCurr[currHandler]] = new Decimal(0);
+                    game.stats_prestige[statCurr[currHandler]] = new Decimal(0);
+                    game.stats_today[statCurr[currHandler]] = new Decimal(0); // ummmm why was it prestige
+                }
+                game.genpoints = new Decimal(0);
+                game.fishvalue = new Decimal(0);
+
                 createNotification("Game deleted successfully!");
                 autoSave();
                 updateEVERYTHING();

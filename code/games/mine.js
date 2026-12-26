@@ -10,6 +10,10 @@ var minePosition = [7, 4];
 var direction = "";
 var walkTimer = 0;
 
+var mineProgress = 0;
+var currentlyMining = false;
+var movs = [0, 0, 0];
+
 function randomTile(x = minePosition[0], y = minePosition[1]) {
     if (x > 0 && x < 14 && y > -3 && y < 11) return Math.random() > 0.1 ? "floor" : "wall";
     if (Math.random() > 0.999) return "wwall";
@@ -53,10 +57,6 @@ const mineDir = {
         () => { return calcScrapyardCopperBoost(); },
         (amount) => { game.iron += amount; statIncrease("iron", amount); statIncrease("mineIRON", 1); }],
 };
-
-var mineProgress = 0;
-var currentlyMining = false;
-var movs = [0, 0, 0];
 
 function gatherMineProgress(multiplier = 1) {
     if (isNaN(mineProgress)) mineProgress = 0;
