@@ -20,7 +20,9 @@ const currentPatchNotes = `
 - Game title: wider and smaller font size, to avoid overlaps
 - Account button: moved closer to the top
 - Improved width of register/login and Start settings areas
-- Silicone info: reduced width to fit the screen
+- Sandwich/Silicone info: reduced width to fit the screen
+- Prestige button: now uses proper font 
+- Ameliorer convert buttons: now use proper font
 - Ameliorer convert buttons: change from single row to 1/row
 - Gems: offer buttons are wider, only 1/row
 - Gems: storage buttons are less tall
